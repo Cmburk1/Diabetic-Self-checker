@@ -1,7 +1,4 @@
 package DiabetesSelfChecker;
-
-import java.sql.SQLOutput;
-
 /****
  ***** Created by pcurr on 15/11/2024
  ***** Patient Subclass of User Super
