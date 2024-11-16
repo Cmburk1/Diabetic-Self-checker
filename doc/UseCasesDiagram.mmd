@@ -1,0 +1,31 @@
+graph LR
+
+    D(Doctor fas:fa-user)
+    P(Patient fas:fa-user)
+    B(Bot fas:fa-computer)
+
+    D -----> R(Register)
+    D -----> L(Login)
+    D -----> RV(Register Visit)
+    D -----> CMH(Check Medical History)
+    D -----> MK(Make Recommendation)
+    D -----> MA(Make Alert)
+    P ---> R(Register)
+    P ---> L(Login)
+    P ---> CMH(Check Medical History)
+    P ---> CR(Check Recommendation)
+    CR --include--> GA(Generate Analysis)
+    B ------> RD(Read Data)
+    B ------> GA
+
+    subgraph "Medical Register"
+        R
+        L
+        RV
+        CMH
+        MK
+        MA
+        CR
+        RD
+        GA
+    end
