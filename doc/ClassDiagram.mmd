@@ -1,0 +1,70 @@
+classDiagram
+
+    class User {
+        -String userType
+        -String userName
+        -String userID
+        +register()
+        +login()
+    }
+
+    class Doctor {
+        +makeRecommendation()
+        +makeAlert()
+    }
+
+    class Patient {
+        -int age
+        -int diabeticType
+        +getPatient()
+        +recommendTreatment()
+    }
+
+    User <|-- Doctor
+    User <|-- Patient
+
+    class Visit {
+        -int visitId
+        -int patientId
+        -int doctorId
+        -String date
+        -String time
+        -double bloodGlucose
+        -double footTemperature
+        -String recommendation
+        -String alert
+        -String notes
+        +getVisit()
+        +setVisit()
+    }
+
+    class Prompt {
+        +getText(String message) String
+        +getInt(String message) int
+        +getDouble(String message) double
+        +getChar(String message) char
+    }
+
+    class Bot {
+        -String token
+        -String url
+        -String promptText
+        +getAverageBloodGlucose()
+        +getAverageFootTemperature()
+        +getAlerts()
+    }
+
+    class Document {
+        -String path
+        -String name
+        -String description
+        -String uri
+        +getUri()
+        +uploadDocument()
+        +deleteDocument()
+    }
+
+    Bot ..> Document : use
+    User ..> Prompt : use
+    Visit ..> Prompt : use
+    Visit ..> Bot : use
