@@ -2,28 +2,28 @@ graph LR
 
     D(Doctor 👤)
     P(Patient 👤)
-    B(Bot 🤖)
+    B(Bot 🖥)
 
     D -----> R(Register)
     D -----> L(Login)
-    D -----> RV(Register Visit)
-    D -----> CMH(Check Medical History)
-    D -----> MK(Make Recommendation)
-    D -----> MA(Make Alert)
+    D ----> RV(Register Visit)
+    D ----> CMH(Check Medical History)
+    D ----> MR(Make Recommendation)
+    D ----> MA(Make Alert)
     P ---> R(Register)
     P ---> L(Login)
     P ---> CMH(Check Medical History)
     P ---> CR(Check Recommendation)
-    CR --include--> GA(Generate Analysis)
-    B ------> RD(Read Data)
+    MR --include--> GA(Generate Analysis)
     B ------> GA
+    B ------> RD(Read Data)
 
-    subgraph "Medical Register"
+    subgraph "Diabetes Self-Checker"
         R
         L
         RV
         CMH
-        MK
+        MR
         MA
         CR
         RD

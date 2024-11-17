@@ -45,7 +45,7 @@ classDiagram
         +getChar(String message) char
     }
 
-    class AnalyticsIA {
+    class Bot {
         -String token
         -String url
         -String promptText
@@ -53,3 +53,18 @@ classDiagram
         +getAverageFootTemperature()
         +getAlerts()
     }
+
+    class Document {
+        -String path
+        -String name
+        -String description
+        -String uri
+        +getUri()
+        +uploadDocument()
+        +deleteDocument()
+    }
+
+    Bot ..> Document : use
+    User ..> Prompt : use
+    Visit ..> Prompt : use
+    Visit ..> Bot : use
