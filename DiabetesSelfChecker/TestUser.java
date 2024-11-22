@@ -5,7 +5,7 @@ import java.util.UUID;
 
 /****
  ***** Created by pcurr on 15/11/2024
- ***** DiabetesHealthCheckerApplication
+ ***** DiabetesHealthCheckerApplicatio
  *****/
 
 public class TestUser {
@@ -13,11 +13,13 @@ public class TestUser {
 
       Scanner keyboard = new Scanner(System.in);
 
-      System.out.println("=======================================");
-      System.out.println("WELCOME TO COM-809 DIABETES SELF-CHECKER");
-      System.out.println("=======================================");
-      char usertype = Prompt.getChar("Are you a Patient or Doctor? (Enter P for Patient or D for Doctor): ");
-      String userName = Prompt.getText("Please provide your name: ");
+      System.out.println("=================================================================================");
+      System.out.println("                    WELCOME TO COM-809 DIABETES SELF-CHECKER                     ");
+      System.out.println("=================================================================================");
+      System.out.println();
+      char usertype = Prompt.getChar("-Are you a Patient or Doctor? (Enter P for Patient or D for Doctor): ");
+
+      String userName = Prompt.getText("-Please provide your name: ");
 
       //declareUser
       User user = null;
@@ -30,12 +32,12 @@ public class TestUser {
          user = new Patient(userName, userID);
       }
       else if(usertype == 'D' || usertype == 'd'){
-        userID= Prompt.getText("Please provide your Doctor ID: ");
+        userID= Prompt.getText("-Please provide your Doctor ID: ");
          user = new Doctor(userName, userID);
       }
       else{
          System.out.println("Invalid selection.");
-         usertype = Prompt.getChar("Are you a Patient or Doctor? (Enter P for Patient or D for Doctor): ");
+         usertype = Prompt.getChar("-Are you a Patient or Doctor? (Enter P for Patient or D for Doctor): ");
          return;
       }
 
@@ -45,8 +47,11 @@ public class TestUser {
       //Display data captured for user whether doctor or patient
       user.printMetrics();
 
+      //Evaluate metrics collected in report format
+      user.evaluateMetrics();
 
       //closeScanner
       keyboard.close();
+
    }//main
 }//class

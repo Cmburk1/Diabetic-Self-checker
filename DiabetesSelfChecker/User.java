@@ -22,6 +22,9 @@ abstract public class User {
    //Abstract method that will be overridden by subclass method
   abstract void askMetrics();
 
+  //Abstract method that will be overridden by subclass evaluating collected data
+  abstract void evaluateMetrics();
+
   //Abstract method that will be overridden by subclass method
   abstract void printMetrics();
 
