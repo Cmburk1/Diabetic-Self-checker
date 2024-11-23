@@ -1,4 +1,4 @@
-package DiabetesSelfChecker;
+package user;
 
 /****
  ***** Created by pcurr on 15/11/2024
