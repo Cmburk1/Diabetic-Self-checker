@@ -1,4 +1,4 @@
-package DiabetesSelfChecker;
+package common;
 
 import java.util.Scanner;
 

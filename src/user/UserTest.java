@@ -1,4 +1,4 @@
-package DiabetesSelfChecker;
+package user;
 
 import java.util.Scanner;
 import java.util.UUID;
@@ -8,7 +8,7 @@ import java.util.UUID;
  ***** DiabetesHealthCheckerApplicatio
  *****/
 
-public class TestUser {
+public class UserTest {
    public static void main(String[] args) {
 
       Scanner keyboard = new Scanner(System.in);
@@ -32,7 +32,7 @@ public class TestUser {
          user = new Patient(userName, userID);
       }
       else if(usertype == 'D' || usertype == 'd'){
-        userID= Prompt.getText("-Please provide your Doctor ID: ");
+         userID= Prompt.getText("-Please provide your Doctor ID: ");
          user = new Doctor(userName, userID);
       }
       else{
