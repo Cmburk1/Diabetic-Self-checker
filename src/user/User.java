@@ -1,13 +1,14 @@
 package user;
 
 import java.util.Scanner;
+import java.util.UUID;
 
 /****
  ***** Created by pcurr on 15/11/2024
  ***** ABSTRACT SUPERCLASS
  *****/
 
-abstract public class User {
+public class User {
 
    /*Having user as superclass ensures reusability we can add other user types in future if need be e.g.
    admin, nurse, auditor, carer etc...
@@ -15,17 +16,20 @@ abstract public class User {
    Also allows simple abstract methods to be overridden by details in subclasses with more specific information
     */
 
-   String userType;// i.e. patient, doctor, nurse, carer
-   String userName;// either patient or doctor
-   String userID; //unique reference we'll generate for patient or expect to be provided for doctor
+   long id; //unique reference we'll generate for patient or expect to be provided for doctor
+   String type;// i.e. patient, doctor, nurse, carer
+   String name;// either patient or doctor
 
-   //Abstract method that will be overridden by subclass method
-  abstract void askMetrics();
+   public User() {
+   }
 
-  //Abstract method that will be overridden by subclass evaluating collected data
-  abstract void evaluateMetrics();
+   public User(String type, String name) {
+      this.type = type;
+      this.name = name;
+      this.id = generateId();
+   }
 
-  //Abstract method that will be overridden by subclass method
-  abstract void printMetrics();
-
+   private long generateId(){
+      return UUID.randomUUID().getMostSignificantBits() & Long.MAX_VALUE;
+   }// generateId
 }//class

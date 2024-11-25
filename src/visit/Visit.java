@@ -1,10 +1,13 @@
-package user;
+package visit;
+
+import common.Prompt;
 
 /****
  ***** Created by pcurr on 22/11/2024
  ***** UPDATE PROGRAM DESCRIPTION
  *****/
-public class Metrics {
+public class Visit
+{
    private String patientName;
    private int patientAge;
    private double bloodSugar;
@@ -38,6 +41,12 @@ public class Metrics {
       return diabeticType;
    }//getDiabeticType
 
+   void askMetrics(){
+      System.out.println("---------------------------------------------------------------------------------");
+      System.out.println("Patient Specific Questions: ");;
+      System.out.println();
+      collectMetrics(patientName);
+   }
 
    public void printMetrics() {
       System.out.println("---------------------------------------------------------------------------------");
@@ -48,5 +57,10 @@ public class Metrics {
       System.out.println("-Foot Temperature: " + footTemperature + "°c");
       System.out.println("-Patient Ulcers?: " + ulcers);
       System.out.println("-Patient Diabetic Type: " + diabeticType);
+   }
+
+   void evaluateMetrics(){
+      //String evaluation = Evaluate.evaluateMetrics();
+      //System.out.println(evaluation);
    }
 }//class

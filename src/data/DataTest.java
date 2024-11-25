@@ -19,5 +19,8 @@ public class DataTest
 
       String dataPdfUrl = Data.getData("./data/data.txt", "pdfUrl");
       System.out.println(dataPdfUrl);
+
+      String pdfId = Data.getData("./data/data.txt", "pdfIdentifier");
+      System.out.println(pdfId);
    }//main
 }//class

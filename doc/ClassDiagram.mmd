@@ -1,23 +1,20 @@
 classDiagram
 
     class User {
-        -String userType
-        -String userName
-        -String userID
+        -String type
+        -String name
+        -String id
         +register()
         +login()
+        +checkMedicalHistory()
     }
 
     class Doctor {
-        +makeRecommendation()
-        +makeAlert()
+        -String practice
     }
 
     class Patient {
-        -int age
-        -int diabeticType
-        +getPatient()
-        +recommendTreatment()
+        -int birthDate
     }
 
     User <|-- Doctor
@@ -29,6 +26,7 @@ classDiagram
         -int doctorId
         -String date
         -String time
+        -int diabeticType
         -double bloodGlucose
         -double footTemperature
         -String recommendation
@@ -36,9 +34,21 @@ classDiagram
         -String notes
         +getVisit()
         +setVisit()
+        +evaluatePatient()
+        +getRecommendation()
+        +takeMetrics()
+        +checkRecommendation()
+    }
+
+    class MedicalHistory {
+        -int patientId
+        -String[] medicalHistory
+        +getMedicalHistory()
+        +setMedicalHistory()
     }
 
     class Prompt {
+        -Scanner keyboard$
         +getText(String message) String
         +getInt(String message) int
         +getDouble(String message) double
@@ -64,7 +74,14 @@ classDiagram
         +deleteDocument()
     }
 
+    class Data {
+        +getData()
+    }
+
     Bot ..> Document : use
     User ..> Prompt : use
     Visit ..> Prompt : use
-    Visit ..> Bot : use
+    Prompt ..> Bot : use
+    Bot ..> Data : use
+    Prompt ..> Data : use
+    Visit ..> User : use

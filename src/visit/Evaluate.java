@@ -1,4 +1,4 @@
-package user;
+package visit;
 
 /****
  ***** Created by pcurr on 22/11/2024
@@ -12,14 +12,14 @@ public class Evaluate {
     private static final double NORMALFOOTTEMP = 33.0; // Celsius
     private static final double HIGHFOOTTEMP = 37.0; //// Celsius
 
-    public static String evaluateMetrics (Metrics metrics){
+    public static String evaluateMetrics (Visit visit){
         StringBuilder evaluation = new StringBuilder("\nPatient Evaluation:\n");
 
         // Access metrics data via getters
-        double bloodSugar = metrics.getBloodSugar();
-        double footTemperature = metrics.getFootTemperature();
-        char ulcers = metrics.getUlcers();
-        int diabeticType = metrics.getDiabeticType();
+        double bloodSugar = visit.getBloodSugar();
+        double footTemperature = visit.getFootTemperature();
+        char ulcers = visit.getUlcers();
+        int diabeticType = visit.getDiabeticType();
 
         //Evaluate bloodsugar
         if (bloodSugar > HIGHBLOODSUGAR){
@@ -31,7 +31,6 @@ public class Evaluate {
         else{
             evaluation.append("-Blood sugar normal. \n");
         }//else
-
 
         //Evaluate footTemperature
         if (footTemperature > HIGHFOOTTEMP){

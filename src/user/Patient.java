@@ -1,5 +1,10 @@
 package user;
 
+import visit.Evaluate;
+import visit.Visit;
+
+import java.util.Date;
+
 /****
  ***** Created by pcurr on 15/11/2024
  ***** Patient Subclass of User Super
@@ -8,38 +13,21 @@ package user;
 public class Patient extends User {
 
     //create metrics Object
-    private Metrics metrics = new Metrics();
-    private String patientName;
+    private Date birthDate;
 
-    Patient(String patientName, String patientID) {
-        userType = "Patient";
-        userName = patientName;
-        userID = patientID;
+    Patient(String type, String name, Date birthDate) {
+        super (type, name);
+        this.birthDate = birthDate;
     }
 
-//    protected String getPatientName(){
-//        return patientName;
-//    }//
-
-    void askMetrics(){
-        System.out.println("---------------------------------------------------------------------------------");
-        System.out.println("Patient Specific Questions: ");;
-        System.out.println();
-        metrics.collectMetrics(patientName);
+    protected double calculateAge(){
+        //calculate age from birthdate
+        long ageInMillis = new Date().getTime() - birthDate.getTime();
+        return (double) ageInMillis / (1000L * 60 * 60 * 24 * 365);
     }
 
-
-    void evaluateMetrics(){
-        String evaluation = Evaluate.evaluateMetrics(metrics);
-        System.out.println(evaluation);
-    }
-
-    void printMetrics(){
-        System.out.println();
-        metrics.printMetrics();
-    }
-    void recommendTreatment(){
-        //LOGIC NEEDED
+    protected long getId(){
+        return id;
     }
 
 }//class

@@ -1,3 +1,17 @@
 apiKey:AIzaSyChl6LDMi6OOUz3ofXbz69VJ4hyIWG3OfY
 url:https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=
 pdfUrl:https://generativelanguage.googleapis.com/v1beta/files/
+pdfIdentifier:otherpdf
+patients:
+  - id: 1
+    name: John Doe
+    birthDate: 1980
+    medicalHistory: []
+  - id: 2
+    name: Jane Doe
+    birthDate: 1985
+    medicalHistory: []
+  - id: 3
+    name: Jim Doe
+    birthDate: 1990
+    medicalHistory: []
