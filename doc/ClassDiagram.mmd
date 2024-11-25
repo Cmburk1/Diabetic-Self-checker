@@ -40,6 +40,13 @@ classDiagram
         +checkRecommendation()
     }
 
+    class MedicalHistory {
+        -int patientId
+        -String[] medicalHistory
+        +getMedicalHistory()
+        +setMedicalHistory()
+    }
+
     class Prompt {
         -Scanner keyboard$
         +getText(String message) String
@@ -67,7 +74,14 @@ classDiagram
         +deleteDocument()
     }
 
+    class Data {
+        +getData()
+    }
+
     Bot ..> Document : use
     User ..> Prompt : use
     Visit ..> Prompt : use
-    Visit ..> Bot : use
+    Prompt ..> Bot : use
+    Bot ..> Data : use
+    Prompt ..> Data : use
+    Visit ..> User : use
