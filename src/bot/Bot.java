@@ -15,7 +15,7 @@ import java.util.Map;
  ***** UPDATE PROGRAM DESCRIPTION HERE
  ****/
 
-public class Chat
+public class Bot
 {
    final String PATH = "./data/data.txt";
 
@@ -27,11 +27,11 @@ public class Chat
 
    private String botResponse;
 
-   public Chat() throws IOException
+   public Bot() throws IOException
    {
    }
 
-   public Chat(String pdfIdentifier, String prompt) throws IOException
+   public Bot(String pdfIdentifier, String prompt) throws IOException
    {
       this.pdfUri = pdfUrl + pdfIdentifier;
       this.prompt = prompt;

@@ -1,5 +1,7 @@
 package bot;
 
+import data.Data;
+
 import java.io.IOException;
 
 /****
@@ -7,7 +9,7 @@ import java.io.IOException;
  ***** UPDATE PROGRAM DESCRIPTION HERE
  ****/
 
-public class ChatTest
+public class BotTest
 {
    public static void main(String[] args) throws IOException
    {
@@ -23,9 +25,10 @@ public class ChatTest
       String prompt = "Based in the given document and this data, give some recommendations to the user. " +
               "Please don't mention about 'the paper', change references for the document title";
 
-      String pdfIdentifier = "n9jvwuwjr8sc";
+      String pdfIdentifier = Data.getData("./data/data.txt", "pdfIdentifier");
+      System.out.println(pdfIdentifier);
 
-      Chat chat = new Chat(pdfIdentifier, prompt);
+      Bot chat = new Bot(pdfIdentifier, prompt);
 
       System.out.println(chat.getResponse());
 
