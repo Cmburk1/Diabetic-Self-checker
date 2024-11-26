@@ -1,0 +1,18 @@
+flowchart TD
+    subgraph "Patient Visiting Doctor"
+        D[Doctor👤] --> RD[Registration]
+        D --> RPV[Record Patient Visit]
+        RPV --> NP{New Patient?}
+        NP -->|Yes| RP[Register Patient]
+        NP -->|No| RMHD[Review Medical History]
+        RP --> RPM[Record Patient Metrics]
+        RMHD --> RPM
+        RPM --> |Communicate with AI|EM[Evaluate Metrics]
+        EM --> UMH[Update Medical History]
+    end
+    subgraph "Self-Care by Patient"
+        RP[Registration] --> P[Patient👤]
+        P --> RMHP[Review Medical History]
+        RMHP --> CS[Complete Survey]
+        CS --> |Communicate with AI|RR[Receive Recommendations]
+    end

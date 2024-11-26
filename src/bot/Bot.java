@@ -85,7 +85,6 @@ public class Bot
             for (String textPart : textParts)
             {
                botResponse += textPart;
-               System.out.println(textPart);
             }
 
          } else

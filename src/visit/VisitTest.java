@@ -24,7 +24,7 @@ public class VisitTest
       Scanner keyboard = new Scanner(System.in);
 
       System.out.println("=================================================================================");
-      System.out.println("                    WELCOME TO COM-809 DIABETES SELF-CHECKER                     ");
+      System.out.println("                    WELCOME TO COM-809 DIABETES CHECKER VISIT                    ");
       System.out.println("=================================================================================");
       System.out.println();
 
@@ -39,19 +39,12 @@ public class VisitTest
       //Evaluate metrics collected in report format
       System.out.println(Evaluate.evaluateMetrics(newVisit));
 
-      String data = """
-              Age Group: 18-24
-              Gender: Male
-              Ethnicity: Mixed
-              Socioeconomic Status: 3
-              BMI: Overweight
-              Recent HbA1c Level: 7.5
-              """;
+      //
+      Survey survey = new Survey();
 
-      String prompt = "Based in the given document and this data, give some recommendations to the user. " +
-              "Please don't mention about 'the paper', change references for the document title";
+      String prompt = survey.CreatePrompt();
 
-      String pdfIdentifier = Data.getData("./data/data.txt", "pdfIdentifier");
+      String pdfIdentifier = Data.getData("./data/data.txt", "pdfIdentifierSurvey");
 
       Bot chat = new Bot(pdfIdentifier, prompt);
 
