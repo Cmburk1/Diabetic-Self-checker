@@ -73,7 +73,6 @@ public class Prompt
       }
    }
 
-
    public static char getChar(String message)
    {
       char userType;

@@ -1,12 +1,10 @@
 classDiagram
-
     class User {
         -String type
         -String name
         -String id
         +register()
         +login()
-        +checkMedicalHistory()
     }
 
     class Doctor {
@@ -17,21 +15,12 @@ classDiagram
         -int birthDate
     }
 
-    User <|-- Doctor
-    User <|-- Patient
-
     class Visit {
         -int visitId
         -int patientId
         -int doctorId
         -String date
         -String time
-        -int diabeticType
-        -double bloodGlucose
-        -double footTemperature
-        -String recommendation
-        -String alert
-        -String notes
         +getVisit()
         +setVisit()
         +evaluatePatient()
@@ -41,8 +30,12 @@ classDiagram
     }
 
     class MedicalHistory {
-        -int patientId
-        -String[] medicalHistory
+        -int diabeticType
+        -double bloodGlucose
+        -double footTemperature
+        -String recommendation
+        -String alert
+        -String notes
         +getMedicalHistory()
         +setMedicalHistory()
     }
@@ -53,6 +46,7 @@ classDiagram
         +getInt(String message) int
         +getDouble(String message) double
         +getChar(String message) char
+        +getDate(String message, String format) Date
     }
 
     class Bot {
@@ -78,10 +72,14 @@ classDiagram
         +getData()
     }
 
-    Bot ..> Document : use
-    User ..> Prompt : use
-    Visit ..> Prompt : use
-    Prompt ..> Bot : use
-    Bot ..> Data : use
-    Prompt ..> Data : use
-    Visit ..> User : use
+    User <|-- Doctor
+    User <|-- Patient
+    Visit <|-- MedicalHistory
+    %%User ..> Prompt : use
+    %%Visit ..> Prompt : use
+    %%Prompt ..> Bot : use
+    %%Bot ..> Data : use
+    %%Prompt ..> Data : use
+    %%Visit ..> User : use
+    %%MedicalHistory ..> Data : use
+    %%Bot ..> Document : use
