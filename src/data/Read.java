@@ -9,16 +9,30 @@ import java.io.*;
 
 public class Read
 {
-   public static String ReadFromDisk(String path) throws IOException
+   public static String ReadFromDisk(String path)
    {
       InputStream inputStream = null;
 
       try
       {
          File file = new File(path);
-         inputStream = new FileInputStream(file);
+         try
+         {
+            inputStream = new FileInputStream(file);
+         } catch (FileNotFoundException e)
+         {
+            System.out.println("File not found: " + e.getMessage());
+            return "Error";
+         }
 
-         return readFromInputStream(inputStream);
+         try
+         {
+            return readFromInputStream(inputStream);
+         } catch (IOException e)
+         {
+            System.out.println("Error reading file: " + e.getMessage());
+            return "Error";
+         }
       } finally
       {
          if (inputStream != null)
@@ -28,7 +42,7 @@ public class Read
                inputStream.close();
             } catch (IOException e)
             {
-               e.printStackTrace();
+               System.out.println("Error closing file: " + e.getMessage());
             }
          }
       }
