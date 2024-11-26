@@ -25,7 +25,7 @@ guides to the users based on their input.
 
 - Patients can use the application to track the progression of their medical history and receive recommendations for 
 the next steps.
-- 
+
 ### Technical
 ...
 
