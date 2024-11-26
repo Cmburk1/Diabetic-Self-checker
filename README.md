@@ -43,20 +43,22 @@ Diabetes UK - Know Diabetes. Fight Diabetes.
   - [Diagram](./doc/FlowDiagram.mmd)
   ```mermaid
   flowchart TD
-    subgraph Patient visiting Doctor
-        A[Doctor] -->B(Get Patient Visit)
-        B --> C{First Time?}
-        C -->|Yes| D[Register Patient]
-        C -->|No| E[Check Medical History]
-        D --> F[Take Metrics]
-        E --> F
-        F --> |Communication to IA|G[Evaluate]
-        G --> I[Write Medical History]
+    subgraph "Patient Visiting Doctor"
+      D[Doctor👤] --> RD[Registration]
+      D --> RPV[Record Patient Visit]
+      RPV --> NP{New Patient?}
+      NP -->|Yes| RP[Register Patient]
+      NP -->|No| RMHD[Review Medical History]
+      RP --> RPM[Record Patient Metrics]
+      RMHD --> RPM
+      RPM --> |Communicate with AI|EM[Evaluate Metrics]
+      EM --> UMH[Update Medical History]
     end
-    subgraph Patient taking care by himself
-        J[Patient] -->K[Check Medical History]
-        K --> L[Take Survey]
-        L --> |Communication to IA|M[Get recommendations]
+    subgraph "Self-Care by Patient"
+      RP[Registration] --> P[Patient👤]
+      P --> RMHP[Review Medical History]
+      RMHP --> CS[Complete Survey]
+      CS --> |Communicate with AI|RR[Receive Recommendations]
     end
   ```
 - Use Cases:
