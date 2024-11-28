@@ -1,8 +1,5 @@
 package common;
 
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-
 /****
  ***** Created by Eduardo González Jaimes on 11/28/24
  ***** UPDATE PROGRAM DESCRIPTION HERE
@@ -10,7 +7,6 @@ import java.security.NoSuchAlgorithmException;
 
 public class Crypto
 {
-   // Custom hash method using a simple mixing algorithm
    public static String generateHash(String password)
    {
       if (password == null || password.isEmpty())
@@ -18,16 +14,15 @@ public class Crypto
          return "";
       }
 
-      // Convert password to char array for manipulation
+      // Convert password to char array
       char[] chars = password.toCharArray();
 
       // Initial seed value
-      long hash = 5381;
+      long hash = 1234;
 
-      // Custom hashing algorithm inspired by djb2 hash
       for (char c : chars)
       {
-         // Left shift 5 bits, add original hash, then add current character
+         // Shift 5 bits, add original hash, then add current character
          hash = ((hash << 5) + hash) + (int) c;
       }
 
