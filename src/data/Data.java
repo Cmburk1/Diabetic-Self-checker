@@ -9,19 +9,66 @@ import java.io.IOException;
 
 public class Data
 {
-   public static String getData(String path, String dataName) throws IOException
+
+   public static String getData(String path, String key)
    {
       String data = Read.ReadFromDisk(path);
 
+      if (data.equals("Error"))
+      {
+         return "Error getting data";
+      }
+
       for (String line : data.split("\n"))
       {
-         if (line.contains(dataName))
+         if (line.contains(key))
          {
-            return line.split(dataName + ":")[1].trim();
+            return line.split(key + ":")[1].trim();
          }
       }
 
       return "Data not found";
+   }
+
+   public static String getValue(String path, String value)
+   {
+      String data = Read.ReadFromDisk(path);
+
+      if (data.equals("Error"))
+      {
+         return "Error getting data";
+      }
+
+      for (String line : data.split("\n"))
+      {
+         if (line.contains(value))
+         {
+            return line.split(":")[0].trim();
+         }
+      }
+
+      return "Value not found";
+   }
+
+   public static String getValue(String path, String key, int position)
+   {
+      String data = getData(path, key);
+
+      if (data.equals("Error"))
+      {
+         return "Not found";
+      }
+
+      String[] values = data.split(",");
+
+      if (values.length < position)
+      {
+         return "Not found";
+      } else
+      {
+         return values[position];
+      }
+
    }
 
 }//class
