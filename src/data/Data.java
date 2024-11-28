@@ -30,7 +30,7 @@ public class Data
       return "Data not found";
    }
 
-   public static String getValue(String path, String value)
+   public static String getKeyByValue(String path, String value)
    {
       String data = Read.ReadFromDisk(path);
 
@@ -53,6 +53,8 @@ public class Data
    public static String getValue(String path, String key, int position)
    {
       String data = getData(path, key);
+
+      System.out.println("The data: " + data);
 
       if (data.equals("Error"))
       {

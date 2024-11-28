@@ -4,19 +4,26 @@ graph LR
     P(Patient 👤)
     B(Bot 🖥)
 
-    D ---> R(Register)
-    D ---> L(Login)
-    D ------> RV(Register Visit)
-    D ------> CMH(Check Medical History)
-    D ------> MR(Make Recommendation)
-    D ------> MA(Evaluate patient)
-    P ---> R(Register)
-    P ---> L(Login)
-    P -----> CMH(Check Medical History)
-    P -----> CR(Check Recommendation)
-    MR --include--> GA(Generate Analysis)
-    B ----> GA
-    B ----> RD(Read Data)
+    D ---> R(User::Register)
+    D ---> L(User::Login)
+    D ---> RV(Visit::Register Visit)
+    D ---> CMH(Visit::Check Medical History)
+    D ---> MR(Visit::Evaluate)
+    P ----> R
+    P ----> L
+    P ----> CMH(History:Check Medical History)
+    P ----> CR(SelfCare::Check Recommendation)
+    B ----> GA(Bot::Generate Analysis)
+    B ----> GR(Bot::Generate Recommendation)
+
+    R --include--> WD
+    L --include--> RD
+    RV --include--> WD(Data::Write Data)
+    MR --include--> GA
+    CR --include--> GR
+    GA --include--> RD(Data::Read Data)
+    CMH --include--> RD
+    GR --include--> RD
 
     subgraph "Diabetes Self-Checker"
         R
@@ -24,8 +31,9 @@ graph LR
         RV
         CMH
         MR
-        MA
         CR
         RD
+        WD
         GA
+        GR
     end

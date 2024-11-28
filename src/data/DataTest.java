@@ -20,7 +20,7 @@ public class DataTest
 
       // Find by email in users file
       String janeMail = "janedoe1990@gmail.com";
-      String janeUserKey = Data.getValue("./data/user.txt", janeMail);
+      String janeUserKey = Data.getKeyByValue("./data/user.txt", janeMail);
       if (janeUserKey.equals("Error"))
       {
          System.out.println("The user with the mail " + janeMail + " was not found");
