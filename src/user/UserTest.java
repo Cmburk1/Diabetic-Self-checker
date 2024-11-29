@@ -3,7 +3,11 @@ package user;
 import java.util.Date;
 import java.util.Scanner;
 
+import common.Crypto;
 import common.Prompt;
+import data.Data;
+
+import static user.User.getUser;
 
 /****
  ***** Created by pcurr on 15/11/2024
@@ -12,41 +16,30 @@ import common.Prompt;
 
 public class UserTest
 {
-   public static void main(String[] args) {
+   public static void main(String[] args)
+   {
 
-      Scanner keyboard = new Scanner(System.in);
+      // Declare variables
+      String email = "john.smith@mageepractice.com";
+      String password = "123456";
 
-      System.out.println("=================================================================================");
-      System.out.println("                    WELCOME TO COM-809 DIABETES SELF-CHECKER                     ");
-      System.out.println("=================================================================================");
-      System.out.println();
-      char usertype = Prompt.getChar("-Are you a Patient or Doctor? (Enter P for Patient or D for Doctor): ");
+      // Get the key for the user
+      String key = Data.getKeyByValue("./data/user.txt", email);
+      System.out.println("Key: " + key + "\n");
 
-      String name = Prompt.getText("-Please provide your name: ");
+      // Test for the getUser method
+      User user = getUser(key);
+      System.out.println(user + "\n");
 
-      //declareUser
-      String userID;
-
-      //ifStatement to branch out between Patient and Doctor subclasses
-      if(usertype == 'P' || usertype == 'p'){
-
-         Date birthDate = Prompt.getDate("-Please provide your birthdate (dd/MM/yyyy): ", "dd/MM/yyyy");
-         Patient patient = new Patient("Patient", name, birthDate);
-         System.out.println("Your Patient ID is: " + patient.getId());
+      // Test for the login method
+      boolean login = user.login(password);
+      if (login)
+      {
+         System.out.println("Login successful");
+      } else
+      {
+         System.out.println("Login failed");
       }
-      else if(usertype == 'D' || usertype == 'd'){
-         String practice = Prompt.getText("-Please provide your practice: ");
-         Doctor doctor = new Doctor("Doctor", name, practice);
-         System.out.println("Your Patient ID is: " + doctor.getId());
-      }
-      else{
-         System.out.println("Invalid selection.");
-         usertype = Prompt.getChar("-Are you a Patient or Doctor? (Enter P for Patient or D for Doctor): ");
-         return;
-      }
-
-      //closeScanner
-      keyboard.close();
 
    }//main
 }//class

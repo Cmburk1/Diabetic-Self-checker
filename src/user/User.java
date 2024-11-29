@@ -1,9 +1,9 @@
 package user;
 
+import common.Crypto;
 import data.Data;
 
-import java.io.IOException;
-import java.util.Scanner;
+import java.util.Arrays;
 import java.util.UUID;
 
 /****
@@ -11,7 +11,8 @@ import java.util.UUID;
  ***** ABSTRACT SUPERCLASS
  *****/
 
-public class User {
+public class User
+{
 
    /*Having user as superclass ensures reusability we can add other user types in future if need be e.g.
    admin, nurse, auditor, carer etc...
@@ -22,31 +23,69 @@ public class User {
    long id; //unique reference we'll generate for patient or expect to be provided for doctor
    String type;// i.e. patient, doctor, nurse, carer
    String name;// either patient or doctor
-   String mail;
+   String email;
+   String passwordHash;
 
-   public User() {
+   public User()
+   {
    }
 
-   public User(String type, String name) {
+   public User(String type, String name)
+   {
       this.type = type;
       this.name = name;
       this.id = generateId();
    }
 
-   private long generateId(){
-      return UUID.randomUUID().getMostSignificantBits() & Long.MAX_VALUE;
-   }// generateId
-
-   public String findUser(String mail) throws IOException
+   public User(String name, String type, String email, String passwordHash)
    {
-      return Data.getData("./data/user.txt", mail);
+      this.type = type;
+      this.name = name;
+      this.email = email;
+      this.passwordHash = passwordHash;
+      this.id = generateId();
    }
 
-   public boolean login(String mail, String password) throws IOException
+   private long generateId()
    {
-      String dataApiKey = Data.getData("./data/user.txt", mail);
-      System.out.println(dataApiKey);
+      // Random Id with module 100000000 for 8 digits length
+      return Math.abs(UUID.randomUUID().getMostSignificantBits() % 100000000);
+   }// generateId
 
+   public static User getUser(String email)
+   {
+      String[] data = Data.getData("./data/user.txt", email).split(",");
+
+      System.out.println(Arrays.toString(data));
+
+      return new User(data[0], data[1], data[2], data[3]);
+   }
+
+   public boolean login(String password)
+   {
+      String userKey = Data.getKeyByValue("./data/user.txt", this.email);
+
+      return checkPassword(userKey, password);
+   }
+
+   private boolean checkPassword(String userKey, String password)
+   {
+      String userPasswordHash = Data.getValue("./data/user.txt", userKey, 3);
+      String passwordHash = Crypto.generateHash(password);
+
+      if (passwordHash.equals(userPasswordHash))
+      {
+         return true;
+      }
       return false;
+   }
+
+   public String toString()
+   {
+      return "User information:\n" +
+              "id:\t" + id +
+              "\ntype:\t" + type +
+              "\nname:\t" + name +
+              "\nemail:\t" + email;
    }
 }//class

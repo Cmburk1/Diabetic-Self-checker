@@ -30,7 +30,7 @@ public class Data
       return "Data not found";
    }
 
-   public static String getValue(String path, String value)
+   public static String getKeyByValue(String path, String value)
    {
       String data = Read.ReadFromDisk(path);
 

@@ -18,7 +18,7 @@ public class Write
          File file = new File(path);
          try
          {
-            FileWriter fileWriter = new FileWriter(file, true); // Set append to true
+            FileWriter fileWriter = new FileWriter(file, true);
             fileWriter.write(data + System.lineSeparator()); // Add a new line
             fileWriter.close();
             return true;
