@@ -15,7 +15,7 @@ public class Patient extends User {
     //create metrics Object
     private Date birthDate;
 
-    Patient(String type, String name, Date birthDate) {
+    public Patient(String type, String name, Date birthDate) {
         super (type, name);
         this.birthDate = birthDate;
     }
@@ -26,7 +26,7 @@ public class Patient extends User {
         return (double) ageInMillis / (1000L * 60 * 60 * 24 * 365);
     }
 
-    protected long getId(){
+    public long getId(){
         return id;
     }
 

@@ -36,6 +36,7 @@ public class User
    {
       this.type = type;
       this.name = name;
+      this.id = generateId();
    }
 
    public User(String name, String type, String email, String passwordHash)
@@ -49,7 +50,7 @@ public class User
 
    private long generateId()
    {
-      return UUID.randomUUID().getMostSignificantBits() & Long.MAX_VALUE;
+      return Math.abs(UUID.randomUUID().getMostSignificantBits() % 100000000);
    }// generateId
 
    public static User getUser(String email)

@@ -13,7 +13,7 @@ public class Doctor extends User{
         this.practice = practice;
     }
 
-    protected long getId(){
+    public long getId(){
         return id;
     }
 }//class
