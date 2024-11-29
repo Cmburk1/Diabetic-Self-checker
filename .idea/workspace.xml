@@ -5,10 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0c770ac8-20ad-4c35-8456-af4186194534" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/selfcare/SurveyTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/user/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/user/UserTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/UserTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/data.txt" beforeDir="false" afterPath="$PROJECT_DIR$/data/data.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bot/Bot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bot/Bot.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/visit/Survey.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/selfcare/Survey.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/visit/VisitTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/visit/VisitTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,40 +60,40 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Chat.executor": "Debug",
-    "Application.ChatTest.executor": "Run",
-    "Application.CryptoTest.executor": "Run",
-    "Application.DataTest.executor": "Run",
-    "Application.Main.executor": "Run",
-    "Application.Menu.executor": "Run",
-    "Application.ReadFromDiskTest.executor": "Run",
-    "Application.ReadTest.executor": "Run",
-    "Application.Survey.executor": "Run",
-    "Application.SurveyTest.executor": "Run",
-    "Application.UserTest.executor": "Run",
-    "Application.VisitTest.executor": "Run",
-    "Application.WriteTest.executor": "Run",
-    "Application.data.DataTest.executor": "Run",
-    "Application.data.ReadTest.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "feat/login",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/srv/git/COM809-Group-Project/lib",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Chat.executor&quot;: &quot;Debug&quot;,
+    &quot;Application.ChatTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.CryptoTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.DataTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Menu.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ReadFromDiskTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ReadTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Survey.executor&quot;: &quot;Run&quot;,
+    &quot;Application.SurveyTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.UserTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.VisitTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.WriteTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.data.DataTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.data.ReadTest.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/srv/git/COM809-Group-Project/lib&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/data" />
@@ -100,17 +102,18 @@
       <recent name="$PROJECT_DIR$/doc" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="selfcare" />
       <recent name="visit" />
       <recent name="src.bot" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.UserTest">
-    <configuration name="CryptoTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="common.CryptoTest" />
+  <component name="RunManager" selected="Application.SurveyTest">
+    <configuration name="ReadTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="data.ReadTest" />
       <module name="COM809-Group-Project" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="common.*" />
+          <option name="PATTERN" value="data.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -118,12 +121,12 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Menu" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="menu.Menu" />
+    <configuration name="SurveyTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="selfcare.SurveyTest" />
       <module name="COM809-Group-Project" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="menu.*" />
+          <option name="PATTERN" value="selfcare.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -136,7 +139,7 @@
       <module name="COM809-Group-Project" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="visit.*" />
+          <option name="PATTERN" value="selfcare.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -181,11 +184,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.UserTest" />
-        <item itemvalue="Application.Menu" />
-        <item itemvalue="Application.CryptoTest" />
-        <item itemvalue="Application.data.DataTest" />
+        <item itemvalue="Application.SurveyTest" />
         <item itemvalue="Application.WriteTest" />
+        <item itemvalue="Application.ReadTest" />
+        <item itemvalue="Application.data.DataTest" />
+        <item itemvalue="Application.UserTest" />
       </list>
     </recent_temporary>
   </component>
@@ -231,7 +234,7 @@
       <workItem from="1732734069429" duration="2857000" />
       <workItem from="1732788524322" duration="3507000" />
       <workItem from="1732813386841" duration="12923000" />
-      <workItem from="1732875083617" duration="4738000" />
+      <workItem from="1732875083617" duration="9123000" />
     </task>
     <servers />
   </component>
@@ -254,8 +257,8 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/user/User.java</url>
-          <line>48</line>
-          <properties class="user.User" method="generateId">
+          <line>52</line>
+          <properties class="user.User">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
           </properties>

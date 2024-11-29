@@ -1,4 +1,4 @@
-package visit;
+package selfcare;
 
 import java.util.Scanner;
 
