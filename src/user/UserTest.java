@@ -16,19 +16,30 @@ import static user.User.getUser;
 
 public class UserTest
 {
-   public static void main(String[] args) {
+   public static void main(String[] args)
+   {
 
+      // Declare variables
       String email = "john.smith@mageepractice.com";
       String password = "123456";
 
+      // Get the key for the user
       String key = Data.getKeyByValue("./data/user.txt", email);
+      System.out.println("Key: " + key + "\n");
 
-      System.out.println("Key: " + key);
-
+      // Test for the getUser method
       User user = getUser(key);
-      System.out.println("Recorded user data: " + user);
+      System.out.println(user + "\n");
 
-      System.out.println(user.login(password));
+      // Test for the login method
+      boolean login = user.login(password);
+      if (login)
+      {
+         System.out.println("Login successful");
+      } else
+      {
+         System.out.println("Login failed");
+      }
 
    }//main
 }//class

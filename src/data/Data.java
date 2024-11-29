@@ -54,8 +54,6 @@ public class Data
    {
       String data = getData(path, key);
 
-      System.out.println("The data: " + data);
-
       if (data.equals("Error"))
       {
          return "Not found";

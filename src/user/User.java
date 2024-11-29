@@ -3,9 +3,7 @@ package user;
 import common.Crypto;
 import data.Data;
 
-import java.io.IOException;
 import java.util.Arrays;
-import java.util.Scanner;
 import java.util.UUID;
 
 /****
@@ -50,6 +48,7 @@ public class User
 
    private long generateId()
    {
+      // Random Id with module 100000000 for 8 digits length
       return Math.abs(UUID.randomUUID().getMostSignificantBits() % 100000000);
    }// generateId
 
@@ -74,8 +73,6 @@ public class User
       String userPasswordHash = Data.getValue("./data/user.txt", userKey, 3);
       String passwordHash = Crypto.generateHash(password);
 
-      System.out.println("User password hash: " + userPasswordHash);
-
       if (passwordHash.equals(userPasswordHash))
       {
          return true;
@@ -85,12 +82,10 @@ public class User
 
    public String toString()
    {
-      return "User{" +
-              "id=" + id +
-              ", type='" + type + '\'' +
-              ", name='" + name + '\'' +
-              ", email='" + email + '\'' +
-              ", passwordHash='" + passwordHash + '\'' +
-              '}';
+      return "User information:\n" +
+              "id:\t" + id +
+              "\ntype:\t" + type +
+              "\nname:\t" + name +
+              "\nemail:\t" + email;
    }
 }//class
