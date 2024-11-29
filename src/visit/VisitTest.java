@@ -1,15 +1,11 @@
 package visit;
 
 import bot.Bot;
-import common.Prompt;
 import data.Data;
-import user.Doctor;
-import user.Patient;
-import user.User;
+import selfcare.Survey;
 
 import java.io.IOException;
 import java.util.Scanner;
-import java.util.UUID;
 
 /****
  ***** Created by pcurr on 15/11/2024
@@ -38,17 +34,6 @@ public class VisitTest
 
       //Evaluate metrics collected in report format
       System.out.println(Evaluate.evaluateMetrics(newVisit));
-
-      //
-      Survey survey = new Survey();
-
-      String prompt = survey.CreatePrompt();
-
-      String pdfIdentifier = Data.getData("./data/data.txt", "pdfIdentifierSurvey");
-
-      Bot chat = new Bot(pdfIdentifier, prompt);
-
-      System.out.println(chat.getResponse());
 
       //closeScanner
       keyboard.close();

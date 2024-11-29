@@ -27,11 +27,11 @@ public class Bot
 
    private String botResponse;
 
-   public Bot() throws IOException
+   public Bot()
    {
    }
 
-   public Bot(String pdfIdentifier, String prompt) throws IOException
+   public Bot(String pdfIdentifier, String prompt)
    {
       this.pdfUri = pdfUrl + pdfIdentifier;
       this.prompt = prompt;
