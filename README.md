@@ -36,7 +36,36 @@ Diabetes UK - Know Diabetes. Fight Diabetes.
 [https://www.diabetes.org.uk/](https://www.diabetes.org.uk/)
 
 ## Methodology
-...
+Due to size of project team and application we need to build as a team we decided that an Agile Scrum methodology would
+be used.
+
+We went with the agile approach so that we could be flexible to changing requirements and/or new features and so that we
+could break development into iterative pieces of work that could be assigned to all team members.
+
+To ensure we could track progress a Jira board was set up.
+https://uucom809.atlassian.net/jira/core/projects/COM/board****
+
+We have also created a project burndown chart to ensure progress does not stall and any blockers can be called out as 
+and when they are encountered.
+
+For specialist roles Ciaran & Mark are taking on role as Subject Matter Experts given their familiarity 
+with Diabetes, use cases and given their respective backgrounds in that field. We feel they are best served to identify 
+customer needs and feedback to the product owner throughout course of the project.
+
+Eduardo is taking on role as Product Owner and is managing product backlog optimising value of the product. Eduardo 
+is also taking lead developer role responsible for overall code design.
+
+Paul is taking on role of Scrum Master overseeing the Jira board and the Github repository and remove any obstacles
+trying to support Eduardo with code design.
+
+Andrew is taking on role of tester and will compile the test plan and carry out unit testing at that stage.
+
+Ronan will be responsible for communication with end users, will oversee the file management aspect of our solution
+and is put together our PowerPoint presentation and content at our final Sprint Review when we present our application
+to the University.
+
+All team members will also act as the development team and will each be assigned their own development package to
+complete.
 
 ## UML
 - Flow:
