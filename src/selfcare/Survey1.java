@@ -253,6 +253,134 @@ public class Survey {
 
     }//Survey Method
 
+    
+         public void outputResults() {
+
+            // Question 1: Blood Glucose
+             System.out.println("1: Blood Glucose");
+             if (bloodGlucose.equalsIgnoreCase("a")) {
+                 System.out.println("Blood sugar is usually greater than 10mmol/L");
+             } else if (bloodGlucose.equalsIgnoreCase("b")) {
+                 System.out.println("Blood sugar is between 4-10mmol/L");
+             } else if (bloodGlucose.equalsIgnoreCase("c")) {
+                 System.out.println("Blood sugar is less than 4mmol/L");
+             }
+
+             // Question 2: Urination
+             System.out.println("2: Urination");
+             if (symptomPee.equalsIgnoreCase("a")) {
+                 System.out.println("You have answered you are urinating more regularly.");
+             } else if (symptomPee.equalsIgnoreCase("b")) {
+                 System.out.println("You have answered you have no change in urination.");
+             } else if (symptomPee.equalsIgnoreCase("c")) {
+                 System.out.println("You have answered you are urinating less regularly.");
+             }
+
+             // Question 3: Hunger
+             System.out.println("3: Hunger");
+             if (symptomHungry.equalsIgnoreCase("a")) {
+                 System.out.println("You have answered you are constantly hungry.");
+             } else if (symptomHungry.equalsIgnoreCase("b")) {
+                 System.out.println("You have answered you have no change in appetite.");
+             } else if (symptomHungry.equalsIgnoreCase("c")) {
+                 System.out.println("You have answered your appetite has reduced.");
+             }
+
+             // Question 4: Thirst
+             System.out.println("4: Thirst");
+             if (symptomThirst.equalsIgnoreCase("a")) {
+                 System.out.println("You have answered you are constantly thirsty.");
+             } else if (symptomThirst.equalsIgnoreCase("b")) {
+                 System.out.println("You have answered you have had no change in your thirst.");
+             } else if (symptomThirst.equalsIgnoreCase("c")) {
+                 System.out.println("You have answered you are drinking less than usual.");
+             }
+
+             // Question 5: Smoking Status
+             System.out.println("5: Smoking Status");
+             if (smokingStatus.equalsIgnoreCase("a")) {
+                 System.out.println("You smoke tobacco products.");
+             } else if (smokingStatus.equalsIgnoreCase("b")) {
+                 System.out.println("You do not smoke tobacco products.");
+             }
+
+             // Question 6: Weight Management
+             System.out.println("6: Weight Management");
+             if (weightManagment.equalsIgnoreCase("a")) {
+                 System.out.println("You feel you are likely overweight.");
+             } else if (weightManagment.equalsIgnoreCase("b")) {
+                 System.out.println("You feel you are likely an average weight.");
+             } else if (weightManagment.equalsIgnoreCase("c")) {
+                 System.out.println("You feel you are underweight.");
+             }
+
+             // Question 7: Flu Vaccination
+             System.out.println("7: Flu Vaccination");
+             if (fluVaccination.equalsIgnoreCase("a")) {
+                 System.out.println("You get your flu vaccination each year.");
+             } else if (fluVaccination.equalsIgnoreCase("b")) {
+                 System.out.println("You do not get your yearly flu vaccination.");
+             }
+
+             // Question 8: Foot Temperature
+             System.out.println("8: Foot Temperature");
+             if (feetTemp.equalsIgnoreCase("a")) {
+                 System.out.println("Your feet are usually warm.");
+             } else if (feetTemp.equalsIgnoreCase("b")) {
+                 System.out.println("Your feet are usually cold.");
+             }
+
+             // Question 9: Foot Ulcers
+             System.out.println("9: Foot Ulcers");
+             if (feetUlcer.equalsIgnoreCase("a")) {
+                 System.out.println("You have no ulcers on your feet.");
+             } else if (feetUlcer.equalsIgnoreCase("b")) {
+                 System.out.println("You have an active ulcer on your feet.");
+                 // Additional question if the user has an ulcer
+                 if (feetSeeingSomeone.equalsIgnoreCase("a")) {
+                     System.out.println("You are seeing a health professional regarding your ulcer.");
+                 } else if (feetSeeingSomeone.equalsIgnoreCase("b")) {
+                     System.out.println("You are not seeing a health professional regarding your ulcer.");
+                 }
+             }
+
+             // Question 10: Foot Sensation
+             System.out.println("10: Foot Sensation");
+             if (feetSensation.equalsIgnoreCase("a")) {
+                 System.out.println("You have numbness or tingling in your feet.");
+             } else if (feetSensation.equalsIgnoreCase("b")) {
+                 System.out.println("You have no change in the sensation of your feet.");
+             }
+
+             // Question 11: Blurred Vision
+             System.out.println("11: Blurred Vision");
+             if (visionBlurred.equalsIgnoreCase("a")) {
+                 System.out.println("Your vision is blurred.");
+             } else if (visionBlurred.equalsIgnoreCase("b")) {
+                 System.out.println("Your vision is not blurred.");
+             }
+
+             // Question 12: Visual Acuity
+             System.out.println("12: Visual Acuity");
+             if (visionAcuity.equalsIgnoreCase("a")) {
+                 System.out.println("Your visual acuity has decreased.");
+             } else if (visionAcuity.equalsIgnoreCase("b")) {
+                 System.out.println("Your visual acuity has not changed.");
+             }
+
+             // Question 13: Blood Pressure
+             System.out.println("13: Blood Pressure");
+             if (bloodPressure.equalsIgnoreCase("a")) {
+                 System.out.println("Your blood pressure is greater than 140mmHg.");
+             } else if (bloodPressure.equalsIgnoreCase("b")) {
+                 System.out.println("Your blood pressure is less than 140mmHg.");
+             } else if (bloodPressure.equalsIgnoreCase("c")) {
+                 System.out.println("You are unsure of your blood pressure.");
+             }
+         }
+
+
+
         public static void main (String[]args){
 
             new Survey();
