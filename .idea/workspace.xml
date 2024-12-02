@@ -5,12 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0c770ac8-20ad-4c35-8456-af4186194534" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/selfcare/SurveyTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data/data.txt" beforeDir="false" afterPath="$PROJECT_DIR$/data/data.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bot/Bot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bot/Bot.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/visit/Survey.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/selfcare/Survey.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/visit/VisitTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/visit/VisitTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
