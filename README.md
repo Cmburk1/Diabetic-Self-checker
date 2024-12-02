@@ -12,7 +12,7 @@
 
 ## Requirements
 ### Functional
-To build an application that can be used by both patients and medical professionals to check for diabetes:
+To build an application that can be used by both patients and medical professionals to evaluate a users diabetes:
 
 The application should be able to evaluate and give some directions on the user's input and recommend the next steps.
 
@@ -27,7 +27,8 @@ guides to the users based on their input.
 the next steps.
 
 ### Technical
-...
+The application will run on JAVA and must allow users to input data based upon a prompt, when the user has completed this, the application must be able to put some output
+to the user regarding avdice base upon their answers.
 
 ---
 #### References
