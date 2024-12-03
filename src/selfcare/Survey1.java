@@ -377,9 +377,127 @@ public class Survey {
              } else if (bloodPressure.equalsIgnoreCase("c")) {
                  System.out.println("You are unsure of your blood pressure.");
              }
-         }
+         }//Could maybe be output for Healthcare professional if that wanted to get the information
 
+    protected void SelfCare(){
+        // Question 1: Blood Glucose
+        System.out.println("1: Blood Glucose");
+        if (bloodGlucose.equalsIgnoreCase("a")) {
+            System.out.println("As your Blood sugar is usually greater than 10mmol/L, You should contact your healthcare provider to have your diabetes reviewed");
+        } else if (bloodGlucose.equalsIgnoreCase("b")) {
+            System.out.println("As your blood Blood sugar is usually between 4-10mmol/L, You are managing your diabetes well, you should keep doing this");
+        } else if (bloodGlucose.equalsIgnoreCase("c")) {
+            System.out.println("As your blood Sugar is usually less than 4mmol/L, You is a little low, you should contact your healthcare provider to have your diabetes reviewed");
+        }
 
+        // Question 2: Urination
+        System.out.println("2: Urination");
+        if (symptomPee.equalsIgnoreCase("a")) {
+            System.out.println("You have answered you are urinating more regularly, this may indicate your  diabetes needs reviewed, please contact your healthcare provider");
+        } else if (symptomPee.equalsIgnoreCase("b")) {
+            System.out.println("You have answered you have no change in urination, this is good, no further action needed");
+        } else if (symptomPee.equalsIgnoreCase("c")) {
+            System.out.println("You have answered you are urinating less regularly, this may indicate you are not drinking enough or that your kidneys are not working properly, please contact your healthcare provider");
+        }
+
+        // Question 3: Hunger
+        System.out.println("3: Hunger");
+        if (symptomHungry.equalsIgnoreCase("a")) {
+            System.out.println("You have answered you are constantly hungry, This many indicate your diabetes needs reviewed, please contact your healthcare provider");
+        } else if (symptomHungry.equalsIgnoreCase("b")) {
+            System.out.println("You have answered you have no change in appetite, This is good, no further action needed");
+        } else if (symptomHungry.equalsIgnoreCase("c")) {
+            System.out.println("You have answered your appetite has reduced, Please monitor this and if your need futher advice, please contact your healthcare provider");
+        }
+
+        // Question 4: Thirst
+        System.out.println("4: Thirst");
+        if (symptomThirst.equalsIgnoreCase("a")) {
+            System.out.println("You have answered you are constantly thirsty, This may indicate your diabetes needs reviewed, please contact your healthcare provider");
+        } else if (symptomThirst.equalsIgnoreCase("b")) {
+            System.out.println("You have answered you have had no change in your thirst, This is good, take no further action");
+        } else if (symptomThirst.equalsIgnoreCase("c")) {
+            System.out.println("You have answered you are drinking less than usual, you need to keep yourself hydrated, please increase your fluid intake");
+        }
+
+        // Question 5: Smoking Status
+        System.out.println("5: Smoking Status");
+        if (smokingStatus.equalsIgnoreCase("a")) {
+            System.out.println("You indicated that your smoke, smoking while having diabetes increases your risk of heartattacks and strokes, Please consider stopping");
+        }
+
+        // Question 6: Weight Management
+        System.out.println("6: Weight Management");
+        if (weightManagment.equalsIgnoreCase("a")) {
+            System.out.println("You feel you are likely overweight, Please consider weightloss actions like increasing daily exercise and reduction in food intake");
+        } else if (weightManagment.equalsIgnoreCase("b")) {
+            System.out.println("You feel you are likely an average weight, This is good, please keep this up");
+        } else if (weightManagment.equalsIgnoreCase("c")) {
+            System.out.println("You feel you are underweight, If you have been losing weight, this indicates you need reviewed, please contact your healthcare provider");
+        }
+
+        // Question 7: Flu Vaccination
+        System.out.println("7: Flu Vaccination");
+        if (fluVaccination.equalsIgnoreCase("a")) {
+            System.out.println("You get your flu vaccination each year, This is good, please keep doing this");
+        } else if (fluVaccination.equalsIgnoreCase("b")) {
+            System.out.println("You do not get your yearly flu vaccination, Catching flu while having diabetes can put your at greater risk of complications please consider the flu vaccine");
+        }
+
+        // Question 8: Foot Temperature
+        System.out.println("8: Foot Temperature");
+        if (feetTemp.equalsIgnoreCase("a")) {
+            System.out.println("Your feet are usually warm, this is good indication you are not suffering from some complications of diabetes");
+        } else if (feetTemp.equalsIgnoreCase("b")) {
+            System.out.println("Your feet are usually cold, this may indicate your need a foot check with your healthcare provider");
+        }
+
+        // Question 9: Foot Ulcers
+        System.out.println("9: Foot Ulcers");
+        if (feetUlcer.equalsIgnoreCase("a")) {
+            System.out.println("You have no ulcers on your feet, this is good");
+        } else if (feetUlcer.equalsIgnoreCase("b")) {
+            System.out.println("You have an active ulcer on your feet, This could be urgent, please contact your healthcare provider for review");
+            // Additional question if the user has an ulcer
+            if (feetSeeingSomeone.equalsIgnoreCase("a")) {
+                System.out.println("You are seeing a health professional regarding your ulcer, If they are not aware of this ulcer, please contact them");
+            }//
+        }
+
+        // Question 10: Foot Sensation
+        System.out.println("10: Foot Sensation");
+        if (feetSensation.equalsIgnoreCase("a")) {
+            System.out.println("You have numbness or tingling in your feet, this could indicate nerve damage, please contact your healthcare provider for advice");
+        } else if (feetSensation.equalsIgnoreCase("b")) {
+            System.out.println("You have no change in the sensation of your feet, this means you are not suffering from complications of diabetes");
+        }
+
+        // Question 11: Blurred Vision
+        System.out.println("11: Blurred Vision");
+        if (visionBlurred.equalsIgnoreCase("a")) {
+            System.out.println("Your vision is blurred, This means your vision needs reviewed for, please contact your healthcare provider for advice");
+        } else if (visionBlurred.equalsIgnoreCase("b")) {
+            System.out.println("Your vision is not blurred, this is good, please keep monitoring your diabetes");
+        }
+
+        // Question 12: Visual Acuity
+        System.out.println("12: Visual Acuity");
+        if (visionAcuity.equalsIgnoreCase("a")) {
+            System.out.println("Your visual acuity has decreased, this may indicate damage related to diabetes, you should contact your healthcare provider");
+        } else if (visionAcuity.equalsIgnoreCase("b")) {
+            System.out.println("Your visual acuity has not changed, this is good, please keep monitoring your diabetes");
+        }
+
+        // Question 13: Blood Pressure
+        System.out.println("13: Blood Pressure");
+        if (bloodPressure.equalsIgnoreCase("a")) {
+            System.out.println("Your blood pressure is greater than 140mmHg, This is a little high, please contact your healthcare provider");
+        } else if (bloodPressure.equalsIgnoreCase("b")) {
+            System.out.println("Your blood pressure is less than 140mmHg, this is textbook, Please continue this, keep your salt intake low, exercise regularly and do not smoke");
+        } else if (bloodPressure.equalsIgnoreCase("c")) {
+            System.out.println("You are unsure of your blood pressure, this is okay, but please consider getting your blood pressure checked on a regular basis");
+        }
+    }//Output for user
 
         public static void main (String[]args){
 
