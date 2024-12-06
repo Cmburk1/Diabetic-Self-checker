@@ -32,7 +32,7 @@ public class UserTest
       System.out.println(user + "\n");
 
       // Test for the login method
-      boolean login = user.login(password);
+      boolean login = User.login(email, password);
       if (login)
       {
          System.out.println("Login successful");

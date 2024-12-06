@@ -3,16 +3,10 @@ package menu;
 import common.Crypto;
 import common.Prompt;
 import data.Data;
-import user.Doctor;
-import user.Patient;
 import user.User;
 import visit.Visit;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.Scanner;
-
-import static user.User.getUser;
 
 /****
  ***** Created by Ciaran on 28/11/24
@@ -27,95 +21,13 @@ public class Menu
    private int doctorId = 0;
    private int specialistId = 0;
 
-   private static User userMenu;
+   private static User loggedUser;
+   private String email, password;
 
    public Menu()
    {
       keyboard = new Scanner(System.in);
    }//menu
-
-   public void userModule()
-   {
-      //declare variable
-      char userModuleChoice;
-      String email, password;
-
-      System.out.println("Welcome to Diabetes Health Checker Application");
-      System.out.println("----------------------------------");
-      email = Prompt.getText("Please enter your email address: ");
-      String key = Data.getKeyByValue("./data/user.txt", email);
-
-      if (key != null)
-      {
-         userMenu = getUser(key);
-
-         System.out.println("Welcome " + userMenu.getName());
-         password = Prompt.getText("Please enter your password: ");
-         if (userMenu.login(password))
-         {
-            System.out.println("Login successful");
-         } else
-         {
-            System.out.println("Invalid password");
-         }
-      } else
-      {
-         userModuleChoice = Prompt.getChar("User not registered. Do you want to register? (Y/N)");
-         if (userModuleChoice == 'Y')
-         {
-            // NEW REGISTRATION
-            System.out.println("Please register ");
-            System.out.println("----------------");
-            password = Prompt.getText("Please select password (6 alphanumeric chars) : ");
-            String passwordHash = Crypto.generateHash(password);
-            String type = Prompt.getText("Are you Doctor or Patient? (Patient/ Doctor): ");
-
-            // Create new user
-            User user = null;
-
-            String additionalInfo = "";
-            if (type.equalsIgnoreCase("PATIENT"))
-            {
-               String name = Prompt.getText("Please confirm patient name: ");
-               String birthDateString = Prompt.getText("Please enter your date of birth (dd/MM/yyyy): ");
-
-               // parse
-               Date birthDate = null;
-
-               try
-               {
-                  birthDate = new SimpleDateFormat("dd/MM/yyyy").parse(birthDateString);
-                  additionalInfo = birthDateString;
-               } catch (Exception e)
-               {
-                  System.out.println("Invalid date format, please try again.");
-                  System.exit(1);
-               }
-
-               user = new Patient(name, "Patient", email, passwordHash, birthDate);
-
-            } else if (type.equalsIgnoreCase("DOCTOR"))
-            {
-               String name = Prompt.getText("Please confirm your practicing GP name: ");
-               String practice = Prompt.getText("Please enter your practice: ");
-               additionalInfo = practice;
-
-               user = new Doctor(name, "Doctor", email, passwordHash, practice);
-            } else
-            {
-               System.out.println("Invalid user type. Please try again.");
-               System.exit(1);
-            }
-
-            // Register new user
-            user.register(additionalInfo);
-         } else
-         {
-            System.out.println("You have chosen not to register. Exiting the application");
-         }
-      }
-
-   }
 
    public void mainMenu()
    {
@@ -266,12 +178,12 @@ public class Menu
 
    public void printCurrentUserInfo()
    {
-      System.out.println(userMenu);
+      System.out.println(loggedUser);
    }
 
    public void printCurrentUserType()
    {
-      System.out.println("User type: " + userMenu.getType());
+      System.out.println("User type: " + loggedUser.getType());
    }
 
    public void visitModule()
@@ -300,8 +212,154 @@ public class Menu
    public void recordVisit()
    {
       Visit newVisit = new Visit();
-      newVisit.registerMetrics(userMenu.getId());
+      newVisit.registerMetrics(loggedUser.getId());
       newVisit.printMetrics();
+   }
+
+   public void showHeader()
+   {
+      String title = """
+              ######                                                   #                 \s
+              #     # #   ##   #####  ###### ##### ######  ####       # #   #####  ##### \s
+              #     # #  #  #  #    # #        #   #      #          #   #  #    # #    #\s
+              #     # # #    # #####  #####    #   #####   ####     #     # #    # #    #\s
+              #     # # ###### #    # #        #   #           #    ####### #####  ##### \s
+              #     # # #    # #    # #        #   #      #    #    #     # #      #     \s
+              ######  # #    # #####  ######   #   ######  ####     #     # #      #     \s
+                                                                                         \s
+              """;
+      System.out.println(title);
+   }
+
+   public void userModule()
+   {
+      // Declare variable
+      int userModuleChoice;
+
+      // Prompt for email and check if user is registered
+      email = Prompt.getText("Please enter your email address: ");
+      String key = Data.getKeyByValue("./data/user.txt", email);
+
+      // Validate if the user is found into the data
+      if (key != null)
+      {
+         // Call the getUser static method from the class User
+         loggedUser = User.getUser(key);
+
+         // Check if the user is found (after finding the key)
+         if (loggedUser == null)
+         {
+            System.out.println("User not found");
+         } else
+         {
+            // Call the loginSubmodule private method
+            loginSubmodule();
+         }
+      } else
+      {
+         userModuleChoice = getChoice(new String[]{"Register", "Exit"});
+         switch (userModuleChoice)
+         {
+            case 1 -> registerSubmodule();
+            case 2 -> System.out.println("You have chosen not to register. Exiting the application");
+         }
+      }
+   }// userModule
+
+   private void loginSubmodule()
+   {
+
+      // Display welcome message and prompt for password
+      password = Prompt.getText("Please enter your password: ");
+
+      // Check if the password is correct
+      if (User.login(email, password))
+      {
+         System.out.println("Login successful!");
+         System.out.println("Welcome " + loggedUser.getName());
+         loggedUser = User.getUser(Data.getKeyByValue("./data/user.txt", email));
+      } else
+      {
+         System.out.println("Invalid password");
+      }
+   }// loginSubmodule
+
+   private void registerSubmodule()
+   {
+      // Declare variables
+      int userTypeChoice;
+      String additionalInfo = "";
+
+      // Prompt for name, and new password and generate the hash of the password
+      String name = Prompt.getText("Name: ");
+      password = getInitialPassword();
+      String passwordHash = Crypto.generateHash(password);
+
+      // Prompt for user type and for the additional information (date of birth or practice)
+      userTypeChoice = getChoice(new String[]{"Patient", "Doctor"});
+      additionalInfo = switch (userTypeChoice)
+      {
+         case 1 -> Prompt.getDateText("Please enter your date of birth (dd/MM/yyyy): ", "dd/MM/yyyy");
+         case 2 -> Prompt.getText("Please enter your practice: ");
+         default -> additionalInfo;
+      };
+
+      // Register the user saving his data into the file
+      try
+      {
+         User newUser = new User(name, "Patient", email, passwordHash);
+
+         // Call the registerUser method from the User class
+         if (newUser.registerUser(additionalInfo))
+         {
+            System.out.println("User successfully registered!");
+
+            // Set the new registered user as the logged user
+            loggedUser = newUser;
+         } else
+         {
+            System.out.println("Registration failed, please restart application and try again.");
+         }
+
+      } catch (Exception e)
+      {
+         System.out.println("Error creating new patient: " + e.getMessage());
+      }
+   }// registerSubmodule
+
+   private static int getChoice(String[] options)
+   {
+      int choice;
+      for (int i = 0; i < options.length; i++)
+      {
+         System.out.println((i + 1) + ". " + options[i]);
+      }
+      choice = Prompt.getInt("Please choose an option: ");
+
+      if (choice < 1 || choice > options.length)
+      {
+         System.out.println("Invalid choice");
+         return getChoice(options);
+      }
+
+      return choice;
+   }// getChoice
+
+   private static String getInitialPassword(){
+      String password = Prompt.getText("Please enter your password: ");
+
+      while (password.length() < 6)
+      {
+         System.out.println("Password must be at least 6 characters long");
+         password = Prompt.getText("Please enter your password: ");
+      }
+
+      if (!password.equals(Prompt.getText("Please confirm your password: "))){
+         System.out.println("Passwords do not match");
+         getInitialPassword();
+      }
+
+      return password;
    }
 
 }//class

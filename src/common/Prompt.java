@@ -57,39 +57,37 @@ public class Prompt
       return result;
    }
 
-   public static Date getDate(String message, String dateFormat)
+   public static String getDateText(String message, String dateFormat)
    {
-      System.out.print(message);
-      String dateString = keyboard.next();
-      DateFormat formatter = new SimpleDateFormat(dateFormat);
+      String birthDateString = Prompt.getText(message);
+
+      while (!isValidDate(birthDateString, dateFormat))
+      {
+         System.out.println("Invalid date format. Please enter a valid date in the format " + dateFormat);
+         birthDateString = Prompt.getText(message);
+      }
+
+      return birthDateString;
+   }
+
+   private static boolean isValidDate(String birthDateString, String dateFormat)
+   {
+      DateFormat sdf = new SimpleDateFormat(dateFormat);
+      sdf.setLenient(false);
       try
       {
-         Date date = formatter.parse(dateString);
-         return date;
+         Date date = sdf.parse(birthDateString);
+         return true;
       } catch (ParseException e)
       {
-         System.out.println("Invalid input. Please enter a valid date: " + dateFormat);
-         return null;
+         return false;
       }
    }
 
    public static char getChar(String message)
    {
-      char userType;
-      while (true)
-      {
-         System.out.print(message);
-         String input = keyboard.nextLine();
-         if (input.length() == 1 && !Character.isDigit(input.charAt(0)))
-         {
-            userType = input.charAt(0);
-            break;
-         } else
-         {
-            System.out.println("Invalid input. Please input a single character.");
-         }
-      }
-      return userType;
+      System.out.print(message);
+      return keyboard.nextLine().charAt(0);
    }//getChar
 
    public static void setText(String message, String patientUniqueNumber)

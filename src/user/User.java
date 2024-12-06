@@ -66,44 +66,51 @@ public class User
          return null;
       }
 
-      System.out.println(Arrays.toString(data));
+      // System.out.println(Arrays.toString(data));
 
       return new User(data[0], data[1], data[2], data[3]);
    }//getUser
 
 
-   public boolean login(String password)
+   public static boolean login(String email, String password)
    {
-      String userKey = Data.getKeyByValue("./data/user.txt", this.email);
+      // Search for the user key
+      String userKey = Data.getKeyByValue("./data/user.txt", email);
 
+      // Call the checkPassword private method
       return checkPassword(userKey, password);
-   }//Login
+   }// Login
 
-   private boolean checkPassword(String userKey, String password)
+   // Check if the password corresponds to the user with the given key
+   private static boolean checkPassword(String userKey, String password)
    {
+      // Get the password hash from the data file
       String userPasswordHash = Data.getValue("./data/user.txt", userKey, 3);
+
+      // Generate the hash for the given password
       String passwordHash = Crypto.generateHash(password);
 
-      if (passwordHash.equals(userPasswordHash))
-      {
-         return true;
-      }
-      return false;
-   }//CheckPassword
+      // Compare the two hashes
+      return passwordHash.equals(userPasswordHash);
+   }// CheckPassword
 
-   public void register(String additionalInfo)
+   public boolean registerUser(String additionalInfo)
    {
+      // Generate the id for the new user
+      long id = generateId();
+
       try (BufferedWriter writer = new BufferedWriter(new FileWriter("./data/user.txt", true)))
       {
          writer.write(id + ":" + this.name + "," + this.type + "," + this.email + "," + this.passwordHash + "," + additionalInfo);
          writer.newLine();
-         System.out.println("You have successfully registered!");
+         //System.out.println("User successfully registered!");
+         return true;
       } catch (IOException e)
       {
          System.out.println("Registration failed, please restart application and try again.");
-         e.printStackTrace();
-      }//catch
-   }//registerUser
+         return false;
+      }// catch
+   }// registerUser
 
    public String toString()
    {
