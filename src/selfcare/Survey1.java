@@ -6,13 +6,13 @@ import java.util.Scanner;
  ******/
 
 
-public class Survey {
+public class Survey1 {
 
     Scanner keyboard = new Scanner(System.in);
 
     //Survey string variables
 
-    private String bloodGlucose, bloodPressure, weightManagment;
+    private String bloodGlucose, bloodPressure, weightManagement;
     private String symptomPee, symptomThirst, symptomHungry;
     private String feetTemp, feetUlcer, feetSeeingSomeone, feetSensation;
     private String visionBlurred, visionAcuity;
@@ -21,7 +21,7 @@ public class Survey {
 
 //Survey Question method with data entry
 
-     protected Survey() {
+     protected Survey1() {
 
         System.out.println("############################################################################");
         System.out.println("Hello User, you are now completing a screening survey, to complete this:");
@@ -117,14 +117,14 @@ public class Survey {
         System.out.println("a) I feel I'm likely overweight");
         System.out.println("b) I feel I'm likely an average weight");
         System.out.println("c) I feel I'm underweight");
-        weightManagment = keyboard.nextLine();
+        weightManagement = keyboard.nextLine();
 
-        while (!(weightManagment.equalsIgnoreCase("a") || weightManagment.equalsIgnoreCase("b") || weightManagment.equalsIgnoreCase("c"))) {
+        while (!(weightManagement.equalsIgnoreCase("a") || weightManagement.equalsIgnoreCase("b") || weightManagement.equalsIgnoreCase("c"))) {
             System.out.println("Sorry, this was an incompatible input. Please select an option from the available list:");
             System.out.println("a) I feel I'm likely overweight");
             System.out.println("b) I feel I'm likely an average weight");
             System.out.println("c) I feel I'm underweight");
-            weightManagment = keyboard.nextLine();
+            weightManagement = keyboard.nextLine();
         }//while statement for data validation
 
         System.out.println("07/14 People with diabetes are encouraged to get there yearly flu vaccination, do you");
@@ -306,11 +306,11 @@ public class Survey {
 
              // Question 6: Weight Management
              System.out.println("6: Weight Management");
-             if (weightManagment.equalsIgnoreCase("a")) {
+             if (weightManagement.equalsIgnoreCase("a")) {
                  System.out.println("You feel you are likely overweight.");
-             } else if (weightManagment.equalsIgnoreCase("b")) {
+             } else if (weightManagement.equalsIgnoreCase("b")) {
                  System.out.println("You feel you are likely an average weight.");
-             } else if (weightManagment.equalsIgnoreCase("c")) {
+             } else if (weightManagement.equalsIgnoreCase("c")) {
                  System.out.println("You feel you are underweight.");
              }
 
@@ -428,11 +428,11 @@ public class Survey {
 
         // Question 6: Weight Management
         System.out.println("6: Weight Management");
-        if (weightManagment.equalsIgnoreCase("a")) {
+        if (weightManagement.equalsIgnoreCase("a")) {
             System.out.println("You feel you are likely overweight, Please consider weightloss actions like increasing daily exercise and reduction in food intake");
-        } else if (weightManagment.equalsIgnoreCase("b")) {
+        } else if (weightManagement.equalsIgnoreCase("b")) {
             System.out.println("You feel you are likely an average weight, This is good, please keep this up");
-        } else if (weightManagment.equalsIgnoreCase("c")) {
+        } else if (weightManagement.equalsIgnoreCase("c")) {
             System.out.println("You feel you are underweight, If you have been losing weight, this indicates you need reviewed, please contact your healthcare provider");
         }
 
@@ -501,14 +501,7 @@ public class Survey {
 
         public static void main (String[]args){
 
-            new Survey();
-
-
-
-
-
-
-
+            new Survey1();
 
         }//main
     }//Class

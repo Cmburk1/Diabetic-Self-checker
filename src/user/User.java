@@ -61,6 +61,11 @@ public class User
    {
       String[] data = Data.getData("./data/user.txt", email).split(",");
 
+      if (data.length == 0)
+      {
+         return null;
+      }
+
       System.out.println(Arrays.toString(data));
 
       return new User(data[0], data[1], data[2], data[3]);
@@ -105,4 +110,8 @@ public class User
               "\nemail:\t" + email;
    }//toString
 
+   public String getName()
+   {
+      return name;
+   }
 }//class

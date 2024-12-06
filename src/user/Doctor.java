@@ -12,6 +12,11 @@ public class Doctor extends User{
         this.practice = practice;
     }//constructor
 
+    public Doctor(String name, String type, String email, String passwordHash, String practice) {
+        super(name, type, email, passwordHash);
+        this.practice = practice;
+    }//constructor
+
     public long getId(){
         return id;
     }//getID
