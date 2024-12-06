@@ -17,6 +17,11 @@ public class Patient extends User {
         this.birthDate = birthDate;
     }//constructor
 
+      public Patient(String name, String type, String email, String passwordHash, Date birthDate) {
+         super(name, type, email, passwordHash);
+         this.birthDate = birthDate;
+      }//constructor
+
     protected double calculateAge(){
         //calculate age from birthdate
         long ageInMillis = new Date().getTime() - birthDate.getTime();

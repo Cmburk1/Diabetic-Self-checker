@@ -36,7 +36,8 @@ public class Data
 
       if (data.equals("Error"))
       {
-         return "Error getting data";
+         System.out.println("Error getting data");
+         return null;
       }
 
       for (String line : data.split("\n"))
@@ -47,7 +48,8 @@ public class Data
          }
       }
 
-      return "Value not found";
+      System.out.println("Value not found");
+      return null;
    }
 
    public static String getValue(String path, String key, int position)
