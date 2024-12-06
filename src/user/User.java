@@ -91,12 +91,15 @@ public class User
       return false;
    }//CheckPassword
 
-   public void register(String additionalInfo){
-      try(BufferedWriter writer = new BufferedWriter(new FileWriter("./data/user.txt", true))){
+   public void register(String additionalInfo)
+   {
+      try (BufferedWriter writer = new BufferedWriter(new FileWriter("./data/user.txt", true)))
+      {
          writer.write(id + ":" + this.name + "," + this.type + "," + this.email + "," + this.passwordHash + "," + additionalInfo);
          writer.newLine();
          System.out.println("You have successfully registered!");
-      } catch (IOException e){
+      } catch (IOException e)
+      {
          System.out.println("Registration failed, please restart application and try again.");
          e.printStackTrace();
       }//catch
@@ -104,8 +107,7 @@ public class User
 
    public String toString()
    {
-      return
-              "type:\t" + type +
+      return "type:\t" + type +
               "\nname:\t" + name +
               "\nemail:\t" + email;
    }//toString
@@ -113,5 +115,15 @@ public class User
    public String getName()
    {
       return name;
+   }
+
+   public String getType()
+   {
+      return type;
+   }
+
+   public long getId()
+   {
+      return id;
    }
 }//class

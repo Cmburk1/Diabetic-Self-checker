@@ -37,8 +37,8 @@ public class Menu
    public void userModule()
    {
       //declare variable
+      char userModuleChoice;
       String email, password;
-      char registerChoice;
 
       System.out.println("Welcome to Diabetes Health Checker Application");
       System.out.println("----------------------------------");
@@ -60,8 +60,8 @@ public class Menu
          }
       } else
       {
-         registerChoice = Prompt.getChar("User not registered. Do you want to register? (Y/N)");
-         if (registerChoice == 'Y')
+         userModuleChoice = Prompt.getChar("User not registered. Do you want to register? (Y/N)");
+         if (userModuleChoice == 'Y')
          {
             // NEW REGISTRATION
             System.out.println("Please register ");
@@ -214,7 +214,7 @@ public class Menu
       // Further processing for guest access
    }//continueAsGuest
 
-   private void recordVisit()
+   private void recordVisit1()
    {
       System.out.println("Recording a new visit...");
       System.out.println("Enter Visit ID: ");
@@ -263,5 +263,45 @@ public class Menu
       //visit.evaluatePatient();
       System.out.println(visit);
    }//recordVisit
+
+   public void printCurrentUserInfo()
+   {
+      System.out.println(userMenu);
+   }
+
+   public void printCurrentUserType()
+   {
+      System.out.println("User type: " + userMenu.getType());
+   }
+
+   public void visitModule()
+   {
+      //declare variable
+      int registerModuleChoice;
+
+      registerModuleChoice = Prompt.getInt("""
+              1. Create a new record
+              2. View patient records
+              3. Return
+              Please choose an option:\s""");
+
+      if (registerModuleChoice == 1)
+      {
+         recordVisit();
+      } else if (registerModuleChoice == 2)
+      {
+         viewPatientRecords();
+      } else
+      {
+         System.out.println("Invalid choice");
+      }
+   }
+
+   public void recordVisit()
+   {
+      Visit newVisit = new Visit();
+      newVisit.registerMetrics(userMenu.getId());
+      newVisit.printMetrics();
+   }
 
 }//class

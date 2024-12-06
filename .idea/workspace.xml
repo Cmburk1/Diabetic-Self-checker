@@ -5,20 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0c770ac8-20ad-4c35-8456-af4186194534" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/data/history.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/menu/MenuTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/user.txt" beforeDir="false" afterPath="$PROJECT_DIR$/data/user.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/Menu.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/Visit.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/Data.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/menu/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/menu/Menu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/menu/Menu1.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/selfcare/Survey1.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/selfcare/Survey1.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/menu/MenuTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/menu/MenuTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/user/Doctor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/Doctor.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/user/Patient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/Patient.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/user/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/user/UserTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/UserTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -151,8 +143,8 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="SurveyTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="selfcare.SurveyTest" />
+    <configuration name="UserTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="user.UserTest" />
       <module name="COM809-Group-Project" />
       <extension name="coverage">
         <pattern>
@@ -164,12 +156,12 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="UserTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="user.UserTest" />
+    <configuration name="VisitTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="visit.VisitTest" />
       <module name="COM809-Group-Project" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="selfcare.*" />
+          <option name="PATTERN" value="visit.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -189,10 +181,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="Application.MenuTest" />
+        <item itemvalue="Application.VisitTest" />
         <item itemvalue="Application.UserTest" />
         <item itemvalue="Application.Menu" />
         <item itemvalue="Application.Survey1" />
-        <item itemvalue="Application.SurveyTest" />
       </list>
     </recent_temporary>
   </component>
@@ -240,7 +232,7 @@
       <workItem from="1732813386841" duration="12923000" />
       <workItem from="1732875083617" duration="9123000" />
       <workItem from="1733477716309" duration="483000" />
-      <workItem from="1733478206973" duration="7263000" />
+      <workItem from="1733478206973" duration="12996000" />
     </task>
     <servers />
   </component>

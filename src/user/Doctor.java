@@ -20,4 +20,9 @@ public class Doctor extends User{
     public long getId(){
         return id;
     }//getID
+
+    public String toString()
+    {
+        return super.toString() +"practice:\t" + practice;
+    }//toString
 }//class

@@ -9,9 +9,23 @@ public class MenuTest
 {
    public static void main(String[] args)
    {
+      // Create a new Menu object
       Menu menu = new Menu();
+
+      // Call the userModule method (for registration or login)
       menu.userModule();
+
+      // Additional information
+      System.out.println("====================================");
+      System.out.println("User information:");
+      menu.printCurrentUserInfo();
+      System.out.println("====================================");
+      menu.printCurrentUserType();
+
+      // Call the visitModule method (for get records or create new record for a patient)
       menu.visitModule();
-      menu.selfCareModule();
+
+      // Call the selfCareModule method (for get self-care recommendations)
+      // menu.selfCareModule();
    }//main
 }//class

@@ -32,4 +32,9 @@ public class Patient extends User {
         return id;
     }//getID
 
+   public String toString()
+   {
+      return super.toString() +"date of birth:\t" + birthDate;
+   }//toString
+
 }//class
