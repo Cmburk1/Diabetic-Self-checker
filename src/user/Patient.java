@@ -1,5 +1,7 @@
 package user;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 /****
@@ -34,7 +36,12 @@ public class Patient extends User {
 
    public String toString()
    {
-      return super.toString() +"date of birth:\t" + birthDate;
+      return super.toString() +"\ndate of birth:\t" + getBirthDate();
    }//toString
 
+   public String getBirthDate()
+   {
+      DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
+      return df.format(birthDate);
+   }
 }//class

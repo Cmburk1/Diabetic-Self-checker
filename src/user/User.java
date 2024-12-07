@@ -2,11 +2,11 @@ package user;
 
 import common.Crypto;
 import data.Data;
+import data.Write;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.UUID;
 
 /****
@@ -27,7 +27,6 @@ public class User
    String type;// i.e. patient, doctor, nurse, carer
    String name;// either patient or doctor
    String email;
-   String password;
    String passwordHash;
 
    public User()
@@ -56,10 +55,9 @@ public class User
       return Math.abs(UUID.randomUUID().getMostSignificantBits() % 100000000);
    }// generateId
 
-
    public static User getUser(String email)
    {
-      String[] data = Data.getData("./data/user.txt", email).split(",");
+      String[] data = Data.getDataArray(1, email);
 
       if (data.length == 0)
       {
@@ -71,11 +69,10 @@ public class User
       return new User(data[0], data[1], data[2], data[3]);
    }//getUser
 
-
    public static boolean login(String email, String password)
    {
       // Search for the user key
-      String userKey = Data.getKeyByValue("./data/user.txt", email);
+      String userKey = Data.getKeyByValue(1, email);
 
       // Call the checkPassword private method
       return checkPassword(userKey, password);
@@ -85,7 +82,7 @@ public class User
    private static boolean checkPassword(String userKey, String password)
    {
       // Get the password hash from the data file
-      String userPasswordHash = Data.getValue("./data/user.txt", userKey, 3);
+      String userPasswordHash = Data.getValue(1, userKey, 3);
 
       // Generate the hash for the given password
       String passwordHash = Crypto.generateHash(password);
@@ -99,17 +96,14 @@ public class User
       // Generate the id for the new user
       long id = generateId();
 
-      try (BufferedWriter writer = new BufferedWriter(new FileWriter("./data/user.txt", true)))
-      {
-         writer.write(id + ":" + this.name + "," + this.type + "," + this.email + "," + this.passwordHash + "," + additionalInfo);
-         writer.newLine();
-         //System.out.println("User successfully registered!");
-         return true;
-      } catch (IOException e)
-      {
-         System.out.println("Registration failed, please restart application and try again.");
-         return false;
-      }// catch
+      String data = id + ":" +
+              this.name + "," +
+              this.type + "," +
+              this.email + ","
+              + this.passwordHash + ","
+              + additionalInfo;
+
+      return Data.writeData(1, data);
    }// registerUser
 
    public String toString()
@@ -133,4 +127,5 @@ public class User
    {
       return id;
    }
+
 }//class

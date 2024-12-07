@@ -25,4 +25,9 @@ public class Doctor extends User{
     {
         return super.toString() +"practice:\t" + practice;
     }//toString
+
+   public String getPractice()
+   {
+       return this.practice;
+   }
 }//class

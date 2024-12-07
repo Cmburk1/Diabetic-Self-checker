@@ -20,9 +20,9 @@ public class Bot
    final String PATH = "./data/data.txt";
 
    OkHttpClient client = new OkHttpClient();
-   String botUrl = Data.getData(PATH, "url");
-   String pdfUrl = Data.getData(PATH, "pdfUrl");
-   String apiKey = Data.getData(PATH, "apiKey");
+   String botUrl = Data.getData(2, "url");
+   String pdfUrl = Data.getData(2, "pdfUrl");
+   String apiKey = Data.getData(2, "apiKey");
    String prompt, pdfUri;
 
    private String botResponse;
