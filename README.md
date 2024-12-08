@@ -61,8 +61,7 @@ trying to support Eduardo with code design.
 
 Andrew is taking on role of tester and will compile the test plan and carry out unit testing at that stage.
 
-Ronan will be responsible for communication with end users, will oversee the file management aspect of our solution
-and is put together our PowerPoint presentation and content at our final Sprint Review when we present our application
+Ronan will be responsible for communication with end users and is putting together our PowerPoint presentation and content at our final Sprint Review when we present our application
 to the University.
 
 All team members will also act as the development team and will each be assigned their own development package to
