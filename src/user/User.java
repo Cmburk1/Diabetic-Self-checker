@@ -103,9 +103,9 @@ public class User
 
    public String toString()
    {
-      return "type:\t" + type +
-              "\nname:\t" + name +
-              "\nemail:\t" + email;
+      return "\ttype:\t\t" + type +
+              "\n\tname:\t\t" + name +
+              "\n\temail:\t\t" + email;
    }//toString
 
    public String getName()
@@ -123,4 +123,18 @@ public class User
       return id;
    }
 
+   protected void setEmail(String email)
+   {
+      this.email = email;
+   }
+
+   protected void setId(long id)
+   {
+      this.id = id;
+   }
+
+   protected String getEmail()
+   {
+      return email;
+   }
 }//class

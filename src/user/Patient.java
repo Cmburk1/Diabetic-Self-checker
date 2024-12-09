@@ -26,6 +26,11 @@ public class Patient extends User
       this.birthDate = birthDate;
    }//constructor
 
+   public Patient()
+   {
+
+   }
+
    protected double calculateAge()
    {
       //calculate age from birthdate
@@ -45,12 +50,28 @@ public class Patient extends User
 
    public String toString()
    {
-      return super.toString() + "\ndate of birth:\t" + getBirthDate();
+      return super.toString() +
+              "\n\tdate of birth:\t" + getBirthDate();
    }//toString
 
    public String getBirthDate()
    {
       DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
       return df.format(birthDate);
+   }
+
+   public void setEmail(String patientEmail)
+   {
+      super.setEmail(patientEmail);
+   }
+
+   public void setId(String keyByValue)
+   {
+      super.setId(Long.parseLong(keyByValue));
+   }
+
+   public String getEmail()
+   {
+      return super.getEmail();
    }
 }//class

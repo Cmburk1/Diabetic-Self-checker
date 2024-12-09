@@ -45,35 +45,33 @@ public class Menu
       int registerModuleChoice;
 
       // Show the options for the visit module
-      registerModuleChoice = getChoice(new String[]{"Create a new record", "View patient records", "Return", "Exit"});
+      registerModuleChoice = getChoice(new String[]{"Create a new record", "View patient records", "Exit"});
 
       // Check the choice and call the corresponding method
       switch (registerModuleChoice)
       {
          case 1 -> recordMetricsSubmodule();
          case 2 -> viewRecordsSubmodule();
-         case 3 -> userModule(); // Return to the main menu
-         case 4 ->
+         case 3 ->
          {
-            return false; // Exit the application
+            return true; // Exit the application
          }
       }
 
-      return true;
+      return false;
    }
 
    public void showHeader()
    {
-      String title = """
-              ######                                                   #                 \s
-              #     # #   ##   #####  ###### ##### ######  ####       # #   #####  ##### \s
-              #     # #  #  #  #    # #        #   #      #          #   #  #    # #    #\s
-              #     # # #    # #####  #####    #   #####   ####     #     # #    # #    #\s
-              #     # # ###### #    # #        #   #           #    ####### #####  ##### \s
-              #     # # #    # #    # #        #   #      #    #    #     # #      #     \s
-              ######  # #    # #####  ######   #   ######  ####     #     # #      #     \s
-                                                                                         \s
-              """;
+      String title = "\033[1;34m" + """
+        ######                                                   #                 
+        #     # #   ##   #####  ###### ##### ######  ####       # #   #####  ##### 
+        #     # #  #  #  #    # #        #   #      #          #   #  #    # #    #
+        #     # # #    # #####  #####    #   #####   ####     #     # #    # #    #
+        #     # # ###### #    # #        #   #           #    ####### #####  ##### 
+        #     # # #    # #    # #        #   #      #    #    #     # #      #     
+        ######  # #    # #####  ######   #   ######  ####     #     # #      #     
+        """ + "\033[0m";
       System.out.println(title);
    }
 
@@ -120,12 +118,13 @@ public class Menu
    private void loginSubmodule()
    {
       // Display welcome message and prompt for password
-      password = Prompt.getText("Please enter your password: ");
+      password = Prompt.getText("\033[36m" + "Please enter your password: ");
 
       // Check if the password is correct
       if (User.login(email, password))
       {
          System.out.println("Login successful!");
+         System.out.println();
 
          // Get the key for the user
          String key = Data.getKeyByValue(Config.getUserFile(), email);
@@ -219,21 +218,49 @@ public class Menu
    {
       // Declare variables
       String patientEmail;
+      int choice;
 
       if (loggedUser instanceof Doctor)
       {
          Doctor doctor = (Doctor) loggedUser;
-         System.out.println("\nDoctor information:");
+         System.out.println("\nDetails:");
          System.out.println(doctor);
+         System.out.println();
 
-         patientEmail = Prompt.getText("Please enter the email of the patient");
-         visitingPatient = (Patient) User.getUser(Data.getKeyByValue(Config.getUserFile(), patientEmail));
+         if (visitingPatient == null)
+         {
+            patientEmail = Prompt.getText("Please enter the email of the patient: ");
+            System.out.println();
+
+            visitingPatient = new Patient();
+            visitingPatient.setEmail(patientEmail);
+            visitingPatient.setId(Data.getKeyByValue(Config.getUserFile(), patientEmail));
+         } else {
+            System.out.println("Current patient email: " + visitingPatient.getEmail());
+            System.out.println();
+
+            choice = getChoice(new String[]{"Change patient", "Continue with the patient", "Exit"});
+            switch (choice)
+            {
+               case 1 -> {
+                  patientEmail = Prompt.getText("Please enter the email of the patient: ");
+                  System.out.println();
+
+                  visitingPatient = new Patient();
+                  visitingPatient.setEmail(patientEmail);
+                  visitingPatient.setId(Data.getKeyByValue(Config.getUserFile(), patientEmail));
+               }
+               case 3 -> {
+                  return true;
+               }
+            }
+         }
 
          return visitSubmodule();
 
       } else
       {
-         System.out.println("Not a doctor");
+         System.out.println("\t\t\tNot a doctor");
          return false;
       }
    }// doctorModule
@@ -245,7 +272,7 @@ public class Menu
       if (loggedUser instanceof Patient)
       {
          Patient patient = (Patient) loggedUser;
-         System.out.println("\nPatient information:");
+         System.out.println("\nDetails:");
          System.out.println(patient);
 
          choice = getChoice(new String[]{"View medical records", "Self-care recommendations", "Exit"});
@@ -281,31 +308,28 @@ public class Menu
    // Method to view the records of a patient
    private void viewRecordsSubmodule()
    {
-      // Declare variable
-      long visitingPatientId = loggedUser.getId();
-      Visit newVisit = new Visit(loggedUser.getId(), visitingPatientId);
-      String[] visits = newVisit.getDataForPatient(visitingPatientId);
 
-      if (visits != null && visits.length > 0)
+      if (loggedUser instanceof Patient)
       {
-         for (String visit : visits)
-         {
-            System.out.println(visit);
-         }
-      } else
-      {
-         System.out.println("No records found");
+         visitingPatient = (Patient) loggedUser;
       }
+
+      Visit newVisit = new Visit(loggedUser.getId(), visitingPatient.getId());
+      newVisit.readMetrics(visitingPatient.getId());
+
    }//viewingPatientRecords
 
    private static int getChoice(String[] options)
    {
       int choice;
+
+      System.out.println();
       for (int i = 0; i < options.length; i++)
       {
          System.out.println((i + 1) + ". " + options[i]);
       }
       choice = Prompt.getInt("Please choose an option: ");
+      System.out.println();
 
       if (choice < 1 || choice > options.length)
       {

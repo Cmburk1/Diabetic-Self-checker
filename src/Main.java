@@ -15,13 +15,11 @@ public class Main
       // Create a new Menu object
       Menu menu = new Menu();
 
+      // Show the header of the application
+      menu.showHeader();
+
       while (!exit)
       {
-         System.out.println("====================================");
-
-         // Show the header of the application
-         System.out.println("Welcome to the Diabetes Application");
-         menu.showHeader();
          // Call the userModule method (for registration or login)
          if (!menu.isLogged())
          {
