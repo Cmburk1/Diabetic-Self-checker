@@ -11,6 +11,6 @@ public class WriteTest
    {
       String path = "./data/test.txt";
       String data = "Hello, World!";
-      Write.WriteToDisk(path, data);
+      Write.writeToDisk(path, data);
    }//main
 }//class

@@ -1,244 +1,88 @@
+/****
+ ***** Created by Group 2 on 28/11/2024
+ ***** Diabetes Application
+ *****/
+
 package menu;
 
 import common.Crypto;
 import common.Prompt;
+import data.Config;
 import data.Data;
+import selfcare.Survey;
+import user.Doctor;
+import user.Patient;
 import user.User;
 import visit.Visit;
 
-import java.util.Scanner;
+import java.util.Date;
 
-/****
- ***** Created by Ciaran on 28/11/24
- ***** UPDATE PROGRAM DESCRIPTION HERE
- ****/
 
 public class Menu
 {
-
-   private Scanner keyboard;
-   private String patientId = "text";
-   private int doctorId = 0;
-   private int specialistId = 0;
-
    private static User loggedUser;
+   private static Patient visitingPatient;
    private String email, password;
 
    public Menu()
    {
-      keyboard = new Scanner(System.in);
    }//menu
-
-   public void mainMenu()
-   {
-      int choice;
-
-      //show options
-      do
-      {
-         System.out.println("\n1. Patient Login");
-         System.out.println("2. Doctor Login");
-         System.out.println("3. Consultant Login");
-         System.out.println("4. Register as new patient");
-         System.out.println("5. Continue as guest");
-         System.out.println("6. View Patient Records");
-         System.out.println("7. Exit");
-
-         //prompt user for choice
-         System.out.println("\nPlease choose an option: ");
-         //read choice
-         choice = keyboard.nextInt();
-         keyboard.nextLine();
-         //show algorithm
-         switch (choice)
-         {
-            case 1:
-               patientLogin();
-               break;
-            case 2:
-               doctorLogin();
-               break;
-            case 3:
-               consultantLogin();
-               break;
-            case 4:
-               registerPatient();
-               break;
-            case 5:
-               continueAsGuest();
-               break;
-            case 6:
-               recordVisit();
-               break;
-            case 7:
-               System.out.println("You have chosen to exit the application");
-            default:
-               System.out.println("\nInvalid choice");
-         }//switch
-
-      } while (choice != 7);
-
-      keyboard.close();
-   }
-
-   private void viewPatientRecords()
-   {
-      System.out.println("Viewing patient records....");
-   }//viewingPatientRecords
-
-   private void patientLogin()
-   {
-      System.out.println("\nPlease enter your Patient number: ");
-      patientId = keyboard.nextLine();
-      System.out.println("Patient ID entered: " + patientId);
-
-
-      // Further processing for patient login
-   }//patientLogin
-
-   private void doctorLogin()
-   {
-      System.out.println("Please enter your doctor's ID: ");
-      doctorId = keyboard.nextInt();
-      keyboard.nextLine();
-      System.out.println("Doctor ID entered: " + doctorId);
-      // Further processing for doctor login
-   }//doctorLogin
-
-   private void consultantLogin()
-   {
-      System.out.println("Please enter your Specialist ID: ");
-      specialistId = keyboard.nextInt();
-      keyboard.nextLine();
-      System.out.println("Specialist ID entered: " + specialistId);
-      // Further processing for consultant login
-   }//consultantLogin
-
-   private void registerPatient()
-   {
-      System.out.println("You have chosen to register");
-      // Further processing for patient registration
-   }//registerPatient
-
-   private void continueAsGuest()
-   {
-      System.out.println("Continue as guest");
-      // Further processing for guest access
-   }//continueAsGuest
-
-   private void recordVisit1()
-   {
-      System.out.println("Recording a new visit...");
-      System.out.println("Enter Visit ID: ");
-      int visitId = keyboard.nextInt();
-      keyboard.nextLine();
-
-      System.out.println("Enter Patient ID: ");
-      int patientId = keyboard.nextInt();
-      keyboard.nextLine();
-
-      System.out.println("Enter Doctor ID: ");
-      int doctorId = keyboard.nextInt();
-      keyboard.nextLine();
-
-      System.out.println("Enter Date (YYYY-MM-DD): ");
-      String date = keyboard.nextLine();
-
-      System.out.println("Enter Time (HH:MM): ");
-      String time = keyboard.nextLine();
-
-      System.out.println("Enter Diabetic Type: ");
-      int diabeticType = keyboard.nextInt();
-      keyboard.nextLine();
-
-      System.out.println("Enter Blood Glucose Level: ");
-      double bloodGlucose = keyboard.nextDouble();
-      keyboard.nextLine();
-
-      System.out.println("Enter Foot Temperature: ");
-      double footTemperature = keyboard.nextDouble();
-
-      System.out.println("Enter Recommendation: ");
-      String recommendation = keyboard.nextLine();
-
-      System.out.println("Enter Alert: ");
-      String alert = keyboard.nextLine();
-
-      System.out.println("Enter Notes: ");
-      String notes = keyboard.nextLine();
-
-      System.out.println("Visit recorded successfully!");
-
-//       Visit visit = new Visit(visitId, patientId, doctorId, date, time, diabeticType, bloodGlucose,
-//               footTemperature, recommendation, alert, notes);
-      Visit visit = new Visit();
-      //visit.evaluatePatient();
-      System.out.println(visit);
-   }//recordVisit
 
    public void printCurrentUserInfo()
    {
       System.out.println(loggedUser);
    }
 
-   public void printCurrentUserType()
+   public String getLoggedUserType()
    {
-      System.out.println("User type: " + loggedUser.getType());
+      return loggedUser.getType();
    }
 
-   public void visitModule()
+   // Method to show the menu options for a visit (used by the doctor)
+   public boolean visitSubmodule()
    {
-      //declare variable
+      // Declare variable
       int registerModuleChoice;
 
-      registerModuleChoice = Prompt.getInt("""
-              1. Create a new record
-              2. View patient records
-              3. Return
-              Please choose an option:\s""");
+      // Show the options for the visit module
+      registerModuleChoice = getChoice(new String[]{"Create a new record", "View patient records", "Exit"});
 
-      if (registerModuleChoice == 1)
+      // Check the choice and call the corresponding method
+      switch (registerModuleChoice)
       {
-         recordVisit();
-      } else if (registerModuleChoice == 2)
-      {
-         viewPatientRecords();
-      } else
-      {
-         System.out.println("Invalid choice");
+         case 1 -> recordMetricsSubmodule();
+         case 2 -> viewRecordsSubmodule();
+         case 3 ->
+         {
+            return true; // Exit the application
+         }
       }
-   }
 
-   public void recordVisit()
-   {
-      Visit newVisit = new Visit();
-      newVisit.registerMetrics(loggedUser.getId());
-      newVisit.printMetrics();
+      return false;
    }
 
    public void showHeader()
    {
-      String title = """
-              ######                                                   #                 \s
-              #     # #   ##   #####  ###### ##### ######  ####       # #   #####  ##### \s
-              #     # #  #  #  #    # #        #   #      #          #   #  #    # #    #\s
-              #     # # #    # #####  #####    #   #####   ####     #     # #    # #    #\s
-              #     # # ###### #    # #        #   #           #    ####### #####  ##### \s
-              #     # # #    # #    # #        #   #      #    #    #     # #      #     \s
-              ######  # #    # #####  ######   #   ######  ####     #     # #      #     \s
-                                                                                         \s
-              """;
+      String title = "\033[1;34m" + """
+        ######                                                   #                 
+        #     # #   ##   #####  ###### ##### ######  ####       # #   #####  ##### 
+        #     # #  #  #  #    # #        #   #      #          #   #  #    # #    #
+        #     # # #    # #####  #####    #   #####   ####     #     # #    # #    #
+        #     # # ###### #    # #        #   #           #    ####### #####  ##### 
+        #     # # #    # #    # #        #   #      #    #    #     # #      #     
+        ######  # #    # #####  ######   #   ######  ####     #     # #      #     
+        """ + "\033[0m";
       System.out.println(title);
    }
 
-   public void userModule()
+   public boolean userModule()
    {
       // Declare variable
       int userModuleChoice;
 
       // Prompt for email and check if user is registered
       email = Prompt.getText("Please enter your email address: ");
-      String key = Data.getKeyByValue("./data/user.txt", email);
+      String key = Data.getKeyByValue(Config.getUserFile(), email);
 
       // Validate if the user is found into the data
       if (key != null)
@@ -261,27 +105,70 @@ public class Menu
          switch (userModuleChoice)
          {
             case 1 -> registerSubmodule();
-            case 2 -> System.out.println("You have chosen not to register. Exiting the application");
+            case 2 ->
+            {
+               return true;
+            }
          }
       }
+
+      return false;
    }// userModule
 
    private void loginSubmodule()
    {
-
       // Display welcome message and prompt for password
-      password = Prompt.getText("Please enter your password: ");
+      password = Prompt.getText("\033[36m" + "Please enter your password: ");
 
       // Check if the password is correct
       if (User.login(email, password))
       {
          System.out.println("Login successful!");
-         System.out.println("Welcome " + loggedUser.getName());
-         loggedUser = User.getUser(Data.getKeyByValue("./data/user.txt", email));
+         System.out.println();
+
+         // Get the key for the user
+         String key = Data.getKeyByValue(Config.getUserFile(), email);
+
+         // Retrieve the full user data given the key and create an array splitting the data by commas
+         String[] userData = Data.getDataArray(Config.getUserFile(), key);
+
+         // Determine user type and create the appropriate object
+         if (userData != null && userData.length >= 1 && userData[1].equalsIgnoreCase("doctor"))
+         {
+            // Set the logged user as a doctor
+            loggedUser = new Doctor(
+                    userData[0],  // name
+                    userData[1],  // type
+                    userData[2],  // email
+                    userData[3],  // passwordHash
+                    userData[4]   // practice
+            );
+         } else if (userData[1].equalsIgnoreCase("patient"))
+         {
+            // Set the logged user as a patient
+            loggedUser = new Patient(
+                    userData[0],  // name
+                    userData[1],  // type
+                    userData[2],  // email
+                    userData[3],  // passwordHash
+                    new Date(userData[4])  // birth date
+            );
+         } else
+         {
+            // Set the logged user to null if the user type is not recognized
+            loggedUser = null;
+         }
+
+         if (loggedUser != null)
+         {
+            System.out.println("****** Welcome " + loggedUser.getName());
+         }
+
       } else
       {
          System.out.println("Invalid password");
       }
+
    }// loginSubmodule
 
    private void registerSubmodule()
@@ -327,14 +214,122 @@ public class Menu
       }
    }// registerSubmodule
 
+   public boolean doctorModule()
+   {
+      // Declare variables
+      String patientEmail;
+      int choice;
+
+      if (loggedUser instanceof Doctor)
+      {
+         Doctor doctor = (Doctor) loggedUser;
+         System.out.println("\nDetails:");
+         System.out.println(doctor);
+         System.out.println();
+
+         if (visitingPatient == null)
+         {
+            patientEmail = Prompt.getText("Please enter the email of the patient: ");
+            System.out.println();
+
+            visitingPatient = new Patient();
+            visitingPatient.setEmail(patientEmail);
+            visitingPatient.setId(Data.getKeyByValue(Config.getUserFile(), patientEmail));
+         } else {
+            System.out.println("Current patient email: " + visitingPatient.getEmail());
+            System.out.println();
+
+            choice = getChoice(new String[]{"Change patient", "Continue with the patient", "Exit"});
+            switch (choice)
+            {
+               case 1 -> {
+                  patientEmail = Prompt.getText("Please enter the email of the patient: ");
+                  System.out.println();
+
+                  visitingPatient = new Patient();
+                  visitingPatient.setEmail(patientEmail);
+                  visitingPatient.setId(Data.getKeyByValue(Config.getUserFile(), patientEmail));
+               }
+               case 3 -> {
+                  return true;
+               }
+            }
+         }
+
+         return visitSubmodule();
+
+      } else
+      {
+         System.out.println("\t\t\tNot a doctor");
+         return false;
+      }
+   }// doctorModule
+
+   public boolean patientModule()
+   {
+      int choice;
+
+      if (loggedUser instanceof Patient)
+      {
+         Patient patient = (Patient) loggedUser;
+         System.out.println("\nDetails:");
+         System.out.println(patient);
+
+         choice = getChoice(new String[]{"View medical records", "Self-care recommendations", "Exit"});
+         switch (choice)
+         {
+            case 1 -> viewRecordsSubmodule();
+            case 2 -> selfCareSubmodule();
+            case 3 -> {
+               return true;
+            }
+         }
+      } else
+      {
+         System.out.println("Not a patient");
+      }
+
+      return false;
+   }// patientModule
+
+   public void selfCareSubmodule()
+   {
+      Survey survey = new Survey();
+      survey.outputResults();
+   }// selfCareSubmodule
+
+   // Method to record the new metrics for a patient
+   public void recordMetricsSubmodule()
+   {
+      Visit newVisit = new Visit(loggedUser.getId(), visitingPatient.getId());
+      newVisit.registerMetrics();
+   }
+
+   // Method to view the records of a patient
+   private void viewRecordsSubmodule()
+   {
+
+      if (loggedUser instanceof Patient)
+      {
+         visitingPatient = (Patient) loggedUser;
+      }
+
+      Visit newVisit = new Visit(loggedUser.getId(), visitingPatient.getId());
+      newVisit.readMetrics(visitingPatient.getId());
+
+   }//viewingPatientRecords
+
    private static int getChoice(String[] options)
    {
       int choice;
+
+      System.out.println();
       for (int i = 0; i < options.length; i++)
       {
          System.out.println((i + 1) + ". " + options[i]);
       }
       choice = Prompt.getInt("Please choose an option: ");
+      System.out.println();
 
       if (choice < 1 || choice > options.length)
       {
@@ -345,7 +340,8 @@ public class Menu
       return choice;
    }// getChoice
 
-   private static String getInitialPassword(){
+   private static String getInitialPassword()
+   {
       String password = Prompt.getText("Please enter your password: ");
 
       while (password.length() < 6)
@@ -354,12 +350,18 @@ public class Menu
          password = Prompt.getText("Please enter your password: ");
       }
 
-      if (!password.equals(Prompt.getText("Please confirm your password: "))){
+      if (!password.equals(Prompt.getText("Please confirm your password: ")))
+      {
          System.out.println("Passwords do not match");
          getInitialPassword();
       }
 
       return password;
+   }
+
+   public boolean isLogged()
+   {
+      return loggedUser != null;
    }
 
 }//class

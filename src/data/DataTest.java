@@ -11,33 +11,52 @@ public class DataTest
 {
    public static void main(String[] args) throws IOException
    {
-      // Find by key in data file
-      String dataUrl = Data.getData("./data/data.txt", "url");
-      System.out.println(dataUrl);
+      // Declare variables
+      final int NAME_POSITION_IN_USER_FILE = 0;
+      String testDataKey = "url", testUserKey = "12379201";
+      String testEmail = "janedoe1990@gmail.com";
+      String testData = "Hello World!";
 
-      String pdfId = Data.getData("./data/data.txt", "pdfIdentifierSurvey");
-      System.out.println(pdfId);
+      // Find by key in data file
+      String dataValue = Data.getData(Config.getDataFile(), testDataKey);
+      System.out.println("Value for key " + testDataKey + " in data file:\n" + dataValue);
+      System.out.println();
+
+      // Find by key in user file
+      String userValue = Data.getData(Config.getUserFile(), testUserKey);
+      System.out.println("Value for key " + testUserKey + " in user file:\n" + userValue);
+      System.out.println();
 
       // Find by email in users file
-      String janeMail = "janedoe1990@gmail.com";
-      String janeUserKey = Data.getKeyByValue("./data/user.txt", janeMail);
-      if (janeUserKey.equals("Error"))
+      testUserKey = Data.getKeyByValue(Config.getUserFile(), testEmail);
+      if (testUserKey == null)
       {
-         System.out.println("The user with the mail " + janeMail + " was not found");
+         System.out.println("The user with the mail " + testEmail + " was not found");
       } else
       {
-         System.out.println("The user's key with the mail " + janeMail + " is: " + janeUserKey);
+         System.out.println("The user's key with the mail " + testEmail + " is: " + testUserKey);
       }
+      System.out.println();
 
       // Find a specific value in a register given the key and its position
-      int position = 0; // Corresponding to the user's name in the users file
-      String janeName = Data.getValue("./data/user.txt", janeUserKey, position);
-      if (janeName.equals("Not found"))
+      String janeName = Data.getValue(Config.getUserFile(), testUserKey, NAME_POSITION_IN_USER_FILE);
+      if (janeName != null && janeName.equals("Not found"))
       {
-         System.out.println("The value with the key " + janeUserKey + " was not found");
+         System.out.println("The value with the key " + testUserKey + " was not found");
       } else
       {
-         System.out.println("The value (name) of the user with the key " + janeUserKey + " is: " + janeName);
+         System.out.println("The value (name) of the user with the key " + testUserKey + " is: " + janeName);
+      }
+      System.out.println();
+
+      // Write data to file
+      boolean success = Data.writeData(Config.getTestFile(), testData);
+      if (success)
+      {
+         System.out.println("Data was written successfully");
+      } else
+      {
+         System.out.println("Error writing data");
       }
    }//main
 }//class

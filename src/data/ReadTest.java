@@ -11,7 +11,7 @@ public class ReadTest
    {
       try
       {
-         System.out.println(Read.ReadFromDisk("data/data.txt"));
+         System.out.println(Read.readFromDisk("data/data.txt"));
       } catch (Exception e)
       {
          e.printStackTrace();

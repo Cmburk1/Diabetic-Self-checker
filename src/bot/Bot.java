@@ -1,6 +1,7 @@
 package bot;
 
 import com.google.gson.Gson;
+import data.Config;
 import okhttp3.*;
 import data.Data;
 
@@ -20,9 +21,9 @@ public class Bot
    final String PATH = "./data/data.txt";
 
    OkHttpClient client = new OkHttpClient();
-   String botUrl = Data.getData(PATH, "url");
-   String pdfUrl = Data.getData(PATH, "pdfUrl");
-   String apiKey = Data.getData(PATH, "apiKey");
+   String botUrl = Data.getData(Config.getDataFile(), "url");
+   String pdfUrl = Data.getData(Config.getDataFile(), "pdfUrl");
+   String apiKey = Data.getData(Config.getDataFile(), "apiKey");
    String prompt, pdfUri;
 
    private String botResponse;

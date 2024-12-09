@@ -9,7 +9,7 @@ import java.io.*;
 
 public class Read
 {
-   public static String ReadFromDisk(String path)
+   public static String readFromDisk(String path)
    {
       InputStream inputStream = null;
 

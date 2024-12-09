@@ -18,7 +18,7 @@ public class Prompt
 
    public static String getText(String message)
    {
-      System.out.print(message);
+      System.out.print("\033[36m" + message + "\033[0m");
       String input = keyboard.nextLine();
       while (input.trim().isEmpty())
       {

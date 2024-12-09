@@ -1,10 +1,14 @@
 package visit;
 
 import common.Prompt;
+import data.Write;
 
-import java.sql.Time;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.UUID;
+
+import static data.Read.readFromDisk;
 
 /****
  ***** Updated by A Kane on 06/12/2024
@@ -14,6 +18,8 @@ import java.util.UUID;
 
 public class Visit
 {
+   final String PATH_METRICS_DATA= "data/visit.txt";
+
    private long visitId;
    private long patientId;
    private long doctorId;
@@ -52,29 +58,25 @@ public class Visit
       this.evaluation = evaluation;
    }//constructor
 
-   public void registerMetrics(long patientId) {
-      bloodSugar = Prompt.getDouble("-Please enter patient's blood glucose level: ");
-      footTemperature = Prompt.getDouble("-Please enter patient's foot temperature (celsius): ");
-      ulcers = Prompt.getChar("-Does patient have ulcers? (Y/N): ");
-      diabeticType = Prompt.getInt("-Is patient type 1 or type 2 diabetic? (please enter 1 or 2): ");
-      date = new Date();
+   // Private method to write metrics to file
+   private boolean writeMetrics() {
+
+      // Declare variables, date format for saving to file
+      DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
+      String dateString = df.format(date);
+
+      String data = visitId + ";" +
+              dateString + ";" +
+              patientId + ";" +
+              doctorId + ";" +
+              bloodSugar + ";" +
+              footTemperature + ";" +
+              ulcers + ";" +
+              diabeticType + ";" +
+              evaluation;
+
+      return Write.writeToDisk(PATH_METRICS_DATA, data);
    }
-
-   protected long getPatientId(){
-      return patientId;
-   }//getPatientId
-
-   protected long getDoctorId(){
-      return doctorId;
-   }//getDoctorId
-
-   protected long getVisitId(){
-      return visitId;
-   }//getVisitId
-
-   protected Date getDate(){
-      return date;
-   }//getDate
 
    protected double getBloodSugar(){
       return bloodSugar;
@@ -92,35 +94,6 @@ public class Visit
       return diabeticType;
    }//getDiabeticType
 
-   protected String getEvaluation(){
-      return evaluation;
-   }//getEvaluation
-
-   protected void setPatientId(int patientId) {this.patientId = patientId;}//setPatientId
-
-   protected void setDoctorId(int doctorId) {this.doctorId = doctorId;}//setDoctorId
-
-   protected void setVisitId(long visitId) {this.visitId = visitId;}//setVisitId
-
-   protected void setDate(Date date) {this.date = date;}//setDate
-
-   protected void setBloodSugar(double bloodSugar) {this.bloodSugar = bloodSugar;}//setBloodSugar
-
-   protected void setFootTemperature(double footTemperature) {this.footTemperature = footTemperature;}//setFootTemperature
-
-   protected void setUlcers(char ulcers) {this.ulcers = ulcers;}//setUlcers
-
-   protected void setDiabeticType(int diabeticType) {this.diabeticType = diabeticType;}//setDiabeticType
-
-   protected void setEvaluation(String evaluation) {this.evaluation = evaluation;}//setEvaluation
-
-   void askMetrics(){
-      System.out.println("---------------------------------------------------------------------------------");
-      System.out.println("Patient Specific Questions: ");;
-      System.out.println();
-      registerMetrics(patientId);
-   }
-
    public void printMetrics() {
       System.out.println("---------------------------------------------------------------------------------");
       System.out.println("Visit Details:");
@@ -135,12 +108,82 @@ public class Visit
       System.out.println(evaluation);
    }
 
-   public Visit visit(long patientId, long doctorId){
-            Visit visit = new Visit(patientId, doctorId);
-            visit.registerMetrics(patientId);
-            visit.setEvaluation(Evaluate.evaluateMetrics(visit));
-            visit.printMetrics();
-            return visit;
+   // Method to register metrics
+   public void registerMetrics() {
+      bloodSugar = Prompt.getDouble("-Please enter patient's blood glucose level: ");
+      footTemperature = Prompt.getDouble("-Please enter patient's foot temperature (celsius): ");
+      ulcers = Prompt.getChar("-Does patient have ulcers? (Y/N): ");
+      diabeticType = Prompt.getInt("-Is patient type 1 or type 2 diabetic? (please enter 1 or 2): ");
+      date = new Date();
+
+      // Ask for evaluation notes to the doctor
+      evaluation = Prompt.getText("-Please enter any additional evaluation notes: ");
+
+      // Replace any semicolons with dashes for preservation of data
+      evaluation = evaluation.replace(";", "-");
+
+      if (writeMetrics()) {
+         System.out.println("Metrics saved successfully");
+      } else {
+         System.out.println("Error saving metrics, please try again");
+      }
+   }
+
+   public void readMetrics(Long patientId ) {
+
+      String[] data = getDataForPatient(patientId);
+
+      if (data == null) {
+         System.out.println("Error reading data");
+         return;
+      }
+      for (String line : data) {
+         String[] values = line.split(";");
+
+         System.out.println("---------------------------------------------------------------------------------");
+         System.out.println("Visit Details:");
+         System.out.println("-Visit Time: " + values[1]);
+         System.out.println("-Blood Sugar: " + values[4] + " mg/dL");
+         System.out.println("-Foot Temperature: " + values[5] + "°c");
+         System.out.println("-Patient Ulcers?: " + values[6]);
+         System.out.println("-Patient Diabetic Type: " + values[7]);
+         System.out.println("Notes: " + values[8]);
+         System.out.println("---------------------------------------------------------------------------------");
+      }
+   }
+
+   public String[] getDataForPatient(long patientId)
+   {
+      // Declare variables
+      int count = 0;
+      String patientIdString = Long.toString(patientId);
+
+      // Read the data from the file
+      String data = readFromDisk(PATH_METRICS_DATA);
+      if (data.equals("Error")) {
+         return null;
+      }
+
+      // Count the number of lines that contain the patient ID
+      for (String line : data.split("\n")) {
+         if (line.contains(patientIdString)) {
+            count++;
+         }
+      }
+
+      // Create an array to store the patient data
+      String[] patientData = new String[count];
+      count = 0;
+
+      // Store the lines that contain the patient ID
+      for (String line : data.split("\n")) {
+         if (line.contains(patientIdString)) {
+            patientData[count] = line;
+            count++;
+         }
+      }
+
+      return patientData;
    }
 
 }//class

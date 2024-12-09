@@ -11,7 +11,7 @@ import java.io.IOException;
 
 public class Write
 {
-   public static boolean WriteToDisk(String path, String data)
+   public static boolean writeToDisk(String path, String data)
    {
       try
       {

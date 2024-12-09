@@ -1,34 +1,28 @@
+/****
+ ***** Created by Group 2 on 15/11/2024
+ ***** Diabetes Application
+ *****/
+
 package user;
 
 import common.Crypto;
+import data.Config;
 import data.Data;
-
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.Arrays;
 import java.util.UUID;
-
-/****
- ***** Created by pcurr on 15/11/2024
- ***** ABSTRACT SUPERCLASS
- *****/
 
 public class User
 {
-
    /*Having user as superclass ensures reusability we can add other user types in future if need be e.g.
    admin, nurse, auditor, carer etc...
 
    Also allows simple abstract methods to be overridden by details in subclasses with more specific information
     */
 
-   long id; //unique reference we'll generate for patient or expect to be provided for doctor
-   String type;// i.e. patient, doctor, nurse, carer
-   String name;// either patient or doctor
-   String email;
-   String password;
-   String passwordHash;
+   private long id; //unique reference we'll generate for patient or expect to be provided for doctor
+   private String type;// i.e. patient, doctor, nurse, carer
+   private String name;// either patient or doctor
+   private String email;
+   private String passwordHash;
 
    public User()
    {
@@ -56,10 +50,9 @@ public class User
       return Math.abs(UUID.randomUUID().getMostSignificantBits() % 100000000);
    }// generateId
 
-
    public static User getUser(String email)
    {
-      String[] data = Data.getData("./data/user.txt", email).split(",");
+      String[] data = Data.getDataArray(Config.getUserFile(), email);
 
       if (data.length == 0)
       {
@@ -71,11 +64,10 @@ public class User
       return new User(data[0], data[1], data[2], data[3]);
    }//getUser
 
-
    public static boolean login(String email, String password)
    {
       // Search for the user key
-      String userKey = Data.getKeyByValue("./data/user.txt", email);
+      String userKey = Data.getKeyByValue(Config.getUserFile(), email);
 
       // Call the checkPassword private method
       return checkPassword(userKey, password);
@@ -85,7 +77,7 @@ public class User
    private static boolean checkPassword(String userKey, String password)
    {
       // Get the password hash from the data file
-      String userPasswordHash = Data.getValue("./data/user.txt", userKey, 3);
+      String userPasswordHash = Data.getValue(Config.getUserFile(), userKey, 3);
 
       // Generate the hash for the given password
       String passwordHash = Crypto.generateHash(password);
@@ -99,24 +91,21 @@ public class User
       // Generate the id for the new user
       long id = generateId();
 
-      try (BufferedWriter writer = new BufferedWriter(new FileWriter("./data/user.txt", true)))
-      {
-         writer.write(id + ":" + this.name + "," + this.type + "," + this.email + "," + this.passwordHash + "," + additionalInfo);
-         writer.newLine();
-         //System.out.println("User successfully registered!");
-         return true;
-      } catch (IOException e)
-      {
-         System.out.println("Registration failed, please restart application and try again.");
-         return false;
-      }// catch
+      String data = id + ":" +
+              this.name + "," +
+              this.type + "," +
+              this.email + ","
+              + this.passwordHash + ","
+              + additionalInfo;
+
+      return Data.writeData(Config.getUserFile(), data);
    }// registerUser
 
    public String toString()
    {
-      return "type:\t" + type +
-              "\nname:\t" + name +
-              "\nemail:\t" + email;
+      return "\ttype:\t\t" + type +
+              "\n\tname:\t\t" + name +
+              "\n\temail:\t\t" + email;
    }//toString
 
    public String getName()
@@ -132,5 +121,20 @@ public class User
    public long getId()
    {
       return id;
+   }
+
+   protected void setEmail(String email)
+   {
+      this.email = email;
+   }
+
+   protected void setId(long id)
+   {
+      this.id = id;
+   }
+
+   protected String getEmail()
+   {
+      return email;
    }
 }//class
