@@ -155,7 +155,7 @@ public class Survey1 {
             System.out.println("a) My feet are usually warm");
             System.out.println("b) My feet are usually very cold");
             feetTemp = keyboard.nextLine();
-        }
+        }//while loop for data validation
 
         // Second question about ulcers
         System.out.println("09/14 Diabetes can cause ulcers on your feet. There are:");
@@ -199,7 +199,7 @@ public class Survey1 {
             System.out.println("a) My feet are numb or I have tingling");
             System.out.println("b) I have no change in the sensation of my foot");
             feetSensation = keyboard.nextLine();
-        }
+        }//while loop for data validation
 
         // Next set of questions related to vision
         System.out.println();
@@ -217,7 +217,7 @@ public class Survey1 {
             System.out.println("a) My vision is blurred");
             System.out.println("b) My vision is not blurred");
             visionBlurred = keyboard.nextLine();
-        }
+        }//while loop for data validation
 
         // Next question about visual acuity
         System.out.println("12/14 Diabetes can impact on your visual acuity. Your visual acuity has:");
