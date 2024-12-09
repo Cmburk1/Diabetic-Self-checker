@@ -1,5 +1,3 @@
-659394;07/12/2024;31276372;972381727;5.0;37.0;n;2;null
-5690129;07/12/2024;31276372;972381727;5.0;38.0;y;1;Must take medical test, already sent with his prescription
-209701;08/12/2024;31276372;972381727;5.0;37.0;n;1;Notes 1
-2791278;09/12/2024;92694237;66679201;7.0;37.0;n;1;Notes 2
-9800448;09/12/2024;35466472;66679201;6.0;38.0;n;1;Notes 3
+659394;30/11/2024;31276372;97238177;5.0;37.0;n;2;Patient must adhere to a daily glucose monitoring routine, adjust insulin dosage as necessary. A detailed blood test report has been sent along with dietary guidelines.
+5690129;01/12/2024;31276372;97238177;5.0;38.0;y;1;Follow prescribed low-sugar, high-fiber diet strictly. Avoid skipping meals, and hydrate frequently. Routine check-up is scheduled for next month to review progress.
+209701;03/12/2024;31276372;64679201;5.0;37.0;n;1;Begin regular light exercise (e.g., walking for 30 minutes daily). Take the HbA1c test as prescribed, and consult with a dietitian for meal planning to optimize sugar control.

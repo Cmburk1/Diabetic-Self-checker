@@ -20,6 +20,10 @@ import java.util.Date;
 
 public class Menu
 {
+   final private static String COLOR_CYAN = "\033[36m";
+   final private static String COLOR_MAGENTA = "\033[35m";
+   final private static String COLOR_RESET = "\033[0m";
+
    private static User loggedUser;
    private static Patient visitingPatient;
    private String email, password;
@@ -101,11 +105,12 @@ public class Menu
          }
       } else
       {
-         userModuleChoice = getChoice(new String[]{"Register", "Exit"});
+         userModuleChoice = getChoice(new String[]{"Register", "Try login again", "Exit"});
          switch (userModuleChoice)
          {
             case 1 -> registerSubmodule();
-            case 2 ->
+            case 2 -> userModule();
+            case 3 ->
             {
                return true;
             }
@@ -123,7 +128,7 @@ public class Menu
       // Check if the password is correct
       if (User.login(email, password))
       {
-         System.out.println("Login successful!");
+         Prompt.showApplicationMessage("Successful login");
          System.out.println();
 
          // Get the key for the user
@@ -323,12 +328,12 @@ public class Menu
    {
       int choice;
 
-      System.out.println();
+      System.out.println(COLOR_CYAN);
       for (int i = 0; i < options.length; i++)
       {
          System.out.println((i + 1) + ". " + options[i]);
       }
-      choice = Prompt.getInt("Please choose an option: ");
+      choice = Prompt.getInt("Please choose an option: " + COLOR_RESET);
       System.out.println();
 
       if (choice < 1 || choice > options.length)

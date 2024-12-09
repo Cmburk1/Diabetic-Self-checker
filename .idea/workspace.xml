@@ -8,12 +8,8 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data/user.txt" beforeDir="false" afterPath="$PROJECT_DIR$/data/user.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data/visit.txt" beforeDir="false" afterPath="$PROJECT_DIR$/data/visit.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/common/Prompt.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/common/Prompt.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/menu/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/menu/Menu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/user/Doctor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/Doctor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/user/Patient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/Patient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/user/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/User.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,44 +59,44 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Chat.executor&quot;: &quot;Debug&quot;,
-    &quot;Application.ChatTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ConfigTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.CryptoTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.DataTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Menu.executor&quot;: &quot;Run&quot;,
-    &quot;Application.MenuTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.PromptTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ReadFromDiskTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ReadTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Survey.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Survey1.executor&quot;: &quot;Run&quot;,
-    &quot;Application.SurveyTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.UserTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.VisitTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.WriteTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.data.DataTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.data.ReadTest.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feat/menu-visit&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/srv/git/COM809-Group-Project/lib&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Chat.executor": "Debug",
+    "Application.ChatTest.executor": "Run",
+    "Application.ConfigTest.executor": "Run",
+    "Application.CryptoTest.executor": "Run",
+    "Application.DataTest.executor": "Run",
+    "Application.Main.executor": "Run",
+    "Application.Menu.executor": "Run",
+    "Application.MenuTest.executor": "Run",
+    "Application.PromptTest.executor": "Run",
+    "Application.ReadFromDiskTest.executor": "Run",
+    "Application.ReadTest.executor": "Run",
+    "Application.Survey.executor": "Run",
+    "Application.Survey1.executor": "Run",
+    "Application.SurveyTest.executor": "Run",
+    "Application.UserTest.executor": "Run",
+    "Application.VisitTest.executor": "Run",
+    "Application.WriteTest.executor": "Run",
+    "Application.data.DataTest.executor": "Run",
+    "Application.data.ReadTest.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/srv/git/COM809-Group-Project/lib",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.sourceCode",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/data" />
@@ -283,12 +279,12 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/menu/Menu.java</url>
-          <line>118</line>
+          <line>123</line>
           <option name="timeStamp" value="3" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/menu/Menu.java</url>
-          <line>309</line>
+          <line>314</line>
           <option name="timeStamp" value="4" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
@@ -315,6 +311,11 @@
           <url>file://$PROJECT_DIR$/src/Main.java</url>
           <line>36</line>
           <option name="timeStamp" value="12" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/user/User.java</url>
+          <line>53</line>
+          <option name="timeStamp" value="13" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
