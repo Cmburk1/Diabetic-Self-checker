@@ -1,1 +1,13 @@
+package selfcare;
+
+public class Survey1Test {
+
+    public static void main(String[] args) {
+
+
+        new Survey1();
+
+
+    }//main
+}//Class
 
