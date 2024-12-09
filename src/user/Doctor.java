@@ -18,7 +18,7 @@ public class Doctor extends User{
     }//constructor
 
     public long getId(){
-        return id;
+        return super.getId();
     }//getID
 
     public String toString()

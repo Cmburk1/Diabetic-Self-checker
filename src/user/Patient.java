@@ -1,42 +1,51 @@
+/****
+ ***** Created by Group 2 on 15/11/2024
+ ***** Diabetes Application
+ *****/
+
 package user;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-/****
- ***** Created by pcurr on 15/11/2024
- ***** Patient Subclass of User Super
- *****/
+public class Patient extends User
+{
+   //create metrics Object
+   private Date birthDate;
 
-public class Patient extends User {
+   public Patient(String type, String name, Date birthDate)
+   {
+      super(type, name);
+      this.birthDate = birthDate;
+   }//constructor
 
-    //create metrics Object
-    private Date birthDate;
+   public Patient(String name, String type, String email, String passwordHash, Date birthDate)
+   {
+      super(name, type, email, passwordHash);
+      this.birthDate = birthDate;
+   }//constructor
 
-    public Patient(String type, String name, Date birthDate) {
-        super (type, name);
-        this.birthDate = birthDate;
-    }//constructor
+   protected double calculateAge()
+   {
+      //calculate age from birthdate
+      long ageInMillis = new Date().getTime() - birthDate.getTime();
+      return (double) ageInMillis / (1000L * 60 * 60 * 24 * 365);
+   }//calculateAge;
 
-      public Patient(String name, String type, String email, String passwordHash, Date birthDate) {
-         super(name, type, email, passwordHash);
-         this.birthDate = birthDate;
-      }//constructor
+   public long getId()
+   {
+      return super.getId();
+   }//getID
 
-    protected double calculateAge(){
-        //calculate age from birthdate
-        long ageInMillis = new Date().getTime() - birthDate.getTime();
-        return (double) ageInMillis / (1000L * 60 * 60 * 24 * 365);
-    }//calculateAge;
-
-    public long getId(){
-        return id;
-    }//getID
+   public String getIdInString()
+   {
+      return String.valueOf(super.getId());
+   }//getID
 
    public String toString()
    {
-      return super.toString() +"\ndate of birth:\t" + getBirthDate();
+      return super.toString() + "\ndate of birth:\t" + getBirthDate();
    }//toString
 
    public String getBirthDate()

@@ -9,6 +9,8 @@ public class MenuTest
 {
    public static void main(String[] args)
    {
+
+
       // Create a new Menu object
       Menu menu = new Menu();
 
@@ -33,10 +35,12 @@ public class MenuTest
          if ("Doctor".equals(menu.getLoggedUserType()))
          {
             // Call the doctorModule method (for get doctor information)
+            menu.showHeader();
             menu.doctorModule();
          } else
          {
             // Call the patientModule method (for get patient information)
+            menu.showHeader();
             menu.patientModule();
          }
       } else

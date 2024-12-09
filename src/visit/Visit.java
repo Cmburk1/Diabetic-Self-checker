@@ -131,9 +131,7 @@ public class Visit
 
    public void readMetrics(Long patientId ) {
 
-      String key = patientId.toString();
-
-      String[] data = getDataForPatient(key);
+      String[] data = getDataForPatient(patientId);
 
       if (data == null) {
          System.out.println("Error reading data");
@@ -154,10 +152,11 @@ public class Visit
       }
    }
 
-   private String[] getDataForPatient(String patientId)
+   public String[] getDataForPatient(long patientId)
    {
       // Declare variables
       int count = 0;
+      String patientIdString = Long.toString(patientId);
 
       // Read the data from the file
       String data = readFromDisk(PATH_METRICS_DATA);
@@ -167,7 +166,7 @@ public class Visit
 
       // Count the number of lines that contain the patient ID
       for (String line : data.split("\n")) {
-         if (line.contains(patientId)) {
+         if (line.contains(patientIdString)) {
             count++;
          }
       }
@@ -178,7 +177,7 @@ public class Visit
 
       // Store the lines that contain the patient ID
       for (String line : data.split("\n")) {
-         if (line.contains(patientId)) {
+         if (line.contains(patientIdString)) {
             patientData[count] = line;
             count++;
          }

@@ -1,18 +1,13 @@
+/****
+ ***** Created by Group 2 on 15/11/2024
+ ***** Diabetes Application
+ *****/
+
 package user;
 
-import java.util.Date;
-import java.util.Scanner;
-
 import common.Crypto;
-import common.Prompt;
+import data.Config;
 import data.Data;
-
-import static user.User.getUser;
-
-/****
- ***** Created by pcurr on 15/11/2024
- ***** DiabetesHealthCheckerApplicatio
- *****/
 
 public class UserTest
 {
@@ -27,11 +22,11 @@ public class UserTest
               Crypto.generateHash(testPassword));
 
       // Get the key for the user
-      String key = Data.getKeyByValue(1, testEmail);
+      String key = Data.getKeyByValue(Config.getUserFile(), testEmail);
       System.out.println("Key: " + key + "\n");
 
       // Test for the getUser method
-      User user = getUser(key);
+      User user = User.getUser(key);
       System.out.println(user + "\n");
 
       // Test for the login method
@@ -52,6 +47,5 @@ public class UserTest
       {
          System.out.println("Error registering user");
       }
-
    }//main
 }//class

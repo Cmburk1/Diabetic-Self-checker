@@ -1,12 +1,11 @@
+/****
+ ***** Created by Group 2 on 15/11/2024
+ ***** Diabetes Application
+ *****/
+
 package visit;
 
 import java.io.IOException;
-import java.util.Scanner;
-
-/****
- ***** Created by pcurr on 15/11/2024
- ***** DiabetesHealthCheckerApplication
- *****/
 
 public class VisitTest
 {

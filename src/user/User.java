@@ -1,33 +1,28 @@
+/****
+ ***** Created by Group 2 on 15/11/2024
+ ***** Diabetes Application
+ *****/
+
 package user;
 
 import common.Crypto;
+import data.Config;
 import data.Data;
-import data.Write;
-
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.UUID;
-
-/****
- ***** Created by pcurr on 15/11/2024
- ***** ABSTRACT SUPERCLASS
- *****/
 
 public class User
 {
-
    /*Having user as superclass ensures reusability we can add other user types in future if need be e.g.
    admin, nurse, auditor, carer etc...
 
    Also allows simple abstract methods to be overridden by details in subclasses with more specific information
     */
 
-   long id; //unique reference we'll generate for patient or expect to be provided for doctor
-   String type;// i.e. patient, doctor, nurse, carer
-   String name;// either patient or doctor
-   String email;
-   String passwordHash;
+   private long id; //unique reference we'll generate for patient or expect to be provided for doctor
+   private String type;// i.e. patient, doctor, nurse, carer
+   private String name;// either patient or doctor
+   private String email;
+   private String passwordHash;
 
    public User()
    {
@@ -57,7 +52,7 @@ public class User
 
    public static User getUser(String email)
    {
-      String[] data = Data.getDataArray(1, email);
+      String[] data = Data.getDataArray(Config.getUserFile(), email);
 
       if (data.length == 0)
       {
@@ -72,7 +67,7 @@ public class User
    public static boolean login(String email, String password)
    {
       // Search for the user key
-      String userKey = Data.getKeyByValue(1, email);
+      String userKey = Data.getKeyByValue(Config.getUserFile(), email);
 
       // Call the checkPassword private method
       return checkPassword(userKey, password);
@@ -82,7 +77,7 @@ public class User
    private static boolean checkPassword(String userKey, String password)
    {
       // Get the password hash from the data file
-      String userPasswordHash = Data.getValue(1, userKey, 3);
+      String userPasswordHash = Data.getValue(Config.getUserFile(), userKey, 3);
 
       // Generate the hash for the given password
       String passwordHash = Crypto.generateHash(password);
@@ -103,7 +98,7 @@ public class User
               + this.passwordHash + ","
               + additionalInfo;
 
-      return Data.writeData(1, data);
+      return Data.writeData(Config.getUserFile(), data);
    }// registerUser
 
    public String toString()

@@ -1,6 +1,7 @@
 package selfcare;
 
 import bot.Bot;
+import data.Config;
 import data.Data;
 
 /****
@@ -16,7 +17,7 @@ public class SurveyBotTest
 
       String prompt = surveyBot.CreatePrompt();
 
-      String pdfIdentifier = Data.getData(2, "pdfIdentifierSurvey");
+      String pdfIdentifier = Data.getData(Config.getDataFile(), "pdfIdentifierSurvey");
 
       Bot chat = new Bot(pdfIdentifier, prompt);
 

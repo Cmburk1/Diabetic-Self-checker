@@ -18,17 +18,17 @@ public class DataTest
       String testData = "Hello World!";
 
       // Find by key in data file
-      String dataValue = Data.getData(2, testDataKey);
+      String dataValue = Data.getData(Config.getDataFile(), testDataKey);
       System.out.println("Value for key " + testDataKey + " in data file:\n" + dataValue);
       System.out.println();
 
       // Find by key in user file
-      String userValue = Data.getData(1, testUserKey);
+      String userValue = Data.getData(Config.getUserFile(), testUserKey);
       System.out.println("Value for key " + testUserKey + " in user file:\n" + userValue);
       System.out.println();
 
       // Find by email in users file
-      testUserKey = Data.getKeyByValue(1, testEmail);
+      testUserKey = Data.getKeyByValue(Config.getUserFile(), testEmail);
       if (testUserKey == null)
       {
          System.out.println("The user with the mail " + testEmail + " was not found");
@@ -39,7 +39,7 @@ public class DataTest
       System.out.println();
 
       // Find a specific value in a register given the key and its position
-      String janeName = Data.getValue(1, testUserKey, NAME_POSITION_IN_USER_FILE);
+      String janeName = Data.getValue(Config.getUserFile(), testUserKey, NAME_POSITION_IN_USER_FILE);
       if (janeName != null && janeName.equals("Not found"))
       {
          System.out.println("The value with the key " + testUserKey + " was not found");
@@ -50,7 +50,7 @@ public class DataTest
       System.out.println();
 
       // Write data to file
-      boolean success = Data.writeData(4, testData);
+      boolean success = Data.writeData(Config.getTestFile(), testData);
       if (success)
       {
          System.out.println("Data was written successfully");
