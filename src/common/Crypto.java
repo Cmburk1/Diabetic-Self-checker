@@ -1,9 +1,9 @@
-package common;
-
 /****
- ***** Created by Eduardo González Jaimes on 11/28/24
- ***** UPDATE PROGRAM DESCRIPTION HERE
- ****/
+ ***** Created by Eduardo Gonzalez on 26/11/24
+ ***** Crypto class for generating hash values
+ *****/
+
+package common;
 
 public class Crypto
 {

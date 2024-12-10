@@ -1,21 +1,24 @@
+/****
+ ***** Created by Group 2 on 15/11/2024
+ ***** Diabetes Application
+ *****/
+
 package user;
 
-/****
- ***** Created by pcurr on 15/11/2024
- ***** Doctor subclass
- *****/
+import data.Config;
+import data.Data;
 
 public class Doctor extends User
 {
    String practice;
 
-   public Doctor(String name, String id, String practice)
+   public Doctor(String name, String type, String email, String passwordHash, String practice)
    {
-      super(name, id);
+      super(name, type, email, passwordHash);
       this.practice = practice;
    }//constructor
 
-   public Doctor(String name, String type, String email, String passwordHash, String practice)
+   public Doctor(Long id, String name, String type, String email, String passwordHash, String practice)
    {
       super(name, type, email, passwordHash);
       this.practice = practice;
@@ -36,4 +39,10 @@ public class Doctor extends User
    {
       return this.practice;
    }
+
+   public boolean register()
+   {
+      String data = super.createDataString() + Data.SEPARATOR_OF_VALUES + practice;
+      return Data.writeData(Config.getUserFile(), data);
+   }// register
 }//class

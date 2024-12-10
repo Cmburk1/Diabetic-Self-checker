@@ -13,8 +13,8 @@ public class DataTest
    {
       // Declare variables
       final int NAME_POSITION_IN_USER_FILE = 0;
-      String testDataKey = "url", testUserKey = "12379201";
-      String testEmail = "janedoe1990@gmail.com";
+      String testDataKey = "url", testUserKey = "97238177";
+      String testEmail = "john.smith@ulster.com";
       String testData = "Hello World!";
 
       // Find by key in data file
@@ -57,6 +57,21 @@ public class DataTest
       } else
       {
          System.out.println("Error writing data");
+      }
+
+      // Get data array from file
+      String[] data = Data.getDataArray(Config.getUserFile(), testUserKey);
+      if (data != null)
+      {
+         System.out.println("The number of values in the array is: " + data.length);
+         System.out.println("The data array is:");
+         for (String value : data)
+         {
+            System.out.println(value);
+         }
+      } else
+      {
+         System.out.println("Data not found");
       }
    }//main
 }//class

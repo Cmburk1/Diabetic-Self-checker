@@ -6,6 +6,7 @@
 package menu;
 
 import common.Crypto;
+import common.Helper;
 import common.Prompt;
 import data.Config;
 import data.Data;
@@ -24,7 +25,7 @@ public class Menu
    final private static String COLOR_MAGENTA = "\033[35m";
    final private static String COLOR_RESET = "\033[0m";
 
-   private static User loggedUser;
+   private static User loggedUser, guestUser;
    private static Patient visitingPatient;
    private String email, password;
 
@@ -91,11 +92,11 @@ public class Menu
       // Validate if the user is found into the data
       if (key != null)
       {
-         // Call the getUser static method from the class User
-         loggedUser = User.getUser(key);
+         //Call the getUser static method from the class User
+         guestUser = User.getUser(key);
 
          // Check if the user is found (after finding the key)
-         if (loggedUser == null)
+         if (guestUser == null)
          {
             System.out.println("User not found");
          } else
@@ -122,6 +123,8 @@ public class Menu
 
    private void loginSubmodule()
    {
+      String key;
+
       // Display welcome message and prompt for password
       password = Prompt.getText("\033[36m" + "Please enter your password: ");
 
@@ -131,38 +134,9 @@ public class Menu
          Prompt.showApplicationMessage("Successful login");
          System.out.println();
 
-         // Get the key for the user
-         String key = Data.getKeyByValue(Config.getUserFile(), email);
-
-         // Retrieve the full user data given the key and create an array splitting the data by commas
-         String[] userData = Data.getDataArray(Config.getUserFile(), key);
-
-         // Determine user type and create the appropriate object
-         if (userData != null && userData.length >= 1 && userData[1].equalsIgnoreCase("doctor"))
-         {
-            // Set the logged user as a doctor
-            loggedUser = new Doctor(
-                    userData[0],  // name
-                    userData[1],  // type
-                    userData[2],  // email
-                    userData[3],  // passwordHash
-                    userData[4]   // practice
-            );
-         } else if (userData[1].equalsIgnoreCase("patient"))
-         {
-            // Set the logged user as a patient
-            loggedUser = new Patient(
-                    userData[0],  // name
-                    userData[1],  // type
-                    userData[2],  // email
-                    userData[3],  // passwordHash
-                    new Date(userData[4])  // birth date
-            );
-         } else
-         {
-            // Set the logged user to null if the user type is not recognized
-            loggedUser = null;
-         }
+         // Get the user
+         key = String.valueOf(guestUser.getId());
+         loggedUser = User.getUser(key);
 
          if (loggedUser != null)
          {
@@ -180,7 +154,9 @@ public class Menu
    {
       // Declare variables
       int userTypeChoice;
-      String additionalInfo = "";
+      String type="", key = "", practice = "", dateText = "";
+      Date date;
+      User newUser = null;
 
       // Prompt for name, and new password and generate the hash of the password
       String name = Prompt.getText("Name: ");
@@ -189,33 +165,39 @@ public class Menu
 
       // Prompt for user type and for the additional information (date of birth or practice)
       userTypeChoice = getChoice(new String[]{"Patient", "Doctor"});
-      additionalInfo = switch (userTypeChoice)
+      switch (userTypeChoice)
       {
-         case 1 -> Prompt.getDateText("Please enter your date of birth (dd/MM/yyyy): ", "dd/MM/yyyy");
-         case 2 -> Prompt.getText("Please enter your practice: ");
-         default -> additionalInfo;
+         case 1 :
+            type = "Patient";
+            dateText = Prompt.getDateText("Please enter your date of birth (dd/MM/yyyy): ", "dd/MM/yyyy");
+            date = Helper.dateFromString(dateText);
+            newUser = new Patient(name, type, email, passwordHash, date);
+            break;
+         case 2:
+            type = "Doctor";
+            practice = Prompt.getText("Please enter your practice: ");
+            newUser = new Doctor(name, type, email, passwordHash, practice);
+            break;
       };
 
       // Register the user saving his data into the file
       try
       {
-         User newUser = new User(name, "Patient", email, passwordHash);
-
          // Call the registerUser method from the User class
-         if (newUser.registerUser(additionalInfo))
+         if (newUser != null && newUser.register())
          {
-            System.out.println("User successfully registered!");
+            Prompt.showApplicationMessage("User successfully registered!");
 
             // Set the new registered user as the logged user
             loggedUser = newUser;
+            System.out.println("***** Welcome " + loggedUser + "\n*****");
          } else
          {
             System.out.println("Registration failed, please restart application and try again.");
          }
-
       } catch (Exception e)
       {
-         System.out.println("Error creating new patient: " + e.getMessage());
+         Prompt.showApplicationMessage("Error creating new user: " + e.getMessage());
       }
    }// registerSubmodule
 

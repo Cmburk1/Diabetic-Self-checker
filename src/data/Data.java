@@ -8,7 +8,7 @@ package data;
 public class Data
 {
    // Declare constants
-   private static final String SEPARATOR_OF_KEYS = ":", SEPARATOR_OF_VALUES = ";";
+   public static final String SEPARATOR_OF_KEYS = ":", SEPARATOR_OF_VALUES = ";";
    final static String DATA_DIRECTORY = "./data/";
 
 

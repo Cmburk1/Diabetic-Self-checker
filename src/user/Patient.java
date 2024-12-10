@@ -5,6 +5,10 @@
 
 package user;
 
+import common.Helper;
+import data.Config;
+import data.Data;
+
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -14,15 +18,15 @@ public class Patient extends User
    //create metrics Object
    private Date birthDate;
 
-   public Patient(String type, String name, Date birthDate)
-   {
-      super(type, name);
-      this.birthDate = birthDate;
-   }//constructor
-
    public Patient(String name, String type, String email, String passwordHash, Date birthDate)
    {
       super(name, type, email, passwordHash);
+      this.birthDate = birthDate;
+   }//constructor
+
+   public Patient(Long id, String name, String type, String email, String passwordHash, Date birthDate)
+   {
+      super(id, name, type, email, passwordHash);
       this.birthDate = birthDate;
    }//constructor
 
@@ -74,4 +78,10 @@ public class Patient extends User
    {
       return super.getEmail();
    }
+
+   public boolean register()
+   {
+      String data = super.createDataString() + Data.SEPARATOR_OF_VALUES + Helper.dateToString(birthDate);
+      return Data.writeData(Config.getUserFile(), data);
+   }// register
 }//class

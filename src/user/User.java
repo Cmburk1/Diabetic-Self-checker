@@ -6,8 +6,12 @@
 package user;
 
 import common.Crypto;
+import common.Helper;
 import data.Config;
 import data.Data;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.UUID;
 
 public class User
@@ -28,20 +32,22 @@ public class User
    {
    }//default constructor
 
-   public User(String type, String name)
-   {
-      this.type = type;
-      this.name = name;
-      this.id = generateId();
-   }//User constructor
-
    public User(String name, String type, String email, String passwordHash)
    {
+      this.id = generateId();
       this.type = type;
       this.name = name;
       this.email = email;
       this.passwordHash = passwordHash;
-      this.id = generateId();
+   }//User constructor
+
+   public User(Long id, String name, String type, String email, String passwordHash)
+   {
+      this.id = id;
+      this.type = type;
+      this.name = name;
+      this.email = email;
+      this.passwordHash = passwordHash;
    }//User constructor
 
    private long generateId()
@@ -50,18 +56,29 @@ public class User
       return Math.abs(UUID.randomUUID().getMostSignificantBits() % 100000000);
    }// generateId
 
-   public static User getUser(String email)
+   public static User getUser(String key)
    {
-      String[] data = Data.getDataArray(Config.getUserFile(), email);
+      String[] data = Data.getDataArray(Config.getUserFile(), key);
 
-      if (data.length == 0)
+      if (data != null && data.length != 0)
       {
-         return null;
+         Long id = Long.parseLong(key);
+
+         // Check the type of the user to return the specific object (Doctor or Patient)
+         if (data[1].equals("Doctor"))
+         {
+            return new Doctor(id, data[0], data[1], data[2], data[3], data[4]);
+         } else if (data[1].equals("Patient"))
+         {
+            Date birthDate = Helper.dateFromString(data[4]);
+            return new Patient(id, data[0], data[1], data[2], data[3], birthDate);
+         } else {
+            return null;
+         }
       }
 
-      // System.out.println(Arrays.toString(data));
+   return null;
 
-      return new User(data[0], data[1], data[2], data[3]);
    }//getUser
 
    public static boolean login(String email, String password)
@@ -86,25 +103,34 @@ public class User
       return passwordHash.equals(userPasswordHash);
    }// CheckPassword
 
-   public boolean registerUser(String additionalInfo)
+//   public boolean registerUser(String additionalInfo)
+//   {
+//      // Generate the id for the new user
+//      long id = generateId();
+//
+//      String data = id + ":" +
+//              this.name + "," +
+//              this.type + "," +
+//              this.email + ","
+//              + this.passwordHash + ","
+//              + additionalInfo;
+//
+//      return Data.writeData(Config.getUserFile(), data);
+//   }// registerUser
+
+   protected String createDataString()
    {
-      // Generate the id for the new user
-      long id = generateId();
-
-      String data = id + ":" +
-              this.name + "," +
-              this.type + "," +
-              this.email + ","
-              + this.passwordHash + ","
-              + additionalInfo;
-
-      return Data.writeData(Config.getUserFile(), data);
-   }// registerUser
+      return id + Data.SEPARATOR_OF_KEYS +
+              name + Data.SEPARATOR_OF_VALUES +
+              type + Data.SEPARATOR_OF_VALUES +
+              email + Data.SEPARATOR_OF_VALUES
+              + passwordHash;
+   }//createDataString
 
    public String toString()
    {
-      return "\ttype:\t\t" + type +
-              "\n\tname:\t\t" + name +
+      return  "\n\tname:\t\t" + name +
+               "\n\ttype:\t\t" + type +
               "\n\temail:\t\t" + email;
    }//toString
 
@@ -137,4 +163,18 @@ public class User
    {
       return email;
    }
+
+   public boolean register()
+   {
+      if (this instanceof Doctor doctor)
+      {
+         return doctor.register();
+      } else if (this instanceof Patient patient)
+      {
+         return patient.register();
+      } else
+      {
+         return false;
+      }
+   }// register
 }//class
