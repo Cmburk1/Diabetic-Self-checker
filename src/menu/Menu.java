@@ -15,6 +15,7 @@ import common.Prompt;
 import data.Config;
 import data.Data;
 import selfcare.Survey;
+import selfcare.SurveyBot;
 import user.Doctor;
 import user.Patient;
 import user.User;
@@ -242,7 +243,7 @@ public class Menu
             {
                Prompt.showApplicationMessage("Patient not found. The patient needs to be registered first.");
                visitingPatient = null;
-               return false;
+               return true;
             } else {
                visitingPatient.setId(patientKey);
             }
@@ -307,7 +308,7 @@ public class Menu
    // Method to handle self-care recommendations
    public void selfCareSubmodule()
    {
-      Survey survey = new Survey();
+      SurveyBot survey = new SurveyBot();
       survey.outputResults();
    }// selfCareSubmodule
 

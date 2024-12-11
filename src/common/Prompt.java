@@ -175,6 +175,6 @@ public class Prompt
    public static void showApplicationMessage(String message)
    {
       // Display the message in magenta
-      showPromptMessage(message, COLOUR_MAGENTA);
+      showPromptMessage(message, COLOUR_MAGENTA + "\n");
    }//showApplicationMessage
 }//class
