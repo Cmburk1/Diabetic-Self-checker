@@ -1,6 +1,10 @@
-/****
+u/****
  ***** Created by Group 2 on 28/11/2024
- ***** Diabetes Application
+ ***** Diabetes Application Menu - interface to navigate and manage
+ ***** user information. It handles user login, registration and various
+ ***** modules for both doctors and patients. This class uses various 
+ ***** helper classes and methods for input prompts, data handling,
+ ***** and cryptographic operations.
  *****/
 
 package menu;
