@@ -235,7 +235,17 @@ public class Menu
 
             visitingPatient = new Patient();
             visitingPatient.setEmail(patientEmail);
-            visitingPatient.setId(Data.getKeyByValue(Config.getUserFile(), patientEmail));
+
+            String patientKey = Data.getKeyByValue(Config.getUserFile(), patientEmail);
+
+            if (patientKey == null)
+            {
+               Prompt.showApplicationMessage("Patient not found. The patient needs to be registered first.");
+               visitingPatient = null;
+               return false;
+            } else {
+               visitingPatient.setId(patientKey);
+            }
          } else {
             System.out.println("Current patient email: " + visitingPatient.getEmail());
             System.out.println();

@@ -5,6 +5,8 @@
 
 package data;
 
+import common.Prompt;
+
 public class Data
 {
    // Declare constants
@@ -135,7 +137,7 @@ public class Data
       if (values.length < position)
       {
          // Display error message and return null
-         System.out.println("Not found");
+         Prompt.showApplicationMessage("Not found");
          return null;
       } else
       {
