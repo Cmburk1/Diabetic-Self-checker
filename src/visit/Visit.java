@@ -19,6 +19,7 @@ import static data.Read.readFromDisk;
 public class Visit
 {
    final String PATH_METRICS_DATA= "data/visit.txt";
+   private static final String NEW_LINE="nl_";
 
    private long visitId;
    private long patientId;
@@ -147,7 +148,11 @@ public class Visit
          System.out.println("-Foot Temperature: " + values[5] + "°c");
          System.out.println("-Patient Ulcers?: " + values[6]);
          System.out.println("-Patient Diabetic Type: " + values[7]);
-         System.out.println("Notes: " + values[8]);
+         String[] evaluation = values[8].split(NEW_LINE);
+         for (String ev:evaluation){
+            System.out.println(ev);
+         }
+         //System.out.println(values[8]);
          System.out.println("---------------------------------------------------------------------------------");
       }
    }

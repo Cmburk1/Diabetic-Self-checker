@@ -12,6 +12,7 @@ public class Evaluate {
     private static final double NORMALFOOTTEMP = 33.0; // Celsius
     private static final double HIGHFOOTTEMP = 37.0; //// Celsius
 
+    private static final String NEW_LINE="nl_";
     public static String evaluateMetrics (Visit visit){
         StringBuilder evaluation = new StringBuilder("Patient Evaluation: ");
 
@@ -22,6 +23,7 @@ public class Evaluate {
         int diabeticType = visit.getDiabeticType();
 
         //Evaluate bloodsugar
+        evaluation.append(NEW_LINE);
         if (bloodSugar > HIGHBLOODSUGAR){
             evaluation.append("-HIGH BLOOD SUGAR DETECTED. Review patient diet and medication.");
         } //if
@@ -33,6 +35,7 @@ public class Evaluate {
         }//else
 
         //Evaluate footTemperature
+        evaluation.append(NEW_LINE);
         if (footTemperature > HIGHFOOTTEMP){
             evaluation.append("-ELEVATED FOOT TEMPERATURE. Risk of infection please check with GP. ");
         } //if
@@ -44,6 +47,7 @@ public class Evaluate {
         }//else
 
         //Evaluate ulcers
+        evaluation.append(NEW_LINE);
         if (ulcers == 'Y' || ulcers == 'y'){
             evaluation.append("-ULCERS REPORTED, Please check with GP as matter of urgency. ");
         }
@@ -52,6 +56,7 @@ public class Evaluate {
         }
 
         //DiabeticTypeChecks
+        evaluation.append(NEW_LINE);
         if (diabeticType == 1){
             evaluation.append("-TYPE 1 DIABETIC. Ensure insulin usage properly managed.");
         }//if
