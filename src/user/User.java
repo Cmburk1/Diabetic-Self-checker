@@ -144,6 +144,11 @@ public class User
       return type;
    }
 
+   public String getLoggedUserId()
+   {
+      return Data.getKeyByValue(Config.getUserFile(), this.email);
+   }
+
    public long getId()
    {
       return id;

@@ -147,7 +147,7 @@ public class Menu
          System.out.println();
 
          // Get the user
-         key = String.valueOf(guestUser.getId());
+         key = guestUser.getLoggedUserId();
          loggedUser = User.getUser(key);
 
          if (loggedUser != null)

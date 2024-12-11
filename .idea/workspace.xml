@@ -6,14 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="0c770ac8-20ad-4c35-8456-af4186194534" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/data.txt" beforeDir="false" afterPath="$PROJECT_DIR$/data/data.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/common/Crypto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/common/Crypto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/common/CryptoTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/common/CryptoTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/common/Helper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/common/Helper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/Data.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/menu/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/menu/Menu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/selfcare/SurveyBot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/selfcare/SurveyBot.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/selfcare/SurveyBotTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/selfcare/SurveyBotTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/user/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/User.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -78,7 +72,7 @@
     "Application.ReadTest.executor": "Run",
     "Application.Survey.executor": "Run",
     "Application.Survey1.executor": "Run",
-    "Application.SurveyBotTest.executor": "Run",
+    "Application.SurveyBotTest.executor": "Debug",
     "Application.SurveyTest.executor": "Run",
     "Application.UserTest.executor": "Debug",
     "Application.VisitTest.executor": "Run",
@@ -115,7 +109,7 @@
       <recent name="src.bot" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.SurveyBotTest">
+  <component name="RunManager" selected="Application.Main">
     <configuration name="DataTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="data.DataTest" />
       <module name="COM809-Group-Project" />
@@ -186,8 +180,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.SurveyBotTest" />
         <item itemvalue="Application.Main" />
+        <item itemvalue="Application.SurveyBotTest" />
         <item itemvalue="Application.DataTest" />
         <item itemvalue="Application.UserTest" />
         <item itemvalue="Application.PromptTest" />
@@ -266,7 +260,7 @@
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <line-breakpoint enabled="true" type="java-method">
+        <line-breakpoint type="java-method">
           <url>file://$PROJECT_DIR$/src/user/User.java</url>
           <line>56</line>
           <properties class="user.User">
@@ -275,7 +269,7 @@
           </properties>
           <option name="timeStamp" value="1" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-method">
+        <line-breakpoint type="java-method">
           <url>file://$PROJECT_DIR$/src/selfcare/SurveyOld.java</url>
           <line>23</line>
           <properties class="selfcare.SurveyOld">
@@ -284,40 +278,40 @@
           </properties>
           <option name="timeStamp" value="2" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/data/Data.java</url>
-          <line>23</line>
-          <option name="timeStamp" value="6" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
+        <line-breakpoint type="java-line">
           <url>file://$PROJECT_DIR$/src/visit/Visit.java</url>
           <line>155</line>
           <option name="timeStamp" value="8" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
+        <line-breakpoint type="java-line">
           <url>file://$PROJECT_DIR$/src/user/User.java</url>
           <line>130</line>
           <option name="timeStamp" value="11" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
+        <line-breakpoint type="java-line">
           <url>file://$PROJECT_DIR$/src/user/User.java</url>
           <line>59</line>
           <option name="timeStamp" value="13" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
+        <line-breakpoint type="java-line">
           <url>file://$PROJECT_DIR$/src/data/DataTest.java</url>
           <line>41</line>
           <option name="timeStamp" value="16" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
+        <line-breakpoint type="java-line">
           <url>file://$PROJECT_DIR$/src/data/Data.java</url>
           <line>42</line>
           <option name="timeStamp" value="17" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
+        <line-breakpoint type="java-line">
           <url>file://$PROJECT_DIR$/src/Main.java</url>
           <line>29</line>
           <option name="timeStamp" value="18" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/data/Data.java</url>
+          <line>25</line>
+          <option name="timeStamp" value="19" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
