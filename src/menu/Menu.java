@@ -21,23 +21,27 @@ import java.util.Date;
 
 public class Menu
 {
+   // Declare colour constants for console output
    final private static String COLOR_CYAN = "\033[36m";
    final private static String COLOR_MAGENTA = "\033[35m";
    final private static String COLOR_RESET = "\033[0m";
-
+   
+   // Declare user-related variables
    private static User loggedUser, guestUser;
    private static Patient visitingPatient;
    private String email, password;
-
+   
+   // Constructor
    public Menu()
    {
    }//menu
-
+   
+   // Method to print the current logged-in user's information 
    public void printCurrentUserInfo()
    {
       System.out.println(loggedUser);
    }
-
+   // Method to get the type of the logged-in user
    public String getLoggedUserType()
    {
       return loggedUser.getType();
@@ -65,7 +69,8 @@ public class Menu
 
       return false;
    }
-
+   
+   // Method to show the application header
    public void showHeader()
    {
       String title = "\033[1;34m" + """
@@ -79,7 +84,7 @@ public class Menu
         """ + "\033[0m";
       System.out.println(title);
    }
-
+   // Method to handle user login and registration
    public boolean userModule()
    {
       // Declare variable
@@ -106,6 +111,8 @@ public class Menu
          }
       } else
       {
+         // If user not found, offer registration or retry login
+         
          userModuleChoice = getChoice(new String[]{"Register", "Try login again", "Exit"});
          switch (userModuleChoice)
          {
@@ -120,7 +127,8 @@ public class Menu
 
       return false;
    }// userModule
-
+   
+   // Private method to handle user login
    private void loginSubmodule()
    {
       String key;
@@ -149,7 +157,8 @@ public class Menu
       }
 
    }// loginSubmodule
-
+   
+   // Private method to handle user registration
    private void registerSubmodule()
    {
       // Declare variables
@@ -200,7 +209,8 @@ public class Menu
          Prompt.showApplicationMessage("Error creating new user: " + e.getMessage());
       }
    }// registerSubmodule
-
+   
+   // Method to handle doctor-specific functionalities
    public boolean doctorModule()
    {
       // Declare variables
@@ -251,7 +261,8 @@ public class Menu
          return false;
       }
    }// doctorModule
-
+   
+   // Method to handle patient-specific functionalities
    public boolean patientModule()
    {
       int choice;
@@ -278,7 +289,8 @@ public class Menu
 
       return false;
    }// patientModule
-
+   
+   // Method to handle self-care recommendations
    public void selfCareSubmodule()
    {
       Survey survey = new Survey();
@@ -305,7 +317,8 @@ public class Menu
       newVisit.readMetrics(visitingPatient.getId());
 
    }//viewingPatientRecords
-
+   
+   // Method to display a list of options and get the user's choice
    private static int getChoice(String[] options)
    {
       int choice;
@@ -326,17 +339,21 @@ public class Menu
 
       return choice;
    }// getChoice
-
+   
+   // Method to get the initial password from the user
    private static String getInitialPassword()
    {
+      // Prompt the user to enter a password
       String password = Prompt.getText("Please enter your password: ");
-
+      
+      // Ensure the password is at least 6 characters long
       while (password.length() < 6)
       {
          System.out.println("Password must be at least 6 characters long");
          password = Prompt.getText("Please enter your password: ");
       }
-
+      
+      // Confirm the password by asking the user to re-enter it
       if (!password.equals(Prompt.getText("Please confirm your password: ")))
       {
          System.out.println("Passwords do not match");
@@ -345,7 +362,7 @@ public class Menu
 
       return password;
    }
-
+   // Method to check if a user is logged in
    public boolean isLogged()
    {
       return loggedUser != null;
