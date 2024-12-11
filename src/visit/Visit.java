@@ -117,9 +117,9 @@ public class Visit
       date = new Date();
 
       // Ask for evaluation notes to the doctor
-      evaluation = Prompt.getText("-Please enter any additional evaluation notes: ");
-
+      //evaluation = Prompt.getText("-Please enter any additional evaluation notes: ");
       // Replace any semicolons with dashes for preservation of data
+      evaluation = Evaluate.evaluateMetrics(this);
       evaluation = evaluation.replace(";", "-");
 
       if (writeMetrics()) {

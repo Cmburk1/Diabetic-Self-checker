@@ -1,6 +1,7 @@
 package bot;
 
 import com.google.gson.Gson;
+import common.Prompt;
 import data.Config;
 import okhttp3.*;
 import data.Data;
@@ -70,8 +71,13 @@ public class Bot
               .addHeader("Content-Type", "application/json")
               .build();
 
+      Prompt.showApplicationMessage("Please wait a few seconds for the response of the AI.");
+      Prompt.showApplicationMessage("Processing...");
+
+
       try (Response response = client.newCall(request).execute())
       {
+
          if (response.isSuccessful())
          {
 

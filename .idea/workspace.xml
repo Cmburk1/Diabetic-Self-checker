@@ -6,8 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="0c770ac8-20ad-4c35-8456-af4186194534" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/menu/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/menu/Menu.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/visit.txt" beforeDir="false" afterPath="$PROJECT_DIR$/data/visit.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bot/Bot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bot/Bot.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/selfcare/SurveyBot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/selfcare/SurveyBot.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/selfcare/SurveyBotTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/selfcare/SurveyBotTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/visit/Evaluate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/visit/Evaluate.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/visit/Visit.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/visit/Visit.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,7 +76,7 @@
     "Application.ReadTest.executor": "Run",
     "Application.Survey.executor": "Run",
     "Application.Survey1.executor": "Run",
-    "Application.SurveyBotTest.executor": "Debug",
+    "Application.SurveyBotTest.executor": "Run",
     "Application.SurveyTest.executor": "Run",
     "Application.UserTest.executor": "Debug",
     "Application.VisitTest.executor": "Run",
@@ -109,7 +113,7 @@
       <recent name="src.bot" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Main">
+  <component name="RunManager" selected="Application.VisitTest">
     <configuration name="DataTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="data.DataTest" />
       <module name="COM809-Group-Project" />
@@ -126,19 +130,6 @@
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="COM809-Group-Project" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="PromptTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="common.PromptTest" />
-      <module name="COM809-Group-Project" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="common.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -169,6 +160,19 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="VisitTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="visit.VisitTest" />
+      <module name="COM809-Group-Project" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="visit.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <method v="2">
         <option name="Make" enabled="true" />
@@ -180,11 +184,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.Main" />
+        <item itemvalue="Application.VisitTest" />
         <item itemvalue="Application.SurveyBotTest" />
+        <item itemvalue="Application.Main" />
         <item itemvalue="Application.DataTest" />
         <item itemvalue="Application.UserTest" />
-        <item itemvalue="Application.PromptTest" />
       </list>
     </recent_temporary>
   </component>

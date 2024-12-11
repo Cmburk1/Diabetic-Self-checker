@@ -13,7 +13,7 @@ public class Evaluate {
     private static final double HIGHFOOTTEMP = 37.0; //// Celsius
 
     public static String evaluateMetrics (Visit visit){
-        StringBuilder evaluation = new StringBuilder("\nPatient Evaluation:\n");
+        StringBuilder evaluation = new StringBuilder("Patient Evaluation: ");
 
         // Access metrics data via getters
         double bloodSugar = visit.getBloodSugar();
@@ -23,10 +23,10 @@ public class Evaluate {
 
         //Evaluate bloodsugar
         if (bloodSugar > HIGHBLOODSUGAR){
-            evaluation.append("-HIGH BLOOD SUGAR DETECTED. Review patient diet and medication. \n");
+            evaluation.append("-HIGH BLOOD SUGAR DETECTED. Review patient diet and medication.");
         } //if
         else if (bloodSugar < LOWBLOODSUGAR){
-            evaluation.append("-LOW BLOOD SUGAR DETECTED. Please check with GP. \n");
+            evaluation.append("-LOW BLOOD SUGAR DETECTED. Please check with GP.");
         } //else if
         else{
             evaluation.append("-Blood sugar normal. \n");
@@ -34,37 +34,37 @@ public class Evaluate {
 
         //Evaluate footTemperature
         if (footTemperature > HIGHFOOTTEMP){
-            evaluation.append("-ELEVATED FOOT TEMPERATURE. Risk of infection please check with GP. \n");
+            evaluation.append("-ELEVATED FOOT TEMPERATURE. Risk of infection please check with GP. ");
         } //if
         else if (footTemperature < NORMALFOOTTEMP){
-            evaluation.append("-LOW FOOT TEMPERATURE. Possible circulation issues, please check with GP. \n");
+            evaluation.append("-LOW FOOT TEMPERATURE. Possible circulation issues, please check with GP. ");
         } //else if
         else{
-            evaluation.append("-Foot temperature normal. \n");
+            evaluation.append("-Foot temperature normal. ");
         }//else
 
         //Evaluate ulcers
         if (ulcers == 'Y' || ulcers == 'y'){
-            evaluation.append("-ULCERS REPORTED, Please check with GP as matter of urgency. \n");
+            evaluation.append("-ULCERS REPORTED, Please check with GP as matter of urgency. ");
         }
         else{
-            evaluation.append("-No ulcers reported.\n");
+            evaluation.append("-No ulcers reported.");
         }
 
         //DiabeticTypeChecks
         if (diabeticType == 1){
-            evaluation.append("-TYPE 1 DIABETIC. Ensure insulin usage properly managed.\n");
+            evaluation.append("-TYPE 1 DIABETIC. Ensure insulin usage properly managed.");
         }//if
         else if( diabeticType == 2){
-            evaluation.append("-TYPE 2 DIABETIC. Focus on diet and exercise levels and continue to monitor.\n");
+            evaluation.append("-TYPE 2 DIABETIC. Focus on diet and exercise levels and continue to monitor.");
         }//else if
         else{
-            evaluation.append("-UNKNOWN TYPE PROVIDED (" + diabeticType + "), please validate input.\n");
+            evaluation.append("-UNKNOWN TYPE PROVIDED (" + diabeticType + "), please validate input.");
         }//else
 
-        evaluation.append("\n=================================================================================\n");
-        evaluation.append("                            END OF REPORT                                          \n");
-        evaluation.append("=================================================================================");
+//        evaluation.append("\n=================================================================================\n");
+//        evaluation.append("                            END OF REPORT                                          \n");
+//        evaluation.append("=================================================================================");
 
         return evaluation.toString();
 

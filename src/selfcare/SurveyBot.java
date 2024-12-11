@@ -154,7 +154,7 @@ public class SurveyBot
               "\nSpecialist Access: " + specialistAccess;
 
       return "Based in the given document and this info " + data + ", give some recommendations to the user" +
-              "." + "Please don't mention about 'the paper', change references for the document title";
+              "." + "Please don't mention about 'the paper', change references for the document title.";
    }
 
    public void outputResults(){
