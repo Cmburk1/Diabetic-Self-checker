@@ -15,12 +15,7 @@ public class SurveyBotTest
    {
       SurveyBot surveyBot = new SurveyBot();
 
-      String prompt = surveyBot.CreatePrompt();
+      surveyBot.outputResults();
 
-      String pdfIdentifier = Data.getData(Config.getDataFile(), "pdfIdentifierSurvey");
-
-      Bot chat = new Bot(pdfIdentifier, prompt);
-
-      System.out.println(chat.getResponse());
    }//main
 }//class

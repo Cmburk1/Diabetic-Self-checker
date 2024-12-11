@@ -1,4 +1,4 @@
-u/****
+/****
  ***** Created by Group 2 on 28/11/2024
  ***** Diabetes Application Menu - interface to navigate and manage
  ***** user information. It handles user login, registration and various

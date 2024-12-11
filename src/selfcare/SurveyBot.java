@@ -1,5 +1,9 @@
 package selfcare;
 
+import bot.Bot;
+import data.Config;
+import data.Data;
+
 import java.util.Scanner;
 
 /****
@@ -114,22 +118,22 @@ public class SurveyBot
       System.out.println("   c) No, I don’t have access to specialists.");
       specialistAccess = scanner.nextLine();
 
-      // Print summary of responses
-      System.out.println("\n** Survey Summary **");
-      System.out.println("Blood Glucose Monitoring: " + glucoseMonitoring);
-      System.out.println("Blood Pressure and Cholesterol Check: " + bloodPressureCheck);
-      System.out.println("Weight Management: " + weightManagement);
-      System.out.println("Daily Foot Check: " + footCheck);
-      System.out.println("Annual Foot Check: " + footRiskInfo);
-      System.out.println("Footwear Comfort: " + footwearComfort);
-      System.out.println("Eye Screening: " + eyeScreening);
-      System.out.println("Kidney Function Tests: " + kidneyTests);
-      System.out.println("Emotional Support: " + emotionalSupport);
-      System.out.println("Mental Health: " + mentalHealth);
-      System.out.println("Smoking Status: " + smokingStatus);
-      System.out.println("Flu Vaccination: " + fluVaccination);
-      System.out.println("Education Course: " + educationCourse);
-      System.out.println("Specialist Access: " + specialistAccess);
+//      // Print summary of responses
+//      System.out.println("\n** Survey Summary **");
+//      System.out.println("Blood Glucose Monitoring: " + glucoseMonitoring);
+//      System.out.println("Blood Pressure and Cholesterol Check: " + bloodPressureCheck);
+//      System.out.println("Weight Management: " + weightManagement);
+//      System.out.println("Daily Foot Check: " + footCheck);
+//      System.out.println("Annual Foot Check: " + footRiskInfo);
+//      System.out.println("Footwear Comfort: " + footwearComfort);
+//      System.out.println("Eye Screening: " + eyeScreening);
+//      System.out.println("Kidney Function Tests: " + kidneyTests);
+//      System.out.println("Emotional Support: " + emotionalSupport);
+//      System.out.println("Mental Health: " + mentalHealth);
+//      System.out.println("Smoking Status: " + smokingStatus);
+//      System.out.println("Flu Vaccination: " + fluVaccination);
+//      System.out.println("Education Course: " + educationCourse);
+//      System.out.println("Specialist Access: " + specialistAccess);
    }//constructor
 
    public String CreatePrompt()
@@ -151,6 +155,16 @@ public class SurveyBot
 
       return "Based in the given document and this info " + data + ", give some recommendations to the user" +
               "." + "Please don't mention about 'the paper', change references for the document title";
+   }
+
+   public void outputResults(){
+      String prompt = CreatePrompt();
+
+      String pdfIdentifier = Data.getData(Config.getDataFile(), "pdfIdentifierSurvey");
+
+      Bot chat = new Bot(pdfIdentifier, prompt);
+
+      System.out.println(chat.getResponse());
    }
 
 }//class

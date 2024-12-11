@@ -11,20 +11,39 @@ import java.util.Date;
 
 public class Helper
 {
+   // Set a SimpleDateFormat object to format the date
+   private static final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+
+   /**
+    * Method to convert a string to a date
+    *
+    * @param date - the date to convert
+    * @return - the date object
+    */
    public static Date dateFromString(String date)
    {
+      // Attempt to parse the date string, in case of error return null
       try
       {
-         return new SimpleDateFormat("dd/MM/yyyy").parse(date);
+         // Return the parsed date
+         return sdf.parse(date);
       } catch (ParseException e)
       {
-          Prompt.showApplicationMessage("Error parsing date");
+         // Display the error message and return null
+         Prompt.showApplicationMessage("Error parsing date");
          return null;
-      }
+      }//try-catch
    }//dateFromString
 
+   /**
+    * Method to convert a date to a string
+    *
+    * @param birthDate - the date to convert
+    * @return - the date as a string
+    */
    public static String dateToString(Date birthDate)
    {
-      return new SimpleDateFormat("dd/MM/yyyy").format(birthDate);
+      // Return the formatted date
+      return sdf.format(birthDate);
    }
 }//class

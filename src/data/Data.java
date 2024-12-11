@@ -1,19 +1,14 @@
-package data;
-
 /****
- ***** Created by Eduardo González Jaimes on 11/22/24
- ***** UPDATE PROGRAM DESCRIPTION HERE
- ****/
+ ***** Created by Eduardo Gonzalez on 22/11/24
+ ***** Class for common methods
+ *****/
+
+package data;
 
 public class Data
 {
    // Declare constants
    public static final String SEPARATOR_OF_KEYS = ":", SEPARATOR_OF_VALUES = ";";
-   final static String DATA_DIRECTORY = "./data/";
-
-
-   public final static String DATA_FILE = "data.txt", USER_FILE = "user.txt";
-   public final static String VISIT_FILE = "visit.txt", TEST_FILE = "test.txt";
 
    // Declare variables
    private static String path;
@@ -33,6 +28,7 @@ public class Data
       // Check if there was an error getting the data
       if (data.equals("Error"))
       {
+         // Display error message and return null
          System.out.println("Error getting data");
          return null;
       }
@@ -40,8 +36,10 @@ public class Data
       // Iterate over the lines of the file
       for (String line : data.split("\n"))
       {
+         // Check if the line contains the given key
          if (line.contains(key))
          {
+            // Return the line with the key
             return line.split(key + SEPARATOR_OF_KEYS)[1].trim();
          }
       }
@@ -63,17 +61,21 @@ public class Data
       // Declare variable and assign the data from the file for the given key
       String data = getData(path, key);
 
+      // Check if the data is null
       if (data != null)
       {
+         // Return the data split by the defined separator
          return data.split(SEPARATOR_OF_VALUES);
       } else {
+         // Return null if the data was not found
          return null;
       }
-   }
+   }//getDataArray
 
    /**
-    * Get an specific key given the path of the file and a value.
+    * Get a specific key given the path of the file and a value.
     * The data corresponds to the first line of the text file that contains the value.
+    * In case of error, it will return null.
     * @param path The identifier of the file
     * @param value The value to search
     * @return The first line with the value or null if the data was not found
@@ -86,9 +88,10 @@ public class Data
       // Check if there was an error getting the data
       if (data.equals("Error"))
       {
+         // Display error message and return null
          System.out.println("Error getting data");
          return null;
-      }
+      }//if
 
       // Iterate over the lines of the file
       for (String line : data.split("\n"))
@@ -98,17 +101,17 @@ public class Data
          {
             // Return the key (identifier) of the line
             return line.split(SEPARATOR_OF_KEYS)[0].trim();
-         }
-      }
+         }//if
+      }//for
 
       // Return null if the value was not found
       System.out.println("Not found");
       return null;
-   }
+   }//getKeyByValue
 
    /***
     * Get a specific value from a line given the key and the position of the value.
-    * @param pathIdentifier The identifier of the file
+    * In case of error, it will return null.
     * @param key The key (identifier) of the line
     * @param position The position of the value in the line
     * @return The value of the line in the given position
@@ -121,21 +124,25 @@ public class Data
       // Check if the data is null or there was an error getting it
       if (data == null || data.equals("Error"))
       {
+         // Display error message and return null
          System.out.println("Not found");
          return null;
-      }
+      }//if
 
       // Split the values of the line
       String[] values = data.split(SEPARATOR_OF_VALUES);
 
       if (values.length < position)
       {
-         return "Not found";
+         // Display error message and return null
+         System.out.println("Not found");
+         return null;
       } else
       {
+         // Return the value in the given position
          return values[position];
-      }
-   }
+      }//if-else
+   }//getValue
 
    /**
     * Write a line of data to a file given the path of the file.
@@ -145,7 +152,8 @@ public class Data
     */
    public static boolean writeData(String path, String data)
    {
+      // Return the result of writing the data to the file
       return Write.writeToDisk(path, data);
-   }
+   }//writeData
 
 }//class
