@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 
 /****
@@ -20,8 +21,14 @@ import java.util.Map;
 public class Bot
 {
    final String PATH = "./data/data.txt";
+   final TimeUnit TIME_UNIT = TimeUnit.MINUTES;
 
-   OkHttpClient client = new OkHttpClient();
+   OkHttpClient client = new OkHttpClient.Builder()
+           .connectTimeout(5, TIME_UNIT)
+           .writeTimeout(5, TIME_UNIT)
+           .readTimeout(5, TIME_UNIT)
+           .build();
+
    String botUrl = Data.getData(Config.getDataFile(), "url");
    String pdfUrl = Data.getData(Config.getDataFile(), "pdfUrl");
    String apiKey = Data.getData(Config.getDataFile(), "apiKey");
@@ -74,10 +81,8 @@ public class Bot
       Prompt.showApplicationMessage("Please wait a few seconds for the response of the AI.");
       Prompt.showApplicationMessage("Processing...");
 
-
       try (Response response = client.newCall(request).execute())
       {
-
          if (response.isSuccessful())
          {
 
