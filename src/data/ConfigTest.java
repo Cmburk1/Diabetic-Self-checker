@@ -1,9 +1,9 @@
-package data;
-
 /****
- ***** Created by Eduardo González Jaimes on 12/8/24
- ***** UPDATE PROGRAM DESCRIPTION HERE
+ ***** Created by Eduardo González Jaimes on 08/12/24
+ ***** Test class for the Config class.
  ****/
+
+package data;
 
 public class ConfigTest
 {

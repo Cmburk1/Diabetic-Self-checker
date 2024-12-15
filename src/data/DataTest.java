@@ -1,11 +1,11 @@
+/****
+ ***** Created by Eduardo González Jaimes on 22/11/24
+ ***** Test class for the Data class.
+ ****/
+
 package data;
 
 import java.io.IOException;
-
-/****
- ***** Created by Eduardo González Jaimes on 11/22/24
- ***** UPDATE PROGRAM DESCRIPTION HERE
- ****/
 
 public class DataTest
 {
@@ -35,7 +35,7 @@ public class DataTest
       } else
       {
          System.out.println("The user's key with the mail " + testEmail + " is: " + testUserKey);
-      }
+      }//if-else
       System.out.println();
 
       // Find a specific value in a register given the key and its position
@@ -46,7 +46,7 @@ public class DataTest
       } else
       {
          System.out.println("The value (name) of the user with the key " + testUserKey + " is: " + janeName);
-      }
+      }//if-else
       System.out.println();
 
       // Write data to file
@@ -57,7 +57,7 @@ public class DataTest
       } else
       {
          System.out.println("Error writing data");
-      }
+      }//if-else
 
       // Get data array from file
       String[] data = Data.getDataArray(Config.getUserFile(), testUserKey);
@@ -68,10 +68,10 @@ public class DataTest
          for (String value : data)
          {
             System.out.println(value);
-         }
+         }//for
       } else
       {
          System.out.println("Data not found");
-      }
+      }//if-else
    }//main
 }//class

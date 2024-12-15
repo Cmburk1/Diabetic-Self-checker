@@ -1,23 +1,25 @@
+/****
+ ***** Created by Eduardo González Jaimes on 18/11/24
+ ***** Class that represents the content of a response from the Gemini API.
+ ***** It contains a list of parts.
+ ****/
+
 package bot;
 
 import java.util.List;
 
-/****
- ***** Created by Eduardo González Jaimes on 11/18/24
- ***** UPDATE PROGRAM DESCRIPTION HERE
- ****/
-
 public class Content
 {
+   // Declare variable
    private List<Part> parts;
 
+   /**
+    * Method to get the parts list
+    *
+    * @return - the parts list
+    */
    public List<Part> getParts()
    {
       return parts;
-   }
-
-   public void setParts(List<Part> parts)
-   {
-      this.parts = parts;
-   }
+   }//getParts
 }//class

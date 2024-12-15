@@ -1,6 +1,7 @@
 /****
- ***** Created by Eduardo Gonzalez on 26/11/24
- ***** Class for common methods
+ ***** Created by Ronan Meenan on 26/11/24
+ ***** Class for common methods over the application.
+ ***** It contains a method to convert a string to a date and a method to convert a date to a string.
  *****/
 
 package common;
@@ -45,5 +46,5 @@ public class Helper
    {
       // Return the formatted date
       return sdf.format(birthDate);
-   }
+   }//dateToString
 }//class

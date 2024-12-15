@@ -1,20 +1,18 @@
-package data;
-
 /****
- ***** Created by Eduardo González Jaimes on 11/20/24
- ***** UPDATE PROGRAM DESCRIPTION HERE
+ ***** Created by Eduardo González Jaimes on 20/11/24
+ ***** Class to test the Read class.
  ****/
+
+package data;
 
 public class ReadTest
 {
    public static void main(String[] args)
    {
-      try
-      {
-         System.out.println(Read.readFromDisk("data/data.txt"));
-      } catch (Exception e)
-      {
-         e.printStackTrace();
-      }
+      // Read the data from the Data file
+      System.out.println(Read.readFromDisk("data/data.txt"));
+
+      // Read the data from the Test file
+      System.out.println(Read.readFromDisk("data/test.txt"));
    }//main
 }//class

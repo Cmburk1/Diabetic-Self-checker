@@ -1,64 +1,56 @@
+/****
+ ***** Created by Eduardo González Jaimes on 27/11/24
+ ***** Class to read data from a file.
+ ***** Reference: https://www.w3schools.com/java/java_files_read.asp
+ ****/
+
 package data;
 
-import java.io.*;
+import common.Prompt;
 
-/****
- ***** Created by Eduardo González Jaimes on 11/20/24
- ***** UPDATE PROGRAM DESCRIPTION HERE
- ****/
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 public class Read
 {
+   /**
+    * Method to read data from a file given its path.
+    *
+    * @param path The path of the file.
+    * @return The content of the file, or null if an error occurred.
+    */
    public static String readFromDisk(String path)
    {
-      InputStream inputStream = null;
+      // Declare variable
+      StringBuilder data = new StringBuilder();
 
+      // Try to open the file for catching exceptions
       try
       {
+         // Create a file object reading the file from the path
          File file = new File(path);
-         try
+
+         // Create a scanner object to read the file
+         Scanner reader = new Scanner(file);
+
+         // Read the file line by line
+         while (reader.hasNextLine())
          {
-            inputStream = new FileInputStream(file);
-         } catch (FileNotFoundException e)
-         {
-            System.out.println("File not found: " + e.getMessage());
-            return "Error";
+            // Append the line to the data
+            data.append(reader.nextLine()).append("\n");
          }
 
-         try
-         {
-            return readFromInputStream(inputStream);
-         } catch (IOException e)
-         {
-            System.out.println("Error reading file: " + e.getMessage());
-            return "Error";
-         }
-      } finally
-      {
-         if (inputStream != null)
-         {
-            try
-            {
-               inputStream.close();
-            } catch (IOException e)
-            {
-               System.out.println("Error closing file: " + e.getMessage());
-            }
-         }
-      }
-   }
+         // Close the scanner
+         reader.close();
 
-   private static String readFromInputStream(InputStream inputStream) throws IOException
-   {
-      StringBuilder resultStringBuilder = new StringBuilder();
-      try (BufferedReader br = new BufferedReader(new InputStreamReader(inputStream)))
+         // Return the content of the file
+         return data.toString();
+      } catch (FileNotFoundException e) // Catch the exception
       {
-         String line;
-         while ((line = br.readLine()) != null)
-         {
-            resultStringBuilder.append(line).append("\n");
-         }
-      }
-      return resultStringBuilder.toString();
-   }
+         // As exception was caught, display the error message and return null
+         Prompt.showApplicationMessage("Error reading file: " + e.getMessage());
+         return null;
+      }//try-catch
+   }//readFromDisk
 }//class

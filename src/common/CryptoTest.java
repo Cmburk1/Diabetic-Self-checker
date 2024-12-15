@@ -1,6 +1,6 @@
 /****
- ***** Created by Eduardo Gonzalez on 26/11/24
- ***** Test class for the Crypto class
+ ***** Created by Ronan Meenan on 26/11/24
+ ***** Test class for the Crypto class (generateHash method).
  *****/
 
 package common;
@@ -20,6 +20,5 @@ public class CryptoTest
       // Display original and hashed password
       System.out.println("Original Password: " + password);
       System.out.println("Hashed Password: " + hashedPassword);
-
    }//main
 }//class

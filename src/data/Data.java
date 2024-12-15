@@ -1,6 +1,6 @@
 /****
  ***** Created by Eduardo Gonzalez on 22/11/24
- ***** Class for common methods
+ ***** Class for read and write data from and to a file.
  *****/
 
 package data;
@@ -9,17 +9,15 @@ import common.Prompt;
 
 public class Data
 {
-   // Declare constants
+   // Declare constants for splitting the data in the file
    public static final String SEPARATOR_OF_KEYS = ":", SEPARATOR_OF_VALUES = ";";
-
-   // Declare variables
-   private static String path;
 
    /**
     * Get data as a whole String from a file given a key (identifier).
     * The data corresponds to a line of the text file.
+    *
     * @param path The path of the file
-    * @param key The key (identifier) of the line
+    * @param key  The key (identifier) of the line
     * @return The whole line with that key or null if the data was not found
     */
    public static String getData(String path, String key)
@@ -27,13 +25,13 @@ public class Data
       // Get the data from the file
       String data = Read.readFromDisk(path);
 
-      // Check if there was an error getting the data
-      if (data.equals("Error"))
+      // Check if there was an error getting the data (received null from the method)
+      if (data == null)
       {
          // Display error message and return null
-         System.out.println("Error getting data");
+         Prompt.showApplicationMessage("Error getting data");
          return null;
-      }
+      }//if
 
       // Iterate over the lines of the file
       for (String line : data.split("\n"))
@@ -43,19 +41,20 @@ public class Data
          {
             // Return the line with the key
             return line.split(key + SEPARATOR_OF_KEYS)[1].trim();
-         }
-      }
+         }//if
+      }//for
 
       // Return null if the data was not found
-      System.out.println("Data not found");
+      Prompt.showApplicationMessage("Data not found");
       return null;
-   }
+   }//getData
 
    /**
     * Get data as a String array from a file given a key (identifier).
     * The data corresponds to a line of the text file, split for the defined separator string.
+    *
     * @param path The path of the file
-    * @param key The key (identifier) of the line
+    * @param key  The key (identifier) of the line
     * @return The array of values or null if the data was not found
     */
    public static String[] getDataArray(String path, String key)
@@ -68,17 +67,19 @@ public class Data
       {
          // Return the data split by the defined separator
          return data.split(SEPARATOR_OF_VALUES);
-      } else {
+      } else
+      {
          // Return null if the data was not found
          return null;
-      }
+      }//if-else
    }//getDataArray
 
    /**
     * Get a specific key given the path of the file and a value.
     * The data corresponds to the first line of the text file that contains the value.
     * In case of error, it will return null.
-    * @param path The identifier of the file
+    *
+    * @param path  The identifier of the file
     * @param value The value to search
     * @return The first line with the value or null if the data was not found
     */
@@ -87,11 +88,11 @@ public class Data
       // Get the data from the file
       String data = Read.readFromDisk(path);
 
-      // Check if there was an error getting the data
-      if (data.equals("Error"))
+      // Check if there was an error getting the data (received null from the method)
+      if (data == null)
       {
          // Display error message and return null
-         System.out.println("Error getting data");
+         Prompt.showApplicationMessage("Error getting data");
          return null;
       }//if
 
@@ -107,7 +108,7 @@ public class Data
       }//for
 
       // Return null if the value was not found
-      System.out.println("Not found");
+      Prompt.showApplicationMessage("Not found");
       return null;
    }//getKeyByValue
 
@@ -124,16 +125,17 @@ public class Data
       String data = getData(path, key);
 
       // Check if the data is null or there was an error getting it
-      if (data == null || data.equals("Error"))
+      if (data == null)
       {
          // Display error message and return null
-         System.out.println("Not found");
+         Prompt.showApplicationMessage("Error getting data");
          return null;
       }//if
 
-      // Split the values of the line
+      // Split the values of the line based on the defined separator
       String[] values = data.split(SEPARATOR_OF_VALUES);
 
+      // Check if the position is out of bounds
       if (values.length < position)
       {
          // Display error message and return null
@@ -148,6 +150,7 @@ public class Data
 
    /**
     * Write a line of data to a file given the path of the file.
+    *
     * @param path The path of the file
     * @param data The data to write
     * @return True if the data was written successfully, false otherwise
@@ -157,5 +160,4 @@ public class Data
       // Return the result of writing the data to the file
       return Write.writeToDisk(path, data);
    }//writeData
-
 }//class

@@ -1,6 +1,8 @@
 /****
  ***** Created by Ronan Meenan on 26/11/24
  ***** Program to store and verify input from the User package via hashing
+ ***** Uses a colour prompt to display messages to the user
+ ***** Reference: https://bharathkalyans.hashnode.dev/how-to-style-java-console-output
  *****/
 
 package common;
@@ -12,10 +14,12 @@ import java.util.Scanner;
 
 public class Prompt
 {
+   // Declare colours for the prompt messages
    final private static String COLOUR_CYAN = "\033[36m";
    final private static String COLOUR_MAGENTA = "\033[35m";
    final private static String COLOUR_RESET = "\033[0m";
 
+   // Set up a scanner object to read input
    static Scanner keyboard = new Scanner(System.in);
 
    /**
@@ -159,6 +163,7 @@ public class Prompt
 
    /**
     * Method to show a prompt message with a specified colour
+    *
     * @param message - the message to display to the user
     * @param colour  - the colour to display the message in
     */
@@ -170,6 +175,7 @@ public class Prompt
 
    /**
     * Method to show an application message with a specified colour
+    *
     * @param message - the message to display to the user
     */
    public static void showApplicationMessage(String message)

@@ -1,19 +1,18 @@
-package menu;
-
 /****
- ***** Created by Eduardo González Jaimes on 12/6/24
- ***** UPDATE PROGRAM DESCRIPTION HERE
- ****/
+ ***** Created by Ciaran Burke on 28/11/2024
+ ***** Test class for the Menu class
+ *****/
+
+package menu;
 
 public class MenuTest
 {
    public static void main(String[] args)
    {
-
-
       // Create a new Menu object
       Menu menu = new Menu();
 
+      // Show the header
       menu.showHeader();
 
       // Call the userModule method (for registration or login)
@@ -47,9 +46,6 @@ public class MenuTest
       {
          // If the user is not logged in, show the header again
          menu.showHeader();
-      }
-
-      // Call the selfCareModule method (for get self-care recommendations)
-      //      menu.selfCareModule();
+      }//if-else
    }//main
 }//class
