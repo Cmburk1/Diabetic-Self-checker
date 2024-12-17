@@ -8,11 +8,15 @@
 package bot;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import common.Prompt;
 import data.Config;
 import okhttp3.*;
 import data.Data;
 
+import java.io.File;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -95,6 +99,113 @@ public class Bot
       // Return the response from the AI
       return executeRequest(request);
    }//getResponse
+
+   public static String[] uploadNewfile(String filePath, String displayName)
+   {
+      String[] result = new String[2];
+
+      String response = uploadFile(filePath, displayName);
+
+      if (response == null)
+      {
+         return null;
+      }
+
+      // Look for the "files/" substring in the JSON
+      String key = "files/";
+      int startIndex = response.indexOf(key) + key.length(); // Start after "files/"
+      int endIndex = response.indexOf("\"", startIndex); // End at the next quotation mark
+
+      // Extract the identifier
+      result[0] = response.substring(startIndex, endIndex);
+
+      key = "\"expirationTime\": \"";
+      startIndex = response.indexOf(key) + key.length(); // Start after "files/"
+      endIndex = response.indexOf("T", startIndex); // End at the next quotation mark
+      result[1] = response.substring(startIndex, endIndex);
+      return result;
+   }
+
+   private static String uploadFile(String filePath, String displayName)
+   {
+      String BASE_URL = "https://generativelanguage.googleapis.com";
+      String GOOGLE_API_KEY = "AIzaSyChl6LDMi6OOUz3ofXbz69VJ4hyIWG3OfY";
+      String PDF_MIME_TYPE = "application/pdf";
+
+      OkHttpClient client = new OkHttpClient();
+      File file = new File(filePath);
+
+      // Get file size
+      long fileSize = file.length();
+
+      // Prepare initial upload request
+      JsonObject fileMetadata = new JsonObject();
+      JsonObject fileObj = new JsonObject();
+      fileObj.addProperty("display_name", displayName);
+
+      // Set expiration to Feb 15, 2025 (matching original script)
+      fileObj.addProperty("expiration_time", Instant.now().plus(365, ChronoUnit.DAYS).toString());
+      fileMetadata.add("file", fileObj);
+
+      // Initial upload request to get upload URL
+      RequestBody initialBody = RequestBody.create(
+              new Gson().toJson(fileMetadata),
+              MediaType.parse("application/json")
+      );
+
+      Request initialRequest = new Request.Builder()
+              .url(BASE_URL + "/upload/v1beta/files?key=" + GOOGLE_API_KEY)
+              .addHeader("X-Goog-Upload-Protocol", "resumable")
+              .addHeader("X-Goog-Upload-Command", "start")
+              .addHeader("X-Goog-Upload-Header-Content-Length", String.valueOf(fileSize))
+              .addHeader("X-Goog-Upload-Header-Content-Type", PDF_MIME_TYPE)
+              .post(initialBody)
+              .build();
+
+      try (Response initialResponse = client.newCall(initialRequest).execute())
+      {
+         // Extract upload URL from headers
+         String uploadUrl = initialResponse.header("X-Goog-Upload-Url");
+
+         if (uploadUrl == null)
+         {
+            return null;
+         }
+
+         // Prepare file upload
+         RequestBody fileBody = RequestBody.create(file, MediaType.parse(PDF_MIME_TYPE));
+
+         Request uploadRequest = new Request.Builder()
+                 .url(uploadUrl)
+                 .addHeader("Content-Length", String.valueOf(fileSize))
+                 .addHeader("X-Goog-Upload-Offset", "0")
+                 .addHeader("X-Goog-Upload-Command", "upload, finalize")
+                 .post(fileBody)
+                 .build();
+
+         // Execute file upload
+         try (Response uploadResponse = client.newCall(uploadRequest).execute())
+         {
+            if (!uploadResponse.isSuccessful())
+            {
+               return null;
+            }
+
+            // Optionally, print or process the response
+            Prompt.showApplicationMessage("File uploaded successfully");
+
+            if (uploadResponse.body() == null)
+            {
+               return null;
+            }
+            return uploadResponse.body().string();
+         }
+      } catch (Exception e)
+      {
+         Prompt.showApplicationMessage("Exception uploading file: " + e.getMessage());
+         return null;
+      }
+   }
 
    /*
     * Method to create the prompt part for the request body

@@ -6,22 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="0c770ac8-20ad-4c35-8456-af4186194534" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/ClassDiagram.mmd" beforeDir="false" afterPath="$PROJECT_DIR$/doc/ClassDiagram.mmd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/FlowDiagram.mmd" beforeDir="false" afterPath="$PROJECT_DIR$/doc/FlowDiagram.mmd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/data.txt" beforeDir="false" afterPath="$PROJECT_DIR$/data/data.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/test.txt" beforeDir="false" afterPath="$PROJECT_DIR$/data/test.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/bot/Bot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bot/Bot.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/bot/BotTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bot/BotTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/selfcare/Survey.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/selfcare/Survey.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/selfcare/SurveyBot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/selfcare/SurveyBot.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/selfcare/SurveyBotTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/selfcare/SurveyBotTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/selfcare/SurveyTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/selfcare/SurveyTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/user/Doctor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/Doctor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/user/Patient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/Patient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/user/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/user/UserTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/user/UserTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/visit/Evaluate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/visit/Evaluate.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/visit/Visit.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/visit/Visit.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/visit/VisitTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/visit/VisitTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/common/Helper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/common/Helper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/Data.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/DataTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/DataTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/Write.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/Write.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/WriteTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/WriteTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -129,7 +122,7 @@
       <recent name="src.bot" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.SurveyBotTest">
+  <component name="RunManager" selected="Application.BotTest">
     <configuration name="BotTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="bot.BotTest" />
       <module name="COM809-Group-Project" />
@@ -143,15 +136,8 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="Main" />
-      <module name="COM809-Group-Project" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="ReadTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="data.ReadTest" />
+    <configuration name="DataTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="data.DataTest" />
       <module name="COM809-Group-Project" />
       <extension name="coverage">
         <pattern>
@@ -159,6 +145,13 @@
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="Main" />
+      <module name="COM809-Group-Project" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -176,12 +169,12 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="SurveyTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="selfcare.SurveyTest" />
+    <configuration name="WriteTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="data.WriteTest" />
       <module name="COM809-Group-Project" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="selfcare.*" />
+          <option name="PATTERN" value="data.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -200,11 +193,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.SurveyBotTest" />
-        <item itemvalue="Application.SurveyTest" />
-        <item itemvalue="Application.Main" />
         <item itemvalue="Application.BotTest" />
-        <item itemvalue="Application.ReadTest" />
+        <item itemvalue="Application.Main" />
+        <item itemvalue="Application.WriteTest" />
+        <item itemvalue="Application.DataTest" />
+        <item itemvalue="Application.SurveyBotTest" />
       </list>
     </recent_temporary>
   </component>
@@ -268,6 +261,7 @@
       <workItem from="1734382712016" duration="16149000" />
       <workItem from="1734424967333" duration="10616000" />
       <workItem from="1734439926835" duration="22000" />
+      <workItem from="1734446895358" duration="9529000" />
     </task>
     <servers />
   </component>
