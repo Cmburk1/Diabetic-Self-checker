@@ -37,6 +37,29 @@ public class Helper
    }//dateFromString
 
    /**
+    * Method to convert a string to a date
+    *
+    * @param date - the date to convert
+    * @return - the date object
+    */
+   public static Date dateFromString(String date, String format)
+   {
+      SimpleDateFormat sdf = new SimpleDateFormat(format);
+
+      // Attempt to parse the date string, in case of error return null
+      try
+      {
+         // Return the parsed date
+         return sdf.parse(date);
+      } catch (ParseException e)
+      {
+         // Display the error message and return null
+         Prompt.showApplicationMessage("Error parsing date");
+         return null;
+      }//try-catch
+   }//dateFromString
+
+   /**
     * Method to convert a date to a string
     *
     * @param birthDate - the date to convert
@@ -47,4 +70,9 @@ public class Helper
       // Return the formatted date
       return sdf.format(birthDate);
    }//dateToString
+
+   public static Date getCurrentDate()
+   {
+      return new Date();
+   }
 }//class

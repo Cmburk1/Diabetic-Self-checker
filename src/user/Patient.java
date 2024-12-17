@@ -76,11 +76,11 @@ public class Patient extends User
     *
     * @return The age of the patient
     */
-   protected double calculateAge()
+   protected int calculateAge()
    {
       //calculate age from birthdate
       long ageInMillis = new Date().getTime() - birthDate.getTime();
-      return (double) ageInMillis / (1000L * 60 * 60 * 24 * 365);
+      return (int) (ageInMillis / (1000L * 60 * 60 * 24 * 365));
    }//calculateAge;
 
    /**
@@ -101,7 +101,7 @@ public class Patient extends User
    public String toString()
    {
       //return the information of the patient
-      return super.toString() + "\n\tdate of birth:\t" + getBirthDate() + "\n\tage:\t\t" + calculateAge();
+      return super.toString() + "\n\tbirth date:\t" + getBirthDate() + "\n\tage:\t\t" + calculateAge();
    }//toString
 
    // Getter and setter methods

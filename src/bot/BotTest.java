@@ -5,6 +5,7 @@
 
 package bot;
 
+import common.Helper;
 import data.Config;
 import data.Data;
 
@@ -14,7 +15,7 @@ public class BotTest
 {
    public static void main(String[] args) throws IOException, InterruptedException
    {
-      // Declare variable
+      // Declare variables
       String prompt = "Give me a summary of the attached document";
 
       // Get the PDF identifier from the configuration file
@@ -28,5 +29,8 @@ public class BotTest
 
       // Call the getResponse method to get the response from the AI and display it
       System.out.println(chat.getResponse());
+
+      Bot.updateFile();
+
    }//main
 }//class

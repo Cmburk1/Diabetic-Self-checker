@@ -7,6 +7,11 @@ package data;
 
 import common.Prompt;
 
+import java.io.File;
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+
 public class Data
 {
    // Declare constants for splitting the data in the file
@@ -160,4 +165,53 @@ public class Data
       // Return the result of writing the data to the file
       return Write.writeToDisk(path, data);
    }//writeData
+
+   protected static boolean deleteLine(String filePath, String startWord)
+   {
+      // Path to the input file
+      Path path = Paths.get(filePath);
+
+      // Temporary file to write modified content
+      Path tempPath = Paths.get(filePath + ".tmp");
+
+      try (BufferedReader reader = Files.newBufferedReader(path);
+           BufferedWriter writer = Files.newBufferedWriter(tempPath))
+      {
+
+         String currentLine;
+         boolean lineRemoved = false;
+
+         while ((currentLine = reader.readLine()) != null)
+         {
+            // Trim the line and check if it starts with the specified word
+            // Use trim() to handle potential leading whitespace
+            if (!lineRemoved && currentLine.trim().startsWith(startWord))
+            {
+               // Skip writing this line (effectively removing it)
+               lineRemoved = true;
+            } else
+            {
+               // Write the line to the temporary file
+               writer.write(currentLine);
+               writer.newLine();
+            }
+         }
+      } catch (Exception e)
+      {
+         System.out.println(e.getMessage());
+         return false;
+      }
+
+      try
+      {
+         // Replace the original file with the temporary file
+         Files.delete(path);
+         Files.move(tempPath, path);
+         return true;
+      } catch (IOException e)
+      {
+         System.out.println(e.getMessage());
+         return false;
+      }
+   }
 }//class

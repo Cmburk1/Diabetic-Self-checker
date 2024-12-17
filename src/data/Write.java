@@ -11,6 +11,8 @@ import common.Prompt;
 import java.io.File;
 import java.io.FileWriter;
 
+import static data.Data.deleteLine;
+
 public class Write
 {
    /***
@@ -46,4 +48,14 @@ public class Write
          return false;
       }//try-catch
    }//writeToDisk
+
+   public static boolean replaceLine(String path, String oldLine, String newLine){
+      boolean result = deleteLine(path, oldLine);
+
+      if (result){
+         return writeToDisk(path, newLine);
+      } else {
+         return false;
+      }
+   }
 }//class

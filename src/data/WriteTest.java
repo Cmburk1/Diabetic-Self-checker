@@ -5,6 +5,8 @@
 
 package data;
 
+import static data.Write.replaceLine;
+
 public class WriteTest
 {
    public static void main(String[] args)
@@ -14,6 +16,6 @@ public class WriteTest
       String data = "Hello, World!";
 
       // Write the data to the Test file
-      Write.writeToDisk(path, data);
+      replaceLine(path, "Hello, World!", "Hello, World! 2");
    }//main
 }//class
