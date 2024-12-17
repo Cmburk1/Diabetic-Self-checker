@@ -9,6 +9,7 @@ package bot;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import common.Helper;
 import common.Prompt;
 import data.Config;
 import okhttp3.*;
@@ -17,10 +18,13 @@ import data.Data;
 import java.io.File;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+
+import static data.Write.replaceLine;
 
 public class Bot
 {
@@ -35,9 +39,10 @@ public class Bot
            .build();
 
    // Get the bot URL, PDF URL, and API key from the configuration file
-   String botUrl = Data.getData(Config.getDataFile(), "url");
-   String pdfUrl = Data.getData(Config.getDataFile(), "pdfUrl");
-   String apiKey = Data.getData(Config.getDataFile(), "apiKey");
+   static String botUrl = Data.getData(Config.getDataFile(), "url");
+   static String pdfUrl = Data.getData(Config.getDataFile(), "pdfUrl");
+   static String apiKey = Data.getData(Config.getDataFile(), "apiKey");
+   static String pdfUploadUrl = Data.getData(Config.getDataFile(), "uploadPdfUrl");
    String prompt, pdfUri;
 
    // Default constructor
@@ -87,6 +92,7 @@ public class Bot
 
       // Create a request with the bot URL, API key, and request body
       // The request is a POST request with the JSON data and adding a header for the content type
+      System.out.println("url: " + botUrl + apiKey);
       Request request = new Request.Builder().url(botUrl + apiKey)
               .post(body)
               .addHeader("Content-Type", "application/json")
@@ -100,7 +106,83 @@ public class Bot
       return executeRequest(request);
    }//getResponse
 
-   public static String[] uploadNewfile(String filePath, String displayName)
+   public static void updateFile()
+   {
+      // Declare variables
+      boolean replacePdfIdentifier, replaceExpirationDate;
+
+      // Get the expiration date for the PDF file from the configuration file
+      String expirationDayInString = Data.getData(Config.getDataFile(), "expirationDate");
+
+      // Check if the expiration date is not null
+      if (expirationDayInString != null)
+      {
+         // Get the current date
+         Date today = Helper.getCurrentDate();
+
+         // Transform the expiration date from string to date
+         Date expirationDay = Helper.dateFromString(expirationDayInString, "yyyy-MM-dd");
+
+         // Check if the expiration date is greater or equal to the current date
+         if (expirationDay != null && expirationDay.compareTo(today) >= 0)
+         {
+            // Display message
+            Prompt.showApplicationMessage("The PDF document has not expired. No need to upload a new file.\n\n");
+         }//if
+         else
+         {
+            // Display message
+            Prompt.showApplicationMessage("The document has expired");
+
+            // Due to the expiration of the document, upload a new file
+            String[] result = uploadApiFile("data/diabetes_state.pdf", "diabetes_state.pdf");
+
+            // Check if the file was uploaded successfully, in that case, update the data file
+            if (result != null)
+            {
+               // Display message
+               Prompt.showApplicationMessage("File uploaded successfully");
+
+               // Replace the PDF identifier and expiration date in the data file
+               replacePdfIdentifier = replaceLine(Config.getDataFile(), "pdfIdentifierSurvey:",
+                       "pdfIdentifierSurvey:" + result[0]);
+               replaceExpirationDate = replaceLine(Config.getDataFile(), "expirationDate:",
+                       "expirationDate:" + result[1]);
+
+               // Check if the data was updated successfully
+               if (replacePdfIdentifier && replaceExpirationDate)
+               {
+                  Prompt.showApplicationMessage("Data updated successfully");
+               }//if
+               else
+               {
+                  // Display message
+                  Prompt.showApplicationMessage("Error updating data");
+               }//else
+            }//if
+            else
+            {
+               // Display message
+               Prompt.showApplicationMessage("Error uploading file");
+            }//else
+
+         }//else
+      }//if
+      else
+      {
+         Prompt.showApplicationMessage("The expiration date was not found");
+      }//else
+   }//updateFile
+
+   /**
+    * Method to check the upload of a PDF file.
+    * In case of need, upload a new file and update the data file with the new PDF identifier and expiration date
+    *
+    * @param filePath    - the path of the PDF file to upload
+    * @param displayName - the display name of the PDF file
+    * @return - the identifier of the uploaded file
+    */
+   public static String[] uploadApiFile(String filePath, String displayName)
    {
       String[] result = new String[2];
 
@@ -124,26 +206,35 @@ public class Bot
       endIndex = response.indexOf("T", startIndex); // End at the next quotation mark
       result[1] = response.substring(startIndex, endIndex);
       return result;
-   }
+   }//checkUploadForPDFFile
 
+   /**
+    * Method to upload a file to the Google API
+    *
+    * @param filePath    - the path of the file to upload
+    * @param displayName - the display name of the file
+    * @return - the response from the API
+    */
    private static String uploadFile(String filePath, String displayName)
    {
-      String BASE_URL = "https://generativelanguage.googleapis.com";
-      String GOOGLE_API_KEY = "AIzaSyChl6LDMi6OOUz3ofXbz69VJ4hyIWG3OfY";
+      // Declare variable
       String PDF_MIME_TYPE = "application/pdf";
 
+      // Create an OkHttpClient object
       OkHttpClient client = new OkHttpClient();
+
+      // Create a file object from the file path
       File file = new File(filePath);
 
-      // Get file size
+      // Get the size of the file. It is necessary for the upload request (header)
       long fileSize = file.length();
 
-      // Prepare initial upload request
+      // Create objects for the initial request
       JsonObject fileMetadata = new JsonObject();
       JsonObject fileObj = new JsonObject();
       fileObj.addProperty("display_name", displayName);
 
-      // Set expiration to Feb 15, 2025 (matching original script)
+      // Set expiration date for the initial request
       fileObj.addProperty("expiration_time", Instant.now().plus(365, ChronoUnit.DAYS).toString());
       fileMetadata.add("file", fileObj);
 
@@ -153,8 +244,12 @@ public class Bot
               MediaType.parse("application/json")
       );
 
+      // Create the initial upload URL
+      String uploadInitialUrl = pdfUploadUrl + apiKey;
+
+      // Create the initial request with the headers and the body
       Request initialRequest = new Request.Builder()
-              .url(BASE_URL + "/upload/v1beta/files?key=" + GOOGLE_API_KEY)
+              .url(uploadInitialUrl)
               .addHeader("X-Goog-Upload-Protocol", "resumable")
               .addHeader("X-Goog-Upload-Command", "start")
               .addHeader("X-Goog-Upload-Header-Content-Length", String.valueOf(fileSize))
@@ -162,11 +257,13 @@ public class Bot
               .post(initialBody)
               .build();
 
+      // Execute the initial request and catch any exceptions
       try (Response initialResponse = client.newCall(initialRequest).execute())
       {
-         // Extract upload URL from headers
+         // Extract upload URL from the response headers
          String uploadUrl = initialResponse.header("X-Goog-Upload-Url");
 
+         // Check if the upload URL is null
          if (uploadUrl == null)
          {
             return null;
@@ -175,6 +272,7 @@ public class Bot
          // Prepare file upload
          RequestBody fileBody = RequestBody.create(file, MediaType.parse(PDF_MIME_TYPE));
 
+         // Create the upload request with the url, headers and body
          Request uploadRequest = new Request.Builder()
                  .url(uploadUrl)
                  .addHeader("Content-Length", String.valueOf(fileSize))
@@ -183,29 +281,43 @@ public class Bot
                  .post(fileBody)
                  .build();
 
-         // Execute file upload
+         // Execute the upload request and catch any exceptions
          try (Response uploadResponse = client.newCall(uploadRequest).execute())
          {
+            // Check if the response is successful
             if (!uploadResponse.isSuccessful())
             {
+               // Display a message indicating the error uploading the file
+               Prompt.showApplicationMessage("Error uploading file");
+
+               // If the response is not successful, return null
                return null;
-            }
+            }//if
 
-            // Optionally, print or process the response
-            Prompt.showApplicationMessage("File uploaded successfully");
-
+            // Check if the response body is null
             if (uploadResponse.body() == null)
             {
+               // Display a message indicating the error uploading the file
+               Prompt.showApplicationMessage("Error uploading file");
+
+               // If the response body is null, return null
                return null;
             }
+
+            // Return the response body as a string
             return uploadResponse.body().string();
          }
-      } catch (Exception e)
+      }
+      // Catch any exceptions and display an error message
+      catch (Exception e)
       {
-         Prompt.showApplicationMessage("Exception uploading file: " + e.getMessage());
+         // Display a message indicating the error uploading the file
+         Prompt.showApplicationMessage("Exception uploading file");
+
+         // Return null
          return null;
       }
-   }
+   }//uploadFile
 
    /*
     * Method to create the prompt part for the request body
@@ -274,8 +386,6 @@ public class Bot
             // Get the text parts from the response and concatenate them into the bot response
             // In this response, the text parts are the candidates' content
             // This line takes the first candidate and gets the content parts
-
-
             List<String> textParts = geminiResponse.getCandidates().getFirst()
                     .getContent().getParts().stream().map(Part::getText).toList();
 
@@ -292,8 +402,8 @@ public class Bot
          } else
          {
             // If the response is not successful, show an error message with the response code
-            Prompt.showApplicationMessage("Request failed with code: " + response.code());
-            return "Request failed with code: " + response.code();
+            Prompt.showApplicationMessage("Request failed with code: " + response.code() + "\n");
+            return "Request failed";
          }
       }
       // Catch any exceptions and display an error message

@@ -3,6 +3,8 @@
  ***** Main class for the Diabetes Application
  *****/
 
+import bot.Bot;
+import common.Prompt;
 import menu.Menu;
 
 public class Main
@@ -11,6 +13,10 @@ public class Main
    {
       // Declare variables
       boolean exit = false;
+
+      // Initialise application checking expiration date for the PDF document for the bot
+      Prompt.showApplicationMessage("Checking expiration date for the PDF document for the bot...");
+      Bot.updateFile();
 
       // Create a new Menu object
       Menu menu = new Menu();
