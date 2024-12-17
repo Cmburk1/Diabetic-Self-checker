@@ -155,10 +155,7 @@ public class Bot
             if (response.body() == null)
             {
                return "Sorry, I am unable to process your request at this time.";
-            } else if (response.body().string().isEmpty())
-            {
-               return "Sorry, I am unable to process your request at this time.";
-            }
+            }//if
 
             // Parse the response JSON into a GeminiResponse object
             GeminiResponse geminiResponse = gson.fromJson(response.body().string(), GeminiResponse.class);

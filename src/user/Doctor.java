@@ -1,5 +1,5 @@
 /****
- ***** Created by Group 2 on 15/11/2024
+ ***** Created by Paul Curran on 15/11/2024
  ***** Diabetes Application
  *****/
 
@@ -10,6 +10,7 @@ import data.Data;
 
 public class Doctor extends User
 {
+   // Attributes
    String practice;
 
    public Doctor(String name, String type, String email, String passwordHash, String practice)

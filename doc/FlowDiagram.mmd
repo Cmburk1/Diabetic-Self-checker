@@ -1,18 +1,40 @@
 flowchart TD
-    subgraph "Patient Visiting Doctor"
-        D[Doctor👤] --> RD[Registration]
-        D --> RPV[Record Patient Visit]
-        RPV --> NP{New Patient?}
-        NP -->|Yes| RP[Register Patient]
-        NP -->|No| RMHD[Review Medical History]
-        RP --> RPM[Record Patient Metrics]
-        RMHD --> RPM
-        RPM --> |Communicate with AI|EM[Evaluate Metrics]
-        EM --> UMH[Update Medical History]
+
+    subgraph DA[Diabetes App]
+
+        subgraph UM[User Module]
+            U[User] --> IRU{Registered</br>user?}
+            IRU -->|No|UR[User Register]
+            UR --> UL
+            IRU -->|Yes|UL[User Login]
+            UL --> IDP{Doctor or</br>Patient?}
+        end
+
+        subgraph VM[Visit Module]
+            IDP -->|Doctor|VMO{Which</br>option?}
+            VMO --> CMRD[Create Medical Record]
+            VMO --> SMRH[Show Medical Record History]
+            CMRD --> GR[Get Recommendations]
+        end
+
+        subgraph SCM[Self-Care Module]
+            IDP -->|Patient|SCMO{Which</br>option?}
+            SCMO --> CMRH[Check Medical Record History]
+            SCMO --> CS[Complete Survey]
+            CS -->|Communicate with AI|RR[Receive Recommendations]
+        end
+
+        ICE{Continue</br>or Exit?}
+        UR --> ICE
+        CMRH --> ICE
+        RR --> ICE
+        SMRH --> ICE
+        GR --> ICE
+        ICE -->|Exit|E[End]
+
     end
-    subgraph "Self-Care by Patient"
-        RP[Registration] --> P[Patient👤]
-        P --> RMHP[Review Medical History]
-        RMHP --> CS[Complete Survey]
-        CS --> |Communicate with AI|RR[Receive Recommendations]
-    end
+
+    style DA fill:none
+    style UM fill:none
+    style VM fill:none
+    style SCM fill:none

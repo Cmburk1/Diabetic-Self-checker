@@ -1,5 +1,5 @@
 /****
- ***** Created by Group 2 on 15/11/2024
+ ***** Created by Paul Curran on 15/11/2024
  ***** Diabetes Application
  *****/
 
@@ -15,26 +15,67 @@ import java.util.Date;
 
 public class Patient extends User
 {
-   //create metrics Object
+   // Attributes
    private Date birthDate;
 
+   /**
+    * Constructor for the Patient class
+    *
+    * @param name         The name of the patient
+    * @param type         The type of the patient
+    * @param email        The email of the patient
+    * @param passwordHash The password hash of the patient
+    * @param birthDate    The birthdate of the patient
+    */
    public Patient(String name, String type, String email, String passwordHash, Date birthDate)
    {
+      // Call the constructor of the superclass
       super(name, type, email, passwordHash);
+
+      // Set the birthdate
       this.birthDate = birthDate;
-   }//constructor
-
-   public Patient(Long id, String name, String type, String email, String passwordHash, Date birthDate)
-   {
-      super(id, name, type, email, passwordHash);
-      this.birthDate = birthDate;
-   }//constructor
-
-   public Patient()
-   {
-
    }
 
+   /**
+    * Constructor for the Patient class
+    *
+    * @param id           The ID of the patient
+    * @param name         The name of the patient
+    * @param type         The type of the patient
+    * @param email        The email of the patient
+    * @param passwordHash The password hash of the patient
+    * @param birthDate    The birthdate of the patient
+    */
+   public Patient(Long id, String name, String type, String email, String passwordHash, Date birthDate)
+   {
+      // Call the constructor of the superclass
+      super(id, name, type, email, passwordHash);
+
+      // Set the birth date
+      this.birthDate = birthDate;
+   }//constructor
+
+   // Default constructor
+   public Patient()
+   {
+   }
+
+   /**
+    * Method to register the patient
+    *
+    * @return True if the patient is sucessfully registered, false otherwise
+    */
+   public boolean register()
+   {
+      String data = super.createDataString() + Data.SEPARATOR_OF_VALUES + Helper.dateToString(birthDate);
+      return Data.writeData(Config.getUserFile(), data);
+   }//register
+
+   /**
+    * Method to calculate the age of the patient
+    *
+    * @return The age of the patient
+    */
    protected double calculateAge()
    {
       //calculate age from birthdate
@@ -42,22 +83,28 @@ public class Patient extends User
       return (double) ageInMillis / (1000L * 60 * 60 * 24 * 365);
    }//calculateAge;
 
+   /**
+    * Method to get the ID of the patient
+    *
+    * @return The ID of the patient
+    */
    public long getId()
    {
       return super.getId();
    }//getID
 
-   public String getIdInString()
-   {
-      return String.valueOf(super.getId());
-   }//getID
-
+   /**
+    * Method to get the information of the patient (overriding the toString method)
+    *
+    * @return The string representation of the patient
+    */
    public String toString()
    {
-      return super.toString() +
-              "\n\tdate of birth:\t" + getBirthDate();
+      //return the information of the patient
+      return super.toString() + "\n\tdate of birth:\t" + getBirthDate() + "\n\tage:\t\t" + calculateAge();
    }//toString
 
+   // Getter and setter methods
    public String getBirthDate()
    {
       DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
@@ -78,10 +125,4 @@ public class Patient extends User
    {
       return super.getEmail();
    }
-
-   public boolean register()
-   {
-      String data = super.createDataString() + Data.SEPARATOR_OF_VALUES + Helper.dateToString(birthDate);
-      return Data.writeData(Config.getUserFile(), data);
-   }// register
 }//class

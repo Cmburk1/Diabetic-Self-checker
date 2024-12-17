@@ -15,14 +15,13 @@ public class BotTest
    public static void main(String[] args) throws IOException, InterruptedException
    {
       // Declare variable
-      String prompt = "Based in the given document and this data, give some recommendations to the user. " +
-              "Please don't mention about 'the paper', change references for the document title";
+      String prompt = "Give me a summary of the attached document";
 
       // Get the PDF identifier from the configuration file
       String pdfIdentifier = Data.getData(Config.getDataFile(), "pdfIdentifierSurvey");
 
-      // Display the PDF identifier
-      System.out.println(pdfIdentifier);
+      // Display the PDF identifier (identifier of the document to be analyzed)
+      System.out.println("The PDF identifier is: " + pdfIdentifier);
 
       // Create a new bot object with the PDF identifier and prompt
       Bot chat = new Bot(pdfIdentifier, prompt);

@@ -1,6 +1,6 @@
 /****
- ***** Created by Group 2 on 15/11/2024
- ***** Diabetes Application
+ ***** Created by A Kane on 07/12/2024
+ ***** Test class for the Visit class
  *****/
 
 package visit;

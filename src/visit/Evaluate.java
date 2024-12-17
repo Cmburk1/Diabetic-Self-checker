@@ -1,80 +1,110 @@
+/****
+ ***** Created by Paul Curran on 22/11/2024
+ ***** Diabetes Application
+ *****/
+
 package visit;
 
-/****
- ***** Created by pcurr on 22/11/2024
- ***** UPDATE PROGRAM DESCRIPTION
- *****/
-public class Evaluate {
+public class Evaluate
+{
+   //Class final variables for thresholds
+   private static final double HIGH_BLOOD_SUGAR = 180.0; // mg/dL
+   private static final double LOW_BLOOD_SUGAR = 70.0; // mg/dL
+   private static final double NORMAL_FOOT_TEMP = 33.0; // Celsius
+   private static final double HIGH_FOOT_TEMP = 37.0;
+   /// / Celsius
 
-    //Class final variables for thresholds
-    private static final double HIGHBLOODSUGAR = 180.0; // mg/dL
-    private static final double LOWBLOODSUGAR = 70.0; // mg/dL
-    private static final double NORMALFOOTTEMP = 33.0; // Celsius
-    private static final double HIGHFOOTTEMP = 37.0; //// Celsius
+   // Define new line constant (for formatting)
+   private static final String NEW_LINE = "nl_";
 
-    private static final String NEW_LINE="nl_";
-    public static String evaluateMetrics (Visit visit){
-        StringBuilder evaluation = new StringBuilder("Patient Evaluation: ");
+   /**
+    * Method to evaluate the metrics of a patient visit
+    *
+    * @param visit - the visit object
+    * @return - the evaluation of the visit
+    */
+   public static String evaluateMetrics(Visit visit)
+   {
 
-        // Access metrics data via getters
-        double bloodSugar = visit.getBloodSugar();
-        double footTemperature = visit.getFootTemperature();
-        char ulcers = visit.getUlcers();
-        int diabeticType = visit.getDiabeticType();
+      // Create a StringBuilder to store the evaluation
+      StringBuilder evaluation = new StringBuilder("Patient Evaluation: ");
 
-        //Evaluate bloodsugar
-        evaluation.append(NEW_LINE);
-        if (bloodSugar > HIGHBLOODSUGAR){
-            evaluation.append("-HIGH BLOOD SUGAR DETECTED. Review patient diet and medication.");
-        } //if
-        else if (bloodSugar < LOWBLOODSUGAR){
-            evaluation.append("-LOW BLOOD SUGAR DETECTED. Please check with GP.");
-        } //else if
-        else{
-            evaluation.append("-Blood sugar normal. \n");
-        }//else
+      // Access metrics data via getters
+      double bloodSugar = visit.getBloodSugar();
+      double footTemperature = visit.getFootTemperature();
+      char ulcers = visit.getUlcers();
+      int diabeticType = visit.getDiabeticType();
 
-        //Evaluate footTemperature
-        evaluation.append(NEW_LINE);
-        if (footTemperature > HIGHFOOTTEMP){
-            evaluation.append("-ELEVATED FOOT TEMPERATURE. Risk of infection please check with GP. ");
-        } //if
-        else if (footTemperature < NORMALFOOTTEMP){
-            evaluation.append("-LOW FOOT TEMPERATURE. Possible circulation issues, please check with GP. ");
-        } //else if
-        else{
-            evaluation.append("-Foot temperature normal. ");
-        }//else
+      // Append new line to evaluation
+      evaluation.append(NEW_LINE);
 
-        //Evaluate ulcers
-        evaluation.append(NEW_LINE);
-        if (ulcers == 'Y' || ulcers == 'y'){
-            evaluation.append("-ULCERS REPORTED, Please check with GP as matter of urgency. ");
-        }
-        else{
-            evaluation.append("-No ulcers reported.");
-        }
+      //Evaluate blood sugar
+      // Check if blood sugar is high, low or normal
+      if (bloodSugar > HIGH_BLOOD_SUGAR)
+      {
+         evaluation.append("-HIGH BLOOD SUGAR DETECTED. Review patient diet and medication.");
+      }//if
 
-        //DiabeticTypeChecks
-        evaluation.append(NEW_LINE);
-        if (diabeticType == 1){
-            evaluation.append("-TYPE 1 DIABETIC. Ensure insulin usage properly managed.");
-        }//if
-        else if( diabeticType == 2){
-            evaluation.append("-TYPE 2 DIABETIC. Focus on diet and exercise levels and continue to monitor.");
-        }//else if
-        else{
-            evaluation.append("-UNKNOWN TYPE PROVIDED (" + diabeticType + "), please validate input.");
-        }//else
+      // Check if blood sugar is low
+      else if (bloodSugar < LOW_BLOOD_SUGAR)
+      {
+         evaluation.append("-LOW BLOOD SUGAR DETECTED. Please check with GP.");
+      }//else-if
+      else
+      {
+         evaluation.append("-Blood sugar normal. \n");
+      }//else
 
-//        evaluation.append("\n=================================================================================\n");
-//        evaluation.append("                            END OF REPORT                                          \n");
-//        evaluation.append("=================================================================================");
+      //Append new line to evaluation
+      evaluation.append(NEW_LINE);
 
-        return evaluation.toString();
+      //Evaluate foot temperature
+      // Check if foot temperature is high, low or normal
+      if (footTemperature > HIGH_FOOT_TEMP)
+      {
+         evaluation.append("-ELEVATED FOOT TEMPERATURE. Risk of infection please check with GP. ");
+      }//if
+      else if (footTemperature < NORMAL_FOOT_TEMP)
+      {
+         evaluation.append("-LOW FOOT TEMPERATURE. Possible circulation issues, please check with GP. ");
+      }//else-if
+      else
+      {
+         evaluation.append("-Foot temperature normal. ");
+      }//else
 
-    }//evaluateMetrics
+      //Append new line to evaluation
+      evaluation.append(NEW_LINE);
 
+      //Evaluate ulcers
+      if (ulcers == 'Y' || ulcers == 'y')
+      {
+         evaluation.append("-ULCERS REPORTED, Please check with GP as matter of urgency. ");
+      }//if
+      else
+      {
+         evaluation.append("-No ulcers reported.");
+      }//else
 
+      //Append new line to evaluation
+      evaluation.append(NEW_LINE);
+
+      //Evaluate diabetic type
+      if (diabeticType == 1)
+      {
+         evaluation.append("-TYPE 1 DIABETIC. Ensure insulin usage properly managed.");
+      }//if
+      else if (diabeticType == 2)
+      {
+         evaluation.append("-TYPE 2 DIABETIC. Focus on diet and exercise levels and continue to monitor.");
+      }//else-if
+      else
+      {
+         evaluation.append("-UNKNOWN TYPE PROVIDED (").append(diabeticType).append("), please validate input.");
+      }//else
+
+      //Return the evaluation as a string
+      return evaluation.toString();
+   }//evaluateMetrics
 
 }//class

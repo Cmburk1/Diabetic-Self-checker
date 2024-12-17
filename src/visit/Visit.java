@@ -1,3 +1,8 @@
+/****
+ ***** Created by A Kane on 06/12/2024
+ ***** Visit Class and Methods
+ *****/
+
 package visit;
 
 import common.Prompt;
@@ -10,17 +15,15 @@ import java.util.UUID;
 
 import static data.Read.readFromDisk;
 
-/****
- ***** Updated by A Kane on 06/12/2024
- ***** Visit Class and Methods
- *****/
-
-
 public class Visit
 {
-   final String PATH_METRICS_DATA= "data/visit.txt";
-   private static final String NEW_LINE="nl_";
+   // Declare the path to the metrics data file
+   final String PATH_METRICS_DATA = "data/visit.txt";
 
+   // Declare the new line character for splitting the evaluation notes
+   private static final String NEW_LINE = "nl_";
+
+   // Declare attributes
    private long visitId;
    private long patientId;
    private long doctorId;
@@ -31,24 +34,35 @@ public class Visit
    private int diabeticType;
    private String evaluation;
 
-   private long generateId() {
+   /**
+    * Method to generate a unique ID for the visit
+    *
+    * @return - the generated ID
+    */
+   private long generateId()
+   {
+      // Return the absolute value of the most significant bits of a random UUID
       return Math.abs(UUID.randomUUID().getMostSignificantBits() % 10000000);
    }// generateId
 
    //default constructor
-   public Visit(){
+   public Visit()
+   {
       this.visitId = generateId();
    }
 
-   //constructor w/ IDs
-   public Visit(long patientId, long doctorId) {
+   //constructor with Ids
+   public Visit(long patientId, long doctorId)
+   {
       this.visitId = generateId();
       this.patientId = patientId;
       this.doctorId = doctorId;
    }//constructor
 
-   public Visit(int visitId,int patientId, int doctorId, Date date, int diabeticType,
-                double bloodSugar, double footTemperature, String evaluation) {
+   //constructor with all attributes
+   public Visit(int visitId, int patientId, int doctorId, Date date, int diabeticType,
+                double bloodSugar, double footTemperature, String evaluation)
+   {
       this.visitId = visitId;
       this.patientId = patientId;
       this.doctorId = doctorId;
@@ -59,9 +73,13 @@ public class Visit
       this.evaluation = evaluation;
    }//constructor
 
-   // Private method to write metrics to file
-   private boolean writeMetrics() {
-
+   /**
+    * Method to write the metrics to the file
+    *
+    * @return - true if the metrics are written successfully, false otherwise
+    */
+   private boolean writeMetrics()
+   {
       // Declare variables, date format for saving to file
       DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
       String dateString = df.format(date);
@@ -79,38 +97,32 @@ public class Visit
       return Write.writeToDisk(PATH_METRICS_DATA, data);
    }
 
-   protected double getBloodSugar(){
+   // Getters
+   protected double getBloodSugar()
+   {
       return bloodSugar;
    }//getBloodSugar
 
-   protected double getFootTemperature(){
+   protected double getFootTemperature()
+   {
       return footTemperature;
    }//getFootTemperature
 
-   protected char getUlcers(){
+   protected char getUlcers()
+   {
       return ulcers;
    }//getUlcers
 
-   protected int getDiabeticType(){
+   protected int getDiabeticType()
+   {
       return diabeticType;
    }//getDiabeticType
 
-   public void printMetrics() {
-      System.out.println("---------------------------------------------------------------------------------");
-      System.out.println("Visit Details:");
-      System.out.println("-Visit ID: " + visitId);
-      System.out.println("-Doctor Id: " + doctorId);
-      System.out.println("-Patient Id: " + patientId);
-      System.out.println("-Visit Time: " + date);
-      System.out.println("-Blood Sugar: " + bloodSugar + " mg/dL");
-      System.out.println("-Foot Temperature: " + footTemperature + "°c");
-      System.out.println("-Patient Ulcers?: " + ulcers);
-      System.out.println("-Patient Diabetic Type: " + diabeticType);
-      System.out.println(evaluation);
-   }
-
-   // Method to register metrics
-   public void registerMetrics() {
+   /**
+    * Method to register the metrics for a patient visit
+    */
+   public void registerMetrics()
+   {
       bloodSugar = Prompt.getDouble("-Please enter patient's blood glucose level: ");
       footTemperature = Prompt.getDouble("-Please enter patient's foot temperature (celsius): ");
       ulcers = Prompt.getChar("-Does patient have ulcers? (Y/N): ");
@@ -123,22 +135,35 @@ public class Visit
       evaluation = Evaluate.evaluateMetrics(this);
       evaluation = evaluation.replace(";", "-");
 
-      if (writeMetrics()) {
+      if (writeMetrics())
+      {
          System.out.println("Metrics saved successfully");
-      } else {
+      } else
+      {
          System.out.println("Error saving metrics, please try again");
       }
    }
 
-   public void readMetrics(Long patientId ) {
-
+   /**
+    * Method to read the metrics for a patient
+    *
+    * @param patientId - the ID of the patient
+    */
+   public void readMetrics(Long patientId)
+   {
+      // Get the data for the patient
       String[] data = getDataForPatient(patientId);
 
-      if (data == null) {
-         System.out.println("Error reading data");
+      // Check if the data is null
+      if (data == null)
+      {
+         Prompt.showApplicationMessage("Error reading data");
          return;
       }
-      for (String line : data) {
+
+      // Print the data for the patient
+      for (String line : data)
+      {
          String[] values = line.split(";");
 
          System.out.println("---------------------------------------------------------------------------------");
@@ -149,7 +174,8 @@ public class Visit
          System.out.println("-Patient Ulcers?: " + values[6]);
          System.out.println("-Patient Diabetic Type: " + values[7]);
          String[] evaluation = values[8].split(NEW_LINE);
-         for (String ev:evaluation){
+         for (String ev : evaluation)
+         {
             System.out.println(ev);
          }
          //System.out.println(values[8]);
@@ -157,6 +183,12 @@ public class Visit
       }
    }
 
+   /**
+    * Method to get the data for a patient
+    *
+    * @param patientId - the ID of the patient
+    * @return - the data for the patient
+    */
    public String[] getDataForPatient(long patientId)
    {
       // Declare variables
@@ -165,13 +197,19 @@ public class Visit
 
       // Read the data from the file
       String data = readFromDisk(PATH_METRICS_DATA);
-      if (data.equals("Error")) {
+
+      // Check if the data is null. In this case, return null (no data to process)
+      if (data == null)
+      {
          return null;
       }
 
       // Count the number of lines that contain the patient ID
-      for (String line : data.split("\n")) {
-         if (line.contains(patientIdString)) {
+      for (String line : data.split("\n"))
+      {
+         // Check if the line contains the patient ID
+         if (line.contains(patientIdString))
+         {
             count++;
          }
       }
@@ -181,13 +219,17 @@ public class Visit
       count = 0;
 
       // Store the lines that contain the patient ID
-      for (String line : data.split("\n")) {
-         if (line.contains(patientIdString)) {
+      for (String line : data.split("\n"))
+      {
+         // Check if the line contains the patient ID
+         if (line.contains(patientIdString))
+         {
             patientData[count] = line;
             count++;
          }
       }
 
+      // Return the patient data
       return patientData;
    }
 

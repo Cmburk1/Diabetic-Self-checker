@@ -1,85 +1,257 @@
+---
+title: Diabetes App - Class Diagram
+---
+
 classDiagram
-    class User {
-        -String type
-        -String name
-        -String id
-        +register()
-        +login()
+    direction LR
+%% user package
+    namespace user {
+        class User {
+            -long id
+            -String type
+            -String name
+            -String email
+            -String passwordHash
+            +User()
+            +User(String name, String type, String email, String passwordHash)
+            +User(Long id, String name, String type, String email, String passwordHash)
+            +long generateId()
+            +static User getUser(String key)
+            +static boolean login(String email, String password)
+            +static boolean checkPassword(String userKey, String password)
+            +String createDataString()
+            +String toString()
+            +String getName()
+            +String getType()
+            +String getLoggedUserId()
+            +long getId()
+            +void setEmail(String email)
+            +void setId(long id)
+            +String getEmail()
+            +boolean register()
+        }
+
+        class Doctor {
+            -String practice
+            +Doctor(Long id, String name, String type, String email, String passwordHash, String practice)
+            +String getPractice()
+            +void setPractice(String practice)
+            +boolean register()
+        }
+
+        class Patient {
+            -Date birthDate
+            +Patient(Long id, String name, String type, String email, String passwordHash, Date birthDate)
+            +Date getBirthDate()
+            +void setBirthDate(Date birthDate)
+            +boolean register()
+        }
     }
 
-    class Doctor {
-        -String practice
+%% visit package
+
+    namespace visit {
+        class Visit {
+            -int visitId
+            -int patientId
+            -int doctorId
+            -String date
+            -String time
+            +Visit(int visitId, int patientId, int doctorId, String date, String time)
+            +int getVisitId()
+            +int getPatientId()
+            +int getDoctorId()
+            +String getDate()
+            +String getTime()
+            +void setVisitId(int visitId)
+            +void setPatientId(int patientId)
+            +void setDoctorId(int doctorId)
+            +void setDate(String date)
+            +void setTime(String time)
+        }
+
+        class Evaluate {
+            -int evaluationId
+            -int visitId
+            -String notes
+            -String recommendation
+            +Evaluate(int evaluationId, int visitId, String notes, String recommendation)
+            +int getEvaluationId()
+            +int getVisitId()
+            +String getNotes()
+            +String getRecommendation()
+            +void setEvaluationId(int evaluationId)
+            +void setVisitId(int visitId)
+            +void setNotes(String notes)
+            +void setRecommendation(String recommendation)
+        }
     }
 
-    class Patient {
-        -int birthDate
+%% common package
+
+    namespace common {
+        class Crypto {
+            +String encrypt(String data, String key)
+            +String decrypt(String data, String key)
+            +String generateKey()
+        }
+
+        class Helper {
+            +String formatDate(Date date, String format)
+            +boolean isValidEmail(String email)
+            +String generateRandomString(int length)
+        }
+
+        class Prompt {
+            -Scanner keyboard$
+            +String getText(String message)
+            +int getInt(String message)
+            +double getDouble(String message)
+            +char getChar(String message)
+            +Date getDate(String message, String format)
+        }
     }
 
-    class Visit {
-        -int visitId
-        -int patientId
-        -int doctorId
-        -String date
-        -String time
-        +getVisit()
-        +setVisit()
-        +evaluatePatient()
-        +getRecommendation()
-        +takeMetrics()
-        +checkRecommendation()
+%% bot package
+
+    namespace bot {
+        class Bot {
+            -TimeUnit TIME_UNIT
+            -OkHttpClient client
+            -String botUrl
+            -String pdfUrl
+            -String apiKey
+            -String prompt
+            -String pdfUri
+            +Bot()
+            +Bot(String pdfIdentifier, String prompt)
+            +String getResponse()
+            -Map~String, Object~ getPromptPart()
+            -Map~String, Object~ getDataPart()
+            -String executeRequest(Request request)
+        }
+
+        class GeminiResponse {
+            -String id
+            -List~Candidate~ candidates
+            +GeminiResponse(String id, List~Candidate~ candidates)
+            +String getId()
+            +List~Candidate~ getCandidates()
+            +void setId(String id)
+            +void setCandidates(List~Candidate~ candidates)
+        }
+
+        class Candidate {
+            -String id
+            -Content content
+            +Candidate(String id, Content content)
+            +String getId()
+            +Content getContent()
+            +void setId(String id)
+            +void setContent(Content content)
+        }
+
+        class Content {
+            -String type
+            -String value
+            +Content(String type, String value)
+            +String getType()
+            +String getValue()
+            +void setType(String type)
+            +void setValue(String value)
+        }
+
+        class Part {
+            -String name
+            -String data
+            +Part(String name, String data)
+            +String getName()
+            +String getData()
+            +void setName(String name)
+            +void setData(String data)
+        }
     }
 
-    class MedicalHistory {
-        -int diabeticType
-        -double bloodGlucose
-        -double footTemperature
-        -String recommendation
-        -String alert
-        -String notes
-        +getMedicalHistory()
-        +setMedicalHistory()
+%% data package
+    namespace data {
+        class Data {
+            +String getData(String path, String key)
+            +String[] getDataArray(String path, String key)
+            +String getKeyByValue(String path, String value)
+            +String getValue(String path, String key, int position)
+            +boolean writeData(String path, String data)
+        }
+
+        class Read {
+            +String readFromDisk(String path)
+        }
+
+        class Write {
+            +boolean writeToDisk(String path, String data)
+        }
     }
 
-    class Prompt {
-        -Scanner keyboard$
-        +getText(String message) String
-        +getInt(String message) int
-        +getDouble(String message) double
-        +getChar(String message) char
-        +getDate(String message, String format) Date
+%% menu package
+
+    namespace menu {
+        class Menu {
+            -static String COLOR_CYAN
+            -static String COLOR_RESET
+            -static String COLOR_BLUE
+            -static User loggedUser
+            -static User guestUser
+            -static Patient visitingPatient
+            -String email
+            -String password
+            +Menu()
+            +void printCurrentUserInfo()
+            +String getLoggedUserType()
+            +boolean visitSubmodule()
+            +void showHeader()
+            +boolean userModule()
+            -void loginSubmodule()
+            -void registerSubmodule()
+            +boolean doctorModule()
+            +boolean patientModule()
+            +void selfCareSubmodule()
+            +void recordMetricsSubmodule()
+            -void viewRecordsSubmodule()
+            -static int getChoice(String[] options)
+            -static String getInitialPassword()
+            +boolean isLogged()
+        }
     }
 
-    class Bot {
-        -String token
-        -String url
-        -String promptText
-        +getAverageBloodGlucose()
-        +getAverageFootTemperature()
-        +getAlerts()
-    }
+%% survey package
+    namespace survey {
+        class Survey {
+            -String surveyId
+            -String userId
+            -List~String~ questions
+            -Map~String, String~ answers
+            +Survey(String surveyId, String userId)
+            +void addQuestion(String question)
+            +void answerQuestion(String question, String answer)
+            +Map~String, String~ getAnswers()
+            +String getSurveyId()
+            +String getUserId()
+        }
 
-    class Document {
-        -String path
-        -String name
-        -String description
-        -String uri
-        +getUri()
-        +uploadDocument()
-        +deleteDocument()
-    }
-
-    class Data {
-        +getData()
+        class SurveyBot {
+            -String botId
+            -String surveyId
+            -Survey survey
+            +SurveyBot(String botId, String surveyId)
+            +void startSurvey()
+            +void askQuestion(String question)
+            +void recordAnswer(String question, String answer)
+            +Survey getSurvey()
+        }
     }
 
     User <|-- Doctor
     User <|-- Patient
-    Visit <|-- MedicalHistory
-    %%User ..> Prompt : use
-    %%Visit ..> Prompt : use
-    %%Prompt ..> Bot : use
-    %%Bot ..> Data : use
-    %%Prompt ..> Data : use
-    %%Visit ..> User : use
-    %%MedicalHistory ..> Data : use
-    %%Bot ..> Document : use
+    Visit <|-- Evaluate
+    GeminiResponse --> Candidate: contains
+    Candidate --> Content: contains
+    Content --> Part: contains

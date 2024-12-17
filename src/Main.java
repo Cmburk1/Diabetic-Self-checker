@@ -1,6 +1,6 @@
 /****
- ***** Created by Group 2 on 18/11/2024
- ***** Diabetes Application
+ ***** Created by Eduardo González on 18/11/2024
+ ***** Main class for the Diabetes Application
  *****/
 
 import menu.Menu;
@@ -18,11 +18,13 @@ public class Main
       // Show the header of the application
       menu.showHeader();
 
+      // Loop to keep the application running until the user decides to exit
       while (!exit)
       {
-         // Call the userModule method (for registration or login)
+         // Check if the user is logged in
          if (!menu.isLogged())
          {
+            // As the user is not logged in, call the userModule method (for registration or login)
             exit = menu.userModule();
          } else
          {
