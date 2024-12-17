@@ -5,18 +5,18 @@
 
 package data;
 
-import java.io.IOException;
-
 public class DataTest
 {
    public static void main(String[] args)
    {
-//      // Declare variables
-//      final int NAME_POSITION_IN_USER_FILE = 0;
-//      String testDataKey = "url", testUserKey = "97238177";
-//      String testEmail = "john.smith@ulster.com";
-//      String testData = "Hello World!";
-//
+      // Declare variables
+      final int NAME_POSITION_IN_USER_FILE = 0;
+      String testDataKey = "url", testUserKey = "97238177";
+      String testEmail = "john.smith@ulster.com";
+      String testData = "Hello World!";
+      String testDataToDelete = "expirationDate";
+      boolean success;
+
 //      // Find by key in data file
 //      String dataValue = Data.getData(Config.getDataFile(), testDataKey);
 //      System.out.println("Value for key " + testDataKey + " in data file:\n" + dataValue);
@@ -50,7 +50,7 @@ public class DataTest
 //      System.out.println();
 //
 //      // Write data to file
-//      boolean success = Data.writeData(Config.getTestFile(), testData);
+//      success = Data.writeData(Config.getTestFile(), testData);
 //      if (success)
 //      {
 //         System.out.println("Data was written successfully");
@@ -74,14 +74,17 @@ public class DataTest
 //         System.out.println("Data not found");
 //      }//if-else
 
-      // Delete data from file
-      String testDataToDelete = "Hello World!";
-      boolean success = Data.deleteLine(Config.getTestFile(), testDataToDelete);
+      // Delete a line from file
+      success = Data.deleteLine(Config.getDataFile(), testDataToDelete);
+
+      // Check if the data was deleted successfully
       if (success)
       {
+         // Display success message
          System.out.println("Data was deleted successfully");
       } else
       {
+         // Display error message
          System.out.println("Error deleting data");
       }//if-else
    }//main
