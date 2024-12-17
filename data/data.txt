@@ -1,6 +1,6 @@
 apiKey:AIzaSyChl6LDMi6OOUz3ofXbz69VJ4hyIWG3OfY
 url:https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=
-pdfUrl:https://generativelanguage.googleapis.com/v1beta/files
+pdfUrl:https://generativelanguage.googleapis.com/v1beta/files/
 uploadPdfUrl:https://generativelanguage.googleapis.com/upload/v1beta/files?key=
 pdfIdentifierSurvey:710afncefib7
 expirationDate:2024-12-19
